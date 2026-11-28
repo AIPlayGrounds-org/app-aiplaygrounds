@@ -7,10 +7,10 @@ Anime.js **4.5.0** se fija en el lock para movimiento avanzado. La skill `anime.
 | Superficie anterior | Decisión |
 | --- | --- |
 | `EditorialMotion`: observador único, `data-entering`, cuatro keyframes CSS | `observeReveals()` + `waapi.animate()`. Se conserva el contrato de atributos; se observa el viewport real y se excluye el contenido visible de partida. Observación de una sola entrada al viewport, sin listeners continuos de scroll; el foco finaliza la animación. |
-| `ImmersiveHero`: opacidad secundaria y escala del paisaje | `immersiveEntrance()` aplica Kinetic Typography. La imagen queda estable y el H1 siempre visible. |
-| `CompactHeroArt`: `land-rise`, `line-draw`, `appear`; `CompactHero` reiniciaba `getAnimations()` en bfcache | `compactEntrance()`: seis grupos escalonados dentro de un scope. Los paths ya tienen `pathLength="1"`; WAAPI interpola el trazo sin leer la geometría. `pageshow.persisted` revierte y vuelve a ejecutar una sola vez. |
-| `InitiativeCard` e `InformationalCard`: dibujo normalizado | `InitiativeCard` usa Signal Build y Active Trace. `drawIllustration()` se conserva para los motivos de `InformationalCard` en Formación. |
-| `ImmersiveCard`, `ClosingCTA`, `CollaborationCard`, `TeamCard`, `ProductCover`, `ProductCard`, `ResearchCard`, `TextLink`, portada de Inicio y `card-interactions.css` | Mantienen CSS para cambios de borde, color, flechas y escala simple. Las tarjetas y eventos con `data-reveal` reutilizan el preset editorial. |
+| `ImmersiveHero`: opacidad secundaria y escala del paisaje | `immersiveEntrance()` aplica Kinetic Typography. La imagen queda estable y el H1 conserva su representación semántica. |
+| `CompactHeroArt`: curvas, puntos, retículas y rutas | `landscapeAssembly()` usa grupos SVG de Geo Editorial. La apertura se integra en `mount.ts` y no se repite en bfcache. |
+| `InitiativeCard` e `InformationalCard`: dibujo normalizado | `InitiativeCard` usa Progressive Construction y Active Trace. `InformationalCard` usa Icon Assembly por partes. |
+| Tarjetas y enlaces editoriales | CSS para cambios de borde, color, flechas y escala simple. Las entradas de producción se detallan en la [segunda etapa](motion-stage-two.md). |
 | `SiteHeader`, `CommunityCalendar`, `CommunityEvent`, `FormField`, `OrganizationContactForm`, `FormCTA`, `directory.css` | Mantienen CSS y HTML nativo para cabecera, estados, paneles y transiciones de selects o diálogo. Se conserva `getAnimations()` para esperar el cierre antes de mover los filtros. No se añaden animaciones que retrasen resultados, búsqueda o paginación. |
 | `atlas-preview.css`, CSS de daisyUI, controles y utilidades Tailwind | El Atlas de desarrollo conserva su trazado CSS autónomo. Los estados simples y las animaciones propias de daisyUI siguen en CSS; los indicadores de carga se detienen explícitamente en reduced motion. |
 
@@ -27,28 +27,28 @@ No había bucles de `requestAnimationFrame` propios ni animación pública ligad
 
 | Propósito | Variables y valores |
 | --- | --- |
-| Instantáneo, rápido, normal y lento | `--duration-instant` 0 ms (omitir); `--editorial-response` 140 ms (icono); `--duration-control` 150 ms (control); `--duration-card` 200 ms (borde/superficie); `--duration-points` 500 ms y `--duration-layer` 650 ms (capas). |
-| Entradas | `--duration-entrance` 540 ms (editorial); `--duration-land` 900 ms (terreno); `--duration-contours` 950 ms (contornos); `--duration-marks` 720 ms (rutas). |
+| Instantáneo, rápido, normal y lento | `--duration-instant` 0 ms (omitir); `--editorial-response` 140 ms (icono); `--duration-control` 150 ms (control); `--duration-card` 200 ms (borde/superficie); `--duration-layer` 650 ms (capas). |
+| Entradas | `--duration-entrance` 540 ms (editorial). |
 | Dibujo de motivos | `--duration-draw` 1000 ms. |
 | Curvas | `--editorial-ease-out` `cubic-bezier(0.16, 1, 0.3, 1)` para asentamiento y feedback; `--editorial-entrance-ease` `cubic-bezier(0.23, 0.65, 0.25, 1)` para entrada; `--motion-ease-standard` `ease-out` para capas y rutas; `--motion-ease-draw` `linear` para trazos en hover. |
-| Delay | `--editorial-delay` según composición (0 ms en ausencia de valor); `--motion-delay-contours` 350 ms, `--motion-delay-marks` 1000 ms, `--motion-delay-grid` 1050 ms, `--motion-delay-points` 1380 ms y `--motion-delay-dots` 1450 ms. |
-| Stagger | `--motion-stagger-land` 160 ms, `--motion-stagger-contours` 55 ms, `--motion-stagger-marks` 85 ms, `--motion-stagger-points` 75 ms, `--motion-stagger-dots` 45 ms y `--motion-stagger-draw` 120 ms. |
-| Distancia | `--motion-distance-rise` 18 px, `--motion-distance-card` 20 px, `--motion-distance-ink` 8 px y `--motion-distance-land` 18 px. |
-| Intensidad/escala | `--motion-scale-card` 0,99; `--motion-scale-land` 0,86. |
+| Delay | `--editorial-delay` según composición (0 ms en ausencia de valor). |
+| Stagger | `--motion-stagger-draw` 120 ms. |
+| Distancia | `--motion-distance-rise` 18 px, `--motion-distance-card` 20 px, `--motion-distance-ink` 8 px. |
+| Intensidad/escala | `--motion-scale-card` 0,99. |
 | Opacidad inicial | `--motion-opacity-rise` 0,6; `--motion-opacity-card` 0,55; `--motion-opacity-ink` 0,75; `--motion-opacity-fade` 0,76. |
 | Física experimental | `--motion-spring-stiffness` 120 y `--motion-spring-damping` 15 para spring y salida del arrastre. |
 
 ## Añadir o actualizar movimiento
 
-`--motion-delay-entry-load-max` (90 ms) y `--motion-delay-opening-max` (220 ms) son presupuestos de arranque, no duraciones de la animación. Si el módulo llega tarde, se mantiene el estado leído. El observador puede preparar un patrón cuando el borde de la sección entra en su zona, sin ocultar contenido mientras carga.
+`--motion-delay-entry-load-max` (90 ms), `--motion-delay-scene-preflight` (220 ms) y `--motion-delay-opening-max` (900 ms) son presupuestos de arranque, no duraciones de la animación. La apertura se prepara durante el análisis del documento, antes de que el navegador reciba el contenido del hero; si falla la carga, vence el plazo o llega el foco, se libera al estado final. Desde el mismo punto se preparan las escenas de segunda etapa que alcancen el primer viewport antes de que arranque el observador compartido.
 
-Para la segunda etapa: usa CSS para estados simples, Anime.js WAAPI para pistas independientes de transformación/opacidad y máscaras geométricas verificadas, y el timeline JS para rutas SVG y fases acopladas al trazo. `scene.ts` comparte opciones, tokens, tiempos y limpieza. `native-sequence.ts` conserva los controles de depuración, pero no sondea progreso en producción. Haz visible el contenido sin JS y mide trazas en móvil antes de promover una propiedad o precargar un módulo. Los tokens admiten números unitarios, longitudes CSS y duraciones explícitas en `ms`/`s`; una entrada inválida se diagnostica en desarrollo y hace revertir esa escena. El delay editorial opcional reutiliza `--duration-instant` en CSS.
+Usa CSS para estados simples, WAAPI para pistas independientes de transformación/opacidad y máscaras geométricas verificadas, y el timeline de Anime.js para rutas SVG y fases acopladas al trazo. `scene.ts` comparte opciones, tokens, tiempos y limpieza. `native-sequence.ts` interpola los fotogramas con el reloj del navegador, conserva los controles de depuración y no sondea progreso en producción. Haz visible el contenido sin JS y mide trazas en móvil antes de promover una propiedad o precargar un módulo. Los tokens admiten números unitarios, longitudes CSS y duraciones explícitas en `ms`/`s`; una entrada inválida se diagnostica en desarrollo y hace revertir esa escena. El delay editorial opcional reutiliza `--duration-instant` en CSS.
 
 Consulta la [comparación de rendimiento y fidelidad visual](motion-performance-optimization.md) para reproducir las rondas y las trazas.
 
 Los controles usan `--duration-feedback` para cambios discretos, `--duration-disclosure` para desplegar regiones, `--duration-sheet` para paneles y `--motion-ease-disclosure` para su interpolación. Las imágenes de tarjetas comparten `--duration-media`, `--duration-media-immersive`, `--motion-media-zoom` y `--motion-media-zoom-subtle`; las flechas leen `--motion-arrow-x` y `--motion-arrow-y`. Los respiros editoriales usan `--motion-stagger-editorial`, `--motion-delay-editorial-early` y `--motion-delay-editorial-sibling`. Los grupos usan `--motion-stagger-group` (55 ms) con un tope `--motion-delay-group-max` (140 ms); los modos de lectura usan `--duration-reading` (360 ms).
 
-El H1 de los héroes inmersivos permanece visible desde el primer render. Los desplegables y filtros siguen actuando inmediatamente mediante el DOM nativo; sus transiciones solo acompañan la operación.
+El H1 de los heroes inmersivos es visible en el HTML estático. Cuando la apertura está habilitada, `OpeningMotion` reserva el estado inicial antes de pintar y lo libera en caso de interrupción o vencimiento del presupuesto. Los desplegables y filtros conservan la actualización inmediata del DOM.
 
 `data-feedback-arrive` reutiliza una sola entrada CSS para errores de campo y estados de envío. `TextLink` reutiliza `data-card-arrow`, con `--motion-arrow-pressed-x` y `--motion-arrow-pressed-y` para su estado de presión.
 
@@ -58,25 +58,54 @@ El H1 de los héroes inmersivos permanece visible desde el primer render. Los de
 2. Mantén el estado final en el HTML/CSS; comprueba foco, zoom, reduced motion y móvil. Limita objetivos y conserva semántica de teclado. Para títulos de texto plano reutiliza `splitHeading()`; para composiciones tipográficas más complejas evalúa `splitText({ accessible: true })`. En ambos casos, conserva el original accesible y revierte el DOM. El arrastre requiere un control alternativo.
 3. Conecta el patrón al ciclo de vida, a tokens CSS y a un preview real. Importa solo el módulo que se usa. Para cambiar de versión, usa `npm install --save-exact animejs@4`, revisa la API y el lock, repite `npm run ci:check` y las pruebas de navegador y compara el tamaño servido.
 
-## Primera etapa aprobada
+## Contratos aprobados vigentes
 
 | Patrón | Duración base | Configuración y páginas |
 | --- | ---: | --- |
 | Kinetic Typography | `--duration-hero` 1250 ms | `ImmersiveHero`: Inicio, Empresas y Formación. Compresión escalonada, máscara de la descripción y asentamiento de acciones. |
-| Layered Assembly | `--duration-assembly` 1350 ms | `VerticalCard`: I3; el escalonado se limita al grupo que entra junto. `--motion-distance-assembly` recorre una altura del marco de imagen, que actúa como máscara fija. |
-| Rolling Digits | `--duration-metrics` 1400 ms | `RollingValue`: I4 y F5; densidades `compact` y `display`. Los separadores y unidades no ruedan; `data-motion-rule` traza el borde existente. |
+| Rolling Digits | `--duration-metrics` 1400 ms | `RollingValue`: I4 y F5; pista de `--motion-duration-digit` (850 ms), `--motion-stagger-digit` (55 ms) y `--motion-stagger-metric` (80 ms). |
 | Narrative Flow | `--duration-narrative` 1300 ms | I2, encabezado de I4 y EM3. Líneas según el ancho disponible, borde opcional, párrafos y enlaces. |
 | Organic Reveal | `--duration-organic` 1520 ms | `ClosingCTA`: Inicio, Formación, Equipo y Comunidad. La esquina de la elipse sigue el anclaje de la foto; la variante apilada parte del centro inferior. |
-| Compositional Convergence | `--duration-convergence` 1380 ms | `FormCTA` ilustrado: EM6 y F7; direcciones según orden y lado del arte. Marca filas con `data-scene-row`. |
-| Landscape Expansion | `--duration-landscape` 1430 ms | `CollaborationCard`: EM2. Comparte las máscaras de Organic Reveal y aplica desfases al entrar juntas. |
-| Signal Build | `--duration-signal-build` 1430 ms | `InitiativeGrid` en Inicio y Empresas. Trazo lineal y activaciones según distancia en el recorrido real. |
-| Active Trace | `--duration-active-trace` 980 ms | Las mismas tarjetas, por puntero fino o `:focus-visible`. Pulso local sobre el SVG completo. |
+| Compositional Convergence | `--duration-convergence` 1380 ms | `FormCTA` ilustrado: EM6 y F7. Cada `data-scene-row` entra de derecha a izquierda desde el 36%, con `--motion-distance-convergence-row` (24 px), `--motion-duration-convergence-row` (420 ms), `--motion-stagger-convergence-row` (100 ms sin tope) y `--editorial-ease-out`. Cada campo entra con su etiqueta. El contenedor conserva su eje de convergencia. |
+| Deep Staggered Lift | `--duration-deep-lift` 950 ms | Verticales y alianzas. `--motion-stagger-deep` (120 ms). |
+| Catalog Lift | `--duration-catalog-lift` 720 ms | Directorios; `--motion-stagger-catalog` (100 ms), compartido con Editorial Stagger y retratos horizontales. |
+| Progressive Construction | `--duration-signal-build` hasta 1780 ms | `InitiativeGrid` en Inicio y Empresas. Trazo lineal y relleno con `--motion-ease-construct-fill`. |
+| Active Trace | `--duration-active-trace` 980 ms | Las mismas rutas, por puntero fino o `:focus-visible`. |
+| Icon Assembly | `--duration-icon-assembly` 830 ms, hasta 1050 ms según el número de piezas | `--duration-icon-hover` (530 ms por pieza). |
+| Cinematic Reveal | `--duration-cinematic` 1500 ms | `--motion-stagger-cinematic` (160 ms); `--motion-radius-reveal` (9 px), compartido con Horizontal Sweep. |
+| Horizontal Sweep | `--duration-horizontal-sweep` hasta 1410 ms | Evento destacado. `--motion-ease-sweep` para la máscara. |
+| Editorial Stagger | `--duration-editorial-stagger` 560 ms | Filas de Comunidad. |
+| Portrait Reveal | `--duration-portrait` hasta 1170 ms | Dirección: `--motion-stagger-portrait` (130 ms). Horizontal: 870 ms por ficha. |
+| Rising Horizon | `--duration-rising-horizon` 1450 ms | Footer compartido: imagen, identidad y columnas. |
+| Landscape Assembly | `--duration-geo` hasta 1520 ms | Cuatro paisajes; `--motion-ease-geo` interpola el desplazamiento, la opacidad tiene su propio reloj. |
 
-Las duraciones son bases de las coreografías, cuyos solapamientos son posiciones relativas. El escalonado tipográfico usa `--motion-stagger-word` (34 ms), `--motion-stagger-line` (64 ms) y `--motion-stagger-digit` (28 ms). El H1 lee `--motion-shift-word` (0,16 em), `--motion-scale-word` (0,78) y `--motion-scale-word-settle` (1,035); los botones usan `--motion-scale-action` (0,96) y los paisajes `--motion-scale-landscape-entry` (1,045). La expansión elíptica usa `--motion-ease-mask` (`cubic-bezier(0.45, 0, 0.25, 1)`); el motor resuelve las curvas CSS con `cubicBezier()` de Anime.js. Los carretes usan `--motion-reel-steps` (4) o `--motion-reel-steps-compact` (3). La presencia de módulos y la señal de hover usan `--motion-opacity-module` (0,24) y `--motion-opacity-trace` (0,7). El resto de distancias, curvas y escalones de grupo reutiliza los tokens existentes.
+Los dos casquetes de Investigación conservan el mismo reloj de nieve: inicio a 160 ms, 900 ms de desplazamiento y 225 ms de opacidad lineal. Cada recorte viaja con la ladera correspondiente; una transformación inversa en su interior mantiene la trayectoria independiente del casquete. El SVG usa las siluetas de ambas montañas para definir los recortes.
 
-`InitiativeArt` define las cuatro geometrías sobre una caja común de 310 × 140. Las conexiones visitan los centros de los módulos; las distancias entre esos centros fijan el tiempo de cada visita. La primera visita arma el módulo y todas las visitas disparan su pulso. `signal.ts` reutiliza los tweens geométricos de Anime.js por trayectoria fija y restaura los atributos de dibujo al terminar. El marco de Investigación es conceptual. Los radios, trazos y posiciones del SVG son coordenadas de arte, no variables de interfaz.
+Las acciones de Kinetic Typography parten de `--motion-opacity-kinetic-action: 0` desde la guarda de apertura hasta el inicio de su propia pista (800 ms + 100 ms por acción). La preparación mantiene su plazo de salida y el foco asienta la escena.
 
-Las secuencias de entrada parten del HTML completo y duran una sola entrada. El foco o la interacción revierten la composición a su estado final. FormCTA mantiene los campos como DOM nativo y solo enmascara la superficie decorativa, el título, el texto y el arte; el botón y los campos siguen recibiendo puntero y foco. Los cambios de preferencia, navegación, ocultación o ancho cancelan el trabajo activo. Los demos usan `patterns.ts` y conservan los controles compatibles. Véase el [informe de esta etapa](motion-stage-one.md) para resultados y evidencias.
+Las duraciones base definen las proporciones de cada pista. Narrative Flow reutiliza `--motion-stagger-line` (64 ms). Organic Reveal conserva `--motion-scale-landscape-entry` (1,045), `--motion-scale-action` y `--motion-ease-mask`. Los carretes usan `--motion-reel-steps` (4) o `--motion-reel-steps-compact` (3).
+
+El hover de Comunidad lee `--duration-event-hover` (250 ms) y `--duration-event-image` (350 ms); Equipo lee `--duration-portrait-hover` (240 ms) y `--duration-portrait-image` (400 ms). Comparten `--motion-scale-editorial-hover` (1,025) y `--motion-ease-media-hover`. Las flechas editoriales leen `--duration-editorial-arrow` (220 ms), `--motion-arrow-editorial-x` (3 px), `--motion-arrow-editorial-y` (−2 px) y, en iniciativas, `--motion-arrow-initiative-x` (2 px).
+
+Kinetic Typography tiene parámetros propios: `--motion-stagger-kinetic-word`, `--motion-stagger-kinetic-action`, `--motion-duration-kinetic-word`, `--motion-delay-kinetic-copy`, `--motion-duration-kinetic-copy`, `--motion-delay-kinetic-action`, `--motion-duration-kinetic-action`, `--motion-distance-kinetic-word`, `--motion-distance-kinetic-overshoot`, `--motion-scale-kinetic-word`, `--motion-scale-kinetic-settle`, `--motion-opacity-kinetic-word`, `--motion-scale-kinetic-action` y `--motion-scale-kinetic-action-settle`. El intervalo es constante incluso en títulos largos.
+
+La entrada usa `--motion-ease-kinetic-entry`, el asentamiento usa `--motion-ease-kinetic-settle` y las acciones comienzan con `--motion-opacity-kinetic-action`.
+
+La secuencia usa 710 ms por palabra con 100 ms de separación, estado inicial invisible y origen central inferior. La descripción empieza a los 550 ms y las acciones a los 800 ms. Las pistas mantienen el estado inicial durante su espera; los controles del Playground usan la misma implementación. El límite de espera de apertura admite unidades `ms` y `s`, también cuando el CSS se minifica.
+
+La revisión de la apertura en Chromium 157, móvil de 390 × 900 y CPU ×4 comparó cinco visitas frías intercaladas por versión, con servidor local y una ventana de 2,2 s. Medianas y rangos mínimo–máximo, anterior → corrección:
+
+| Hero | LCP (ms) | Hilo principal (ms) | JS inicial decodificado (B) | Desplazamiento acumulado observado |
+| --- | --- | --- | --- | --- |
+| Inicio | 112 [100–128] → 112 [104–128] | 418 [371–429] → 404 [394–441] | 33.147 → 34.094 | 0 → 0 |
+| Empresas | 116 [100–120] → 108 [104–116] | 310 [297–322] → 288 [284–305] | 38.161 → 39.108 | 0 → 0 |
+| Formación | 116 [108–128] → 120 [116–120] | 320 [310–345] → 303 [292–317] | 33.499 → 34.446 | 0 → 0 |
+
+Son mediciones de laboratorio, no INP ni una garantía de rendimiento en dispositivos reales. El desplazamiento suma eventos sin entrada reciente, sin aplicar ventanas de sesión CLS. Las grabaciones locales de los tres heroes, a 1× y 0,5× en 390 y 1440 px, están en `/tmp/opencode/kinetic-final/`.
+
+`InitiativeArt` define las cuatro geometrías sobre una caja común de 340 × 170. `signal.ts` mide cada geometría una vez, usa el reloj de Anime.js para el trazado y restaura las propiedades temporales al terminar. El color contextual se resuelve en los tokens `--initiative-*`. Los radios, trazos y posiciones del SVG son coordenadas de arte.
+
+Las secuencias de entrada parten del HTML completo y duran una sola entrada. El foco o la interacción revierten la composición a su estado final. FormCTA mantiene los campos como DOM nativo y solo enmascara la superficie decorativa, el título, el texto y el arte; el botón y los campos siguen recibiendo puntero y foco. Los cambios de preferencia, navegación, ocultación o ancho cancelan el trabajo activo. Los demos usan `patterns.ts` y conservan los controles compatibles. Véanse los informes de la [primera](motion-stage-one.md) y [segunda etapa](motion-stage-two.md) para resultados y evidencias.
 
 ## Verificación
 

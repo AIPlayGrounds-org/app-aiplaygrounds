@@ -1,0 +1,51 @@
+<script is:inline>
+  {
+    const root = document.currentScript.parentElement;
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const rect = root.getBoundingClientRect();
+    if (
+      !root.closest('[data-motion-manual]') &&
+      rect.top < innerHeight &&
+      rect.bottom >= 0 &&
+      motion.matches &&
+      !document.hidden &&
+      Element.prototype.animate &&
+      navigation?.type !== 'back_forward'
+    ) {
+      const styles = getComputedStyle(root);
+      const delay = (name) => {
+        const raw = styles.getPropertyValue(name).trim();
+        const time = /^(\d*\.?\d+)(ms|s)$/.exec(raw);
+        return time && Number(time[1]) * (time[2] === 's' ? 1000 : 1);
+      };
+      const budget = delay('--motion-delay-opening-max');
+      const preflight = delay('--motion-delay-scene-preflight');
+      const html = document.documentElement;
+      const releasePreflight = () =>
+        html.removeAttribute('data-scene-preflight');
+      if (preflight) {
+        html.setAttribute('data-scene-preflight', '');
+        setTimeout(releasePreflight, preflight);
+      }
+      if (budget) {
+        root.setAttribute('data-opening-pending', '');
+        const lifetime = new AbortController();
+        const { signal } = lifetime;
+        const release = () => {
+          if (root.hasAttribute('data-opening-pending')) {
+            root.removeAttribute('data-opening-pending');
+            root.setAttribute('data-opening-expired', '');
+          }
+          releasePreflight();
+          lifetime.abort();
+        };
+        setTimeout(release, budget);
+        root.addEventListener('focusin', release, { signal });
+        motion.addEventListener('change', release, { signal });
+        document.addEventListener('visibilitychange', release, { signal });
+        window.addEventListener('pagehide', release, { signal });
+      }
+    }
+  }
+</script>

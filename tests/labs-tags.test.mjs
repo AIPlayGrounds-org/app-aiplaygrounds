@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import postcss from 'postcss';
-import { compactHeroArt } from '../src/components/site/compact-hero-art.ts';
 
 function luminance(hex) {
   const [r, g, b] = hex
@@ -31,8 +30,17 @@ test('los cuatro fondos de alcance mantienen contraste con el texto oscuro', () 
         colors.set(declaration.prop, declaration.value);
     });
   const foreground = luminance(colors.get('--web-light-text'));
-  for (const [name, { palette }] of Object.entries(compactHeroArt)) {
-    const token = palette[2].slice(4, -1);
+  const scopes = readFileSync(
+    new URL('../src/components/labs/ProductTags.astro', import.meta.url),
+    'utf8',
+  );
+  const backgroundTokens = [
+    ...scopes.matchAll(
+      /\b(Individual|Team|Organization|Enterprise): 'var\((--[^)]+)\)'/g,
+    ),
+  ];
+  assert.equal(backgroundTokens.length, 4);
+  for (const [, name, token] of backgroundTokens) {
     assert.ok(
       colors.has(token),
       `${name}: el pigmento debe existir en tokens.css`,

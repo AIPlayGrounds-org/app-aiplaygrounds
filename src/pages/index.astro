@@ -14,29 +14,7 @@ import ClosingCTA from '../components/site/ClosingCTA.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const fields = [
-  {
-    title: 'AI Foundations',
-    image: inicioImages.foundations,
-    text: 'Cómo funcionan los modelos y métodos de inteligencia artificial, cómo evaluarlos y cómo mejorarlos. AI Foundations se ocupa de los fundamentos técnicos de la IA.',
-  },
-  {
-    title: 'AI for Software',
-    image: inicioImages.software,
-    text: 'IA aplicada al diseño, la construcción, las pruebas y la mejora del software. El proceso de desarrollo y el criterio para trabajar con IA están en el centro.',
-  },
-  {
-    title: 'AI for Science',
-    image: inicioImages.science,
-    text: 'Inteligencia artificial aplicada a preguntas y procesos científicos, con atención a los datos, el método y la validación de los resultados.',
-  },
-  {
-    title: 'AI for Finance',
-    image: inicioImages.finance,
-    text: 'Aplicaciones de inteligencia artificial a problemas y procesos financieros: su utilidad, sus riesgos y las decisiones que requieren criterio humano.',
-  },
-];
+import { verticals } from '../data/verticals';
 ---
 
 <BaseLayout
@@ -90,7 +68,7 @@ const fields = [
         aplicaciones en software, ciencia y finanzas.
       </p>
       <div class="fields" data-scene-group>
-        {fields.map((field) => (
+        {verticals.map((field) => (
           <VerticalCard {...field} />
         ))}
       </div>
@@ -224,6 +202,7 @@ const fields = [
 
     <ClosingCTA
       id="I8"
+      panoramic
       title="La próxima conversación puede empezar contigo"
       paragraphs={[
         'Si la IA también te mueve a aprender y compartir, nuestra comunidad está abierta. Acércate a sus actividades y al grupo de WhatsApp.',
@@ -239,7 +218,7 @@ const fields = [
       ]}
     />
   </main>
-  <SiteFooter reveal />
+  <SiteFooter />
   <EditorialMotion />
 </BaseLayout>
 

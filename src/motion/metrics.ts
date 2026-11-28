@@ -8,10 +8,12 @@ export function rollingDigits(
   options: SequenceOptions = {},
 ) {
   return nativeSequence(root, 'metrics', options, (run) => {
-    const { all, add, spread, rules, tokens, disposal } = run;
-    const offset = spread('--motion-stagger-digit', 0.11);
-    let index = 0;
-    for (const value of all('[data-rolling-value]')) {
+    const { all, add, rules, tokens, disposal } = run;
+    const interval = options.stagger ?? tokens.ms('--motion-stagger-digit');
+    const groupInterval =
+      options.stagger ?? tokens.ms('--motion-stagger-metric');
+    const duration = tokens.ms('--motion-duration-digit') / 1400;
+    for (const [group, value] of all('[data-rolling-value]').entries()) {
       const steps = Math.round(
         tokens.number(
           value.dataset.rollingValue === 'compact'
@@ -20,9 +22,9 @@ export function rollingDigits(
         ) * run.intensity,
       );
       if (steps < 1) continue;
-      for (const digit of value.querySelectorAll<HTMLElement>(
-        '[data-rolling-digit]',
-      )) {
+      for (const [index, digit] of [
+        ...value.querySelectorAll<HTMLElement>('[data-rolling-digit]'),
+      ].entries()) {
         const actual = Number(
           digit.querySelector('[data-digit-face]')?.textContent,
         );
@@ -38,7 +40,7 @@ export function rollingDigits(
         ).join('\n');
         digit.append(reel);
         disposal.push(() => reel.remove());
-        const delay = offset(index++);
+        const delay = group * groupInterval + index * interval;
         add(
           [reel],
           {
@@ -48,7 +50,7 @@ export function rollingDigits(
             ],
           },
           0,
-          0.89,
+          duration,
           () => delay,
         );
       }

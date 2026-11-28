@@ -9,7 +9,11 @@ import AcademyMotif from '../components/site/AcademyMotif.astro';
 import ImmersiveHero from '../components/site/ImmersiveHero.astro';
 import { inicioImages } from '../assets/inicio';
 import { motionPatterns } from './motion-patterns';
-import { approvedMotion, sequenceSources } from './approved-motion';
+import {
+  approvedMotion,
+  approvedVariants,
+  sequenceSources,
+} from './approved-motion';
 import ApprovedMotionExample from './ApprovedMotionExample.astro';
 import type { SequenceName } from '../motion/scene';
 import UsageDetails from './UsageDetails.astro';
@@ -99,6 +103,7 @@ const modes: Record<string, string[]> = {
               <InformationalCard
                 title="Dibujo de trazos"
                 description="El mismo motivo de Formación."
+                demoDraw
               >
                 <AcademyMotif slot="icon" name="workshop" />
               </InformationalCard>
@@ -215,12 +220,16 @@ const modes: Record<string, string[]> = {
       </div>
       {id !== 'microinteractions' && (
         <div class="play-controls motion-controls">
-          {modes[id] && (
+          {(modes[id] || (isApproved(id) && approvedVariants[id])) && (
             <label>
-              Patrón{' '}
+              Variante{' '}
               <select data-motion-field="mode">
-                {modes[id].map((mode) => (
-                  <option value={mode}>{mode}</option>
+                {Object.entries(
+                  isApproved(id)
+                    ? (approvedVariants[id] ?? {})
+                    : Object.fromEntries(modes[id].map((mode) => [mode, mode])),
+                ).map(([mode, label]) => (
+                  <option value={mode}>{label}</option>
                 ))}
               </select>
             </label>
@@ -252,7 +261,8 @@ const modes: Record<string, string[]> = {
             </label>
           )}
           {(['entrance-exit', 'sequences', 'typography', 'svg'].includes(id) ||
-            (isApproved(id) && id !== 'trace')) && (
+            (isApproved(id) &&
+              !['trace', 'organic', 'convergence'].includes(id))) && (
             <label>
               Stagger (ms){' '}
               <input
@@ -292,7 +302,18 @@ const modes: Record<string, string[]> = {
             </label>
           )}
           {(id === 'entrance-exit' ||
-            (isApproved(id) && id !== 'narrative')) && (
+            (isApproved(id) &&
+              [
+                'kinetic',
+                'lift',
+                'catalog',
+                'geo',
+                'metrics',
+                'signal',
+                'trace',
+                'organic',
+                'convergence',
+              ].includes(id))) && (
             <label>
               Intensidad{' '}
               <input

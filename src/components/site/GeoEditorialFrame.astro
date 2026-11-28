@@ -1,0 +1,54 @@
+---
+interface Props {
+  viewBox: string;
+  preserveAspectRatio?: string;
+  fade?: { id: string; middle: number; opacity: number; end: number };
+  class?: string;
+  surface?: string;
+  label?: string;
+  'data-compact-motion'?: boolean;
+}
+const { fade, label, surface, ...attributes } = Astro.props;
+const [, , width, height] = attributes.viewBox.split(' ');
+---
+
+<svg
+  {...attributes}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  style={surface ? { background: surface } : undefined}
+>
+  {(fade || Astro.slots.has('defs')) && (
+    <defs>
+      {fade && (
+        <>
+          <linearGradient id={`${fade.id}-fade`}>
+            <stop offset="0" stop-color="var(--brand-white)" stop-opacity="0" />
+            <stop
+              offset={fade.middle}
+              stop-color="var(--brand-white)"
+              stop-opacity={fade.opacity}
+            />
+            <stop offset={fade.end} stop-color="var(--brand-white)" />
+          </linearGradient>
+          <mask
+            id={`${fade.id}-mask`}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            {width}
+            {height}
+          >
+            <rect {width} {height} fill={`url(#${fade.id}-fade)`} />
+          </mask>
+        </>
+      )}
+      <slot name="defs" />
+    </defs>
+  )}
+  <g mask={fade ? `url(#${fade.id}-mask)` : undefined}>
+    <slot />
+  </g>
+</svg>

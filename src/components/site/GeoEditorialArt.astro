@@ -1,0 +1,56 @@
+---
+import GeoEditorialFrame from './GeoEditorialFrame.astro';
+import {
+  collaborationArt,
+  geoFill,
+  verticalArt,
+} from './geo-editorial-landscapes';
+import { workspaceArt, workspaceLayers } from './geo-workspace';
+
+type Props = { class?: string } & (
+  | {
+      variant: keyof typeof verticalArt | keyof typeof workspaceArt;
+      id?: never;
+    }
+  | { variant: keyof typeof collaborationArt; id: string }
+);
+const { variant, id, ...attributes } = Astro.props;
+const scenes = { ...verticalArt, ...collaborationArt, ...workspaceArt };
+const scene = scenes[variant];
+const surface = 'surface' in scene ? geoFill(scene.surface) : undefined;
+const layers =
+  'device' in scene
+    ? workspaceLayers(scene)
+    : [{ shapes: scene.shapes, transform: undefined }];
+const fade = id
+  ? { id: `${id}-geo`, middle: 0.22, opacity: 0.55, end: 0.46 }
+  : undefined;
+---
+
+<GeoEditorialFrame
+  {...attributes}
+  viewBox={scene.viewBox}
+  preserveAspectRatio={surface ? 'xMidYMin slice' : 'xMaxYMax meet'}
+  {surface}
+  {fade}
+>
+  {layers.map(({ shapes, transform }) => (
+    <g {transform}>
+      {shapes.map(({ tag: Shape, ...attributes }) =>
+        'content' in attributes ? (
+          <text
+            x={attributes.x}
+            y={attributes.y}
+            fill={attributes.fill}
+            font-size={attributes['font-size']}
+            text-anchor={attributes['text-anchor']}
+          >
+            {attributes.content}
+          </text>
+        ) : (
+          <Shape {...attributes} />
+        ),
+      )}
+    </g>
+  ))}
+</GeoEditorialFrame>

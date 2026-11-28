@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import SceneMotion from './SceneMotion.astro';
+import OpeningMotion from './OpeningMotion.astro';
 
 interface Props {
   id: string;
@@ -42,6 +43,7 @@ const {
     '--hero-mobile-position': mobilePosition,
   }}
 >
+  {animate && <OpeningMotion />}
   <Image
     src={image}
     alt=""
@@ -65,6 +67,12 @@ const {
 <SceneMotion />
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero[data-opening-pending] :is(h1, [data-scene-copy]),
+    .hero[data-opening-pending] [data-scene-actions] > :global(*) {
+      opacity: 0;
+    }
+  }
   .hero {
     min-height: 48rem;
     position: relative;

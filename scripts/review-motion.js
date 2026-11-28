@@ -17,26 +17,30 @@ export default async function reviewMotion(page, origin) {
     await page.waitForFunction(() => {
       const cards = [
         ...document.querySelectorAll(
-          '#I3 [data-scene="assembly"] [data-scene-title]',
+          '#I3 [data-scene="lift"] [data-scene-card]',
         ),
       ];
-      const masks = new Set(
-        cards.map((card) => getComputedStyle(card).clipPath),
+      const delays = new Set(
+        cards.flatMap((card) =>
+          card
+            .getAnimations()
+            .map((animation) => animation.effect.getTiming().delay),
+        ),
       );
-      return !masks.has('none') && masks.size > 1;
+      return delays.has(0) && delays.has(120);
     });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('#I3 [data-scene-title]')].every(
-        (title) => getComputedStyle(title).clipPath === 'none',
+      [...document.querySelectorAll('#I3 [data-scene-card]')].every(
+        (card) => getComputedStyle(card).transform === 'none',
       ),
     );
     await verticals.scrollIntoViewIfNeeded();
     if (
       await verticals
-        .locator('[data-scene-title]')
-        .evaluateAll((titles) =>
-          titles.some((title) => getComputedStyle(title).clipPath !== 'none'),
+        .locator('[data-scene-card]')
+        .evaluateAll((cards) =>
+          cards.some((card) => getComputedStyle(card).transform !== 'none'),
         )
     )
       throw new Error('El grupo editorial se repitió al invertir el scroll.');
@@ -67,13 +71,18 @@ export default async function reviewMotion(page, origin) {
     await page.goto(`${origin}/formacion/`);
     await page.goBack();
     await page.goForward();
-    const card = page.locator('[data-motion-draw="motif"]').first();
+    const card = page.locator('[data-scene="icon"]').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(2, 2);
     await card.hover();
     await page.waitForFunction(() =>
       Boolean(
         document
-          .querySelector('[data-motion-draw="motif"]')
-          ?.getAnimations({ subtree: true }).length,
+          .querySelector('[data-scene="icon"]')
+          ?.getAnimations({ subtree: true })
+          .some((animation) =>
+            animation.effect.getKeyframes().some(({ translate }) => translate),
+          ),
       ),
     );
     for (let index = 0; index < 3; index++) {
@@ -82,9 +91,9 @@ export default async function reviewMotion(page, origin) {
     }
     await page.mouse.move(2, 2);
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('[data-motion-draw] svg path')].every(
-        (path) => !path.getAnimations().length,
-      ),
+      [
+        ...document.querySelectorAll('[data-scene="icon"] [data-icon-part]'),
+      ].every((path) => !path.getAnimations().length),
     );
 
     await page.goto(`${origin}/design-system/#motion`);

@@ -8,14 +8,14 @@ export default async function reviewMotionStage(
     '/': {
       kinetic: '#I1',
       narrative: '#I2',
-      assembly: '#I3 [data-scene]',
+      lift: '#I3 [data-scene]',
       metrics: '#I4 .stat',
       signal: '#I5 [data-scene]',
       organic: '#I8 [data-scene]',
     },
     '/empresas/': {
       kinetic: '#EM1',
-      landscape: '#EM2 [data-scene]',
+      lift: '#EM2 [data-scene]',
       narrative: '#EM3',
       signal: '#EM4 [data-scene]',
       convergence: '#EM6 [data-scene]',
@@ -32,12 +32,11 @@ export default async function reviewMotionStage(
   const motion = {
     kinetic: '[data-word]',
     narrative: '.motion-heading-line',
-    assembly: '[data-scene-art]',
+    lift: '[data-scene-card]',
     metrics: '.motion-reel',
     organic: '[data-scene-art]',
-    landscape: '[data-scene-art]',
     convergence: '[data-scene-surface]',
-    signal: '[data-signal-path][draw]',
+    signal: '[data-dashed-piece][mask]',
   };
   const assert = (condition, message) => {
     if (!condition) throw new Error(message);
@@ -65,7 +64,7 @@ export default async function reviewMotionStage(
     );
   const wait = (locator, state = 'attached') =>
     locator.waitFor({ state, timeout: 4500 });
-  const native = ['assembly', 'organic', 'landscape', 'convergence'];
+  const native = ['lift', 'organic', 'convergence'];
   const waitForTrack = (root, selector, running = true) =>
     page.waitForFunction(
       ({ selector, running, root }) => {
@@ -77,7 +76,10 @@ export default async function reviewMotionStage(
               effect.constructor === window.Animation &&
               effect.effect
                 .getKeyframes()
-                .some((frame) => frame.clipPath || frame.translate),
+                .some(
+                  (frame) =>
+                    frame.clipPath || frame.translate || frame.transform,
+                ),
           );
         return Boolean(hasTrack) === running;
       },
@@ -137,23 +139,25 @@ export default async function reviewMotionStage(
     const initiatives = page.locator('#EM4 [data-scene="signal"]');
     const first = initiatives.first();
     const tracer = first.locator('[data-signal-trace]');
+    const activeTrace = '[data-signal-trace][stroke-dasharray]';
     await enter(first);
-    await wait(first.locator('[data-signal-path][draw]'));
+    await wait(first.locator(motion.signal).first());
+    await wait(first.locator(motion.signal).first(), 'detached');
     await hoverTitle(first);
-    await wait(first.locator('[data-signal-trace][draw]'));
+    await wait(first.locator(activeTrace));
     assert(
-      !(await first.locator('[data-signal-path][draw]').count()),
+      !(await first.locator(motion.signal).count()),
       'El hover superpuso la construcción',
     );
     for (let index = 0; index < 3; index++) {
       await page.mouse.move(2, 2);
       await hoverTitle(first);
     }
-    await wait(first.locator('[data-signal-trace][draw]'), 'detached');
+    await wait(first.locator(activeTrace), 'detached');
     await page.mouse.move(2, 2);
     await first.locator('a').focus();
-    await wait(first.locator('[data-signal-trace][draw]'));
-    await wait(first.locator('[data-signal-trace][draw]'), 'detached');
+    await wait(first.locator(activeTrace));
+    await wait(first.locator(activeTrace), 'detached');
     await first.evaluate((card) =>
       card.dispatchEvent(
         new PointerEvent('pointerenter', { pointerType: 'touch' }),
@@ -161,7 +165,7 @@ export default async function reviewMotionStage(
     );
     await twoFrames();
     assert(
-      !(await tracer.getAttribute('draw')),
+      !(await tracer.getAttribute('stroke-dasharray')),
       'El puntero táctil activó la traza',
     );
 
@@ -187,23 +191,41 @@ export default async function reviewMotionStage(
     );
 
     await page.goto(`${origin}/`);
-    const assembly = page.locator('#I3 [data-scene]').first();
-    await enter(assembly);
-    await waitForScene(assembly, 'assembly');
+    const lift = page.locator('#I3 [data-scene]').first();
+    await enter(lift);
+    await waitForScene(lift, 'lift');
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await waitForScene(assembly, 'assembly', false);
-    await enter(assembly);
+    await waitForScene(lift, 'lift', false);
+    await enter(lift);
     await twoFrames();
-    await waitForScene(assembly, 'assembly', false);
+    await waitForScene(lift, 'lift', false);
     await page.goto(`${origin}/formacion/`);
     await page.goBack();
     await twoFrames();
-    await waitForScene(assembly, 'assembly', false);
+    await waitForScene(lift, 'lift', false);
     await page.goForward();
     assert(
       await page.getByRole('heading', { level: 1 }).isVisible(),
       'Fallo tras atrás/adelante',
     );
+
+    await page.goto(`${origin}/`);
+    await enter(lift);
+    await waitForScene(lift, 'lift');
+    await page.evaluate(() => {
+      // Headless tabs are not reliably backgrounded by bringToFront().
+      Object.defineProperty(document, 'hidden', {
+        configurable: true,
+        value: true,
+      });
+      document.dispatchEvent(new window.Event('visibilitychange'));
+    });
+    await waitForScene(lift, 'lift', false);
+    await page.evaluate(() => {
+      delete document.hidden;
+      document.dispatchEvent(new window.Event('visibilitychange'));
+    });
+    await waitForScene(lift, 'lift', false);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${origin}/`);
@@ -213,7 +235,7 @@ export default async function reviewMotionStage(
     assert(
       !(await page
         .locator(
-          '[data-signal-path][draw], [data-signal-trace][draw], .motion-reel, [data-word]',
+          `[data-dashed-piece][mask], ${activeTrace}, .motion-reel, [data-word]`,
         )
         .count()),
       'Reduced motion dejó movimiento activo',
@@ -223,35 +245,12 @@ export default async function reviewMotionStage(
     assert(
       (await page.locator('#motion-signal [data-initiative-art]').count()) ===
         4,
-      'Falta una ilustración modular',
+      'Falta una ilustración de Editorial técnico',
     );
     const ids = await page
       .locator('[data-initiative-art]')
       .evaluateAll((art) => art.map((svg) => svg.id));
     assert(new Set(ids).size === ids.length, 'IDs de SVG repetidos');
-    await page
-      .locator('#motion-trace [data-scene]')
-      .last()
-      .evaluate(async (card, modulePath) => {
-        const { patterns } = await import(modulePath);
-        const animate = await patterns.trace();
-        const node = [...card.querySelectorAll('[data-signal-stop]')].find(
-          (stop) => stop.dataset.signalStop.includes(' '),
-        );
-        if (!node) throw new Error('Faltan los regresos al nodo central');
-        const pulse = node.querySelector('[data-signal-pulse]');
-        const effect = animate(card, { manual: true, duration: 1000 });
-        effect.pause();
-        try {
-          for (const visit of node.dataset.signalStop.split(' ').map(Number)) {
-            effect.seek(visit * 790 + 38);
-            if (Number(getComputedStyle(pulse).opacity) < 0.5)
-              throw new Error('La señal no activó el nodo al regresar');
-          }
-        } finally {
-          effect.revert();
-        }
-      }, '/src/motion/patterns.ts');
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert(
@@ -282,12 +281,13 @@ export default async function reviewMotionStage(
       const card = page.locator('#I3 [data-scene]').first();
       await enter(card);
       await requested;
-      const title = card.locator('[data-scene-title]');
-      assert(
-        await title.evaluate((el) => getComputedStyle(el).clipPath === 'none'),
-        'Se ocultó texto mientras cargaba el módulo',
-      );
+      const surface = card.locator('[data-scene-card]');
+      await card.locator('h3').waitFor();
       await page.waitForTimeout(240);
+      assert(
+        await card.evaluate((el) => getComputedStyle(el).opacity === '1'),
+        'La entrada lenta no liberó la tarjeta',
+      );
       const received = page.waitForResponse((response) =>
         response.url().includes('/src/motion/assembly.ts'),
       );
@@ -295,7 +295,9 @@ export default async function reviewMotionStage(
       await received;
       await twoFrames();
       assert(
-        await title.evaluate((el) => getComputedStyle(el).clipPath === 'none'),
+        await surface.evaluate(
+          (el) => getComputedStyle(el).transform === 'none',
+        ),
         'El módulo tardío volvió a ocultar texto visible',
       );
     } finally {
@@ -310,19 +312,15 @@ export default async function reviewMotionStage(
       await status.getByText('En reproducción.').waitFor();
       await demo.locator('[data-motion-field="progress"]').fill('45');
       await status.getByText('En pausa.').waitFor();
-      if (id === 'trace')
-        await wait(demo.locator('[data-signal-trace][draw]').first());
+      if (id === 'trace') await wait(demo.locator(activeTrace).first());
       else await waitForScene(demo, id);
       await demo.locator('[data-motion-action="reset"]').click();
       if (id === 'trace')
-        await wait(
-          demo.locator('[data-signal-trace][draw]').first(),
-          'detached',
-        );
+        await wait(demo.locator(activeTrace).first(), 'detached');
       else await waitForScene(demo, id, false);
     }
     assert(!errors.length, errors.join('\n'));
-    return 'Motion: 25 vistas, nueve demos, interrupción, foco, tacto y movimiento reducido.';
+    return 'Motion: entradas públicas, catálogo, interrupción, foco, tacto y movimiento reducido.';
   } finally {
     page.off('pageerror', onError);
     page.off('console', onConsole);

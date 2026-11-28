@@ -15,6 +15,12 @@ const routes = {
   '/empresas/': ['#EM2', '#EM3', '#EM4', '#EM6'],
   '/formacion/': ['#F6', '#F5', '#F7'],
 };
+if (process.env.MOTION_STAGE_TWO === '1') {
+  routes['/formacion/'] = ['#F3', '#F2', '#F4', '#F5', '#F6', '#F7'];
+  routes['/ai-labs/'] = ['#B1'];
+  routes['/comunidad/'] = ['#C3 [data-featured]', '#C4', '.footer'];
+  routes['/equipo/'] = ['#E3', '.footer'];
+}
 const conditions = detailed
   ? [{ width: 390, cpu: 4, latency: 0 }]
   : [

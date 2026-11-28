@@ -1,35 +1,38 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Card from '../ui/Card.astro';
+import GeoEditorialArt from './GeoEditorialArt.astro';
 import SceneMotion from './SceneMotion.astro';
+import type { verticalArt } from './geo-editorial-landscapes';
 
 interface Props {
   title: string;
-  image: ImageMetadata;
+  illustration: keyof typeof verticalArt;
   text: string;
 }
-const { title, image, text } = Astro.props;
+const { title, illustration, text } = Astro.props;
+const tone = {
+  foundations: 'lilac',
+  terraces: 'water',
+  observatory: 'grove',
+  commerce: 'sand',
+}[illustration];
 ---
 
-<article data-scene="assembly">
-  <Card class="field-card" surface="elevated" density="none" edge="outline">
+<article data-scene="lift">
+  <Card
+    data-scene-card
+    class="field-card"
+    style={{ '--vertical-tone': `var(--editorial-${tone})` }}
+    surface="elevated"
+    density="none"
+    edge="outline"
+  >
     <div class="field-copy">
-      <h3 data-scene-title>{title}</h3>
-      <p data-scene-copy>{text}</p>
+      <h3>{title}</h3>
+      <p>{text}</p>
     </div>
     <div class="field-art">
-      <div data-scene-art>
-        <Image
-          src={image}
-          alt=""
-          format="webp"
-          width={960}
-          widths={[320, 480, 640, 800, 960]}
-          sizes="(min-width: 80rem) 308px, (min-width: 60rem) calc((92vw - 3rem) / 4), (min-width: 40rem) calc((92vw - 1rem) / 2), calc(100vw - 2rem)"
-          loading="lazy"
-        />
-      </div>
+      <GeoEditorialArt variant={illustration} class="terrain" />
     </div>
   </Card>
 </article>
@@ -40,13 +43,21 @@ const { title, image, text } = Astro.props;
     min-width: 0;
   }
   .field-card {
+    --vertical-tint: 42%;
     overflow: hidden;
     height: 100%;
     border-radius: var(--editorial-radius);
-    background: var(--home-surface);
+    background: color-mix(
+      in srgb,
+      var(--vertical-tone) var(--vertical-tint),
+      var(--home-card, var(--surface-elevated))
+    );
+  }
+  :global([data-theme='dark']) .field-card {
+    --vertical-tint: 16%;
   }
   .field-copy {
-    padding: calc(var(--space-unit) * 6) var(--space-card) var(--space-stack);
+    padding: calc(var(--space-unit) * 6) var(--space-card) var(--space-related);
     flex: 1;
   }
   h3 {
@@ -59,21 +70,23 @@ const { title, image, text } = Astro.props;
   .field-art {
     margin-top: auto;
     overflow: clip;
+    /* Match the tallest scene (the 320 × 160 observatory); the others align to its base. */
+    aspect-ratio: 2 / 1;
   }
-  img {
+  .terrain {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     border-end-start-radius: var(--radius-large);
     border-end-end-radius: var(--radius-large);
   }
   @media (prefers-reduced-motion: no-preference) {
-    img {
+    .terrain {
       transition: scale var(--duration-feedback) var(--motion-ease-standard);
       transform-origin: top center;
     }
     @media (hover: hover) and (pointer: fine) {
-      article:hover img {
+      article:hover .terrain {
         scale: calc(1 + var(--motion-media-zoom));
         transition: scale var(--duration-disclosure) var(--editorial-ease-out);
       }

@@ -7,21 +7,74 @@ import ImmersiveHero from '../components/site/ImmersiveHero.astro';
 import InitiativeCard from '../components/site/InitiativeCard.astro';
 import InitiativeGrid from '../components/site/InitiativeGrid.astro';
 import OrganizationContactForm from '../components/site/OrganizationContactForm.astro';
+import AcademyWaitlistForm from '../components/site/AcademyWaitlistForm.astro';
 import RollingValue from '../components/site/RollingValue.astro';
 import SceneMotion from '../components/site/SceneMotion.astro';
 import SectionHeading from '../components/site/SectionHeading.astro';
 import TextLink from '../components/site/TextLink.astro';
 import VerticalCard from '../components/site/VerticalCard.astro';
+import CompactHero from '../components/site/CompactHero.astro';
+import InformationalCard from '../components/site/InformationalCard.astro';
+import AcademyMotif from '../components/site/AcademyMotif.astro';
+import ImmersiveCard from '../components/site/ImmersiveCard.astro';
+import CommunityEvent from '../components/site/CommunityEvent.astro';
+import DirectoryResult from '../components/directory/DirectoryResult.astro';
+import ProductCard from '../components/labs/ProductCard.astro';
+import ResearchCard from '../components/research/ResearchCard.astro';
+import TeamGrid from '../components/team/TeamGrid.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import { inicioImages } from '../assets/inicio';
 import { empresasImages } from '../assets/empresas';
+import { academyImages } from '../assets/academy';
+import { formats, lines, pillars } from '../data/academy';
+import { verticals } from '../data/verticals';
+import { getPastCommunityEvents } from '../data/community-events';
+import { getProducts } from '../data/labs';
+import { indexProduct } from '../data/labs-directory';
+import { getResearch } from '../data/research';
+import { indexResearch } from '../data/research-directory';
 import type { SequenceName } from '../motion/scene';
 
 interface Props {
   pattern: SequenceName;
 }
 const { pattern } = Astro.props;
+const events =
+  pattern === 'sweep' || pattern === 'editorial'
+    ? await getPastCommunityEvents()
+    : undefined;
+const products =
+  pattern === 'catalog'
+    ? (await getProducts()).filter(({ demo }) => !demo).slice(0, 2)
+    : [];
+const research =
+  pattern === 'catalog'
+    ? (await getResearch()).filter(({ demo }) => !demo).slice(0, 2)
+    : [];
+const landscapes = [
+  [
+    'construction',
+    'Transformamos ideas en soluciones con IA.',
+    'Explora las iniciativas y productos que estamos desarrollando para experimentar con nuevas tecnologías y responder a problemas reales.',
+  ],
+  [
+    'exploration',
+    'Exploramos nuevas preguntas con inteligencia artificial.',
+    'Desarrollamos y compartimos trabajos de investigación para comprender la IA, explorar sus aplicaciones y generar conocimiento.',
+  ],
+  [
+    'convergence',
+    'Las personas que impulsan AI PlayGrounds.',
+    'Somos un equipo que reúne distintas experiencias y conocimientos para aprender, investigar, experimentar y construir con inteligencia artificial.',
+  ],
+  [
+    'connection',
+    'Conecta con personas que comparten tu interés por la IA.',
+    'Un espacio abierto para compartir experiencias, aprender de otras personas y participar en encuentros alrededor de la inteligencia artificial.',
+  ],
+] as const;
 const initiatives = [
-  ['labs', 'AI Labs', 'Ensayos y prototipos en una matriz en experimentación.'],
+  ['labs', 'AI Labs', 'De la idea al producto.'],
   [
     'academy',
     'AI Academy',
@@ -35,7 +88,7 @@ const initiatives = [
   [
     'organizations',
     'Organizaciones',
-    'Módulos periféricos y una infraestructura central compartida.',
+    'Conexión entre organizaciones y construcción de alianzas.',
   ],
 ] as const;
 ---
@@ -49,20 +102,16 @@ const initiatives = [
     composition="open-sky"
   >
     <Button href="#motion-kinetic">Ver la secuencia</Button>
+    <Button href="#motion-lift" variant="outline">
+      Ver las tarjetas
+    </Button>
   </ImmersiveHero>
 )}
-{pattern === 'assembly' && (
-  <div class="example-pair" data-scene-group>
-    <VerticalCard
-      title="AI Foundations"
-      text="Fundamentos técnicos de la IA."
-      image={inicioImages.foundations}
-    />
-    <VerticalCard
-      title="AI for Software"
-      text="Desarrollo de software asistido por IA."
-      image={inicioImages.software}
-    />
+{pattern === 'lift' && (
+  <div class="example-pair" data-scene-group data-sequence-mode="verticals">
+    {verticals.map((vertical) => (
+      <VerticalCard {...vertical} />
+    ))}
   </div>
 )}
 {pattern === 'metrics' && (
@@ -109,25 +158,44 @@ const initiatives = [
   />
 )}
 {pattern === 'convergence' && (
-  <FormCTA
-    id="approved-convergence"
-    headingId="contact-title"
-    title="Conversemos sobre tu organización"
-    description="Puedes probar el foco y escribir mientras se reproduce la composición."
-    illustration={empresasImages.patio}
-    density="compact"
-  >
-    <OrganizationContactForm />
-  </FormCTA>
+  <>
+    <div data-sequence-mode="contact">
+      <FormCTA
+        id="approved-convergence"
+        headingId="contact-title"
+        title="Conversemos sobre tu organización"
+        description="Puedes probar el foco y escribir mientras se reproduce la composición."
+        illustration={empresasImages.patio}
+        density="compact"
+      >
+        <OrganizationContactForm />
+      </FormCTA>
+    </div>
+    <div data-sequence-mode="waitlist" hidden>
+      <FormCTA
+        id="approved-waitlist"
+        headingId="waitlist-title"
+        title="Lo próximo que construyas empieza aquí."
+        description="Registra tu interés en AI Academy y recibe información sobre futuras convocatorias en nuestras líneas formativas."
+        illustration={academyImages.waitlist}
+      >
+        <AcademyWaitlistForm />
+      </FormCTA>
+    </div>
+  </>
 )}
-{pattern === 'landscape' && (
-  <div class="example-pair" data-scene-group>
+{pattern === 'lift' && (
+  <div
+    class="example-pair"
+    data-scene-group
+    data-sequence-mode="alliances"
+    hidden
+  >
     <CollaborationCard
       title="Alianzas institucionales"
       description="Actividades conjuntas entre comunidades e instituciones."
-      image={empresasImages.bridge}
       tone="grove"
-      href="#motion-landscape"
+      href="#motion-lift"
       label="Proponer una alianza"
       ctaId="demo-alliance"
       inquiryType="institutional"
@@ -135,9 +203,8 @@ const initiatives = [
     <CollaborationCard
       title="Oportunidades comerciales"
       description="Explora formación y proyectos de IA para equipos."
-      image={empresasImages.terraces}
       tone="sand"
-      href="#motion-landscape"
+      href="#motion-lift"
       label="Plantear una necesidad"
       ctaId="demo-commercial"
       inquiryType="commercial"
@@ -158,13 +225,118 @@ const initiatives = [
     ))}
   </InitiativeGrid>
 )}
+{(pattern === 'icon' || pattern === 'icon-hover') && (
+  <>
+    <div class="example-pair" data-scene-group data-sequence-mode="pillars">
+      {pillars.map(({ title, description, icon }) => (
+        <InformationalCard {title} {description}>
+          <AcademyMotif slot="icon" name={icon} />
+        </InformationalCard>
+      ))}
+    </div>
+    <div
+      class="example-pair"
+      data-scene-group
+      data-sequence-mode="formats"
+      hidden
+    >
+      {formats.map(({ title, description, icon, tone }) => (
+        <InformationalCard {title} {description} {tone} layout="inline">
+          <AcademyMotif slot="icon" name={icon} />
+        </InformationalCard>
+      ))}
+    </div>
+  </>
+)}
+{pattern === 'cinematic' && (
+  <div class="example-pair" data-scene-group>
+    {lines.map((line) => (
+      <div data-academy-line={line.value}>
+        <ImmersiveCard {...line} />
+      </div>
+    ))}
+  </div>
+)}
+{pattern === 'sweep' && events?.featured && (
+  <CommunityEvent event={events.featured} featured />
+)}
+{pattern === 'editorial' && events && (
+  <ol class="example-history" role="list" data-scene-group>
+    {events.previous
+      .filter(({ id }) => id !== events.featured?.id)
+      .slice(0, 3)
+      .map((event) => (
+        <li data-scene="editorial">
+          <CommunityEvent {event} inHistory />
+        </li>
+      ))}
+  </ol>
+)}
+{pattern === 'catalog' && (
+  <>
+    <div data-sequence-mode="grid">
+      {products.length ? (
+        <ul class="catalog-cards" data-view="grid" data-scene-group>
+          {products.map((product) => (
+            <DirectoryResult index={indexProduct(product)}>
+              <ProductCard {product} />
+            </DirectoryResult>
+          ))}
+        </ul>
+      ) : (
+        <p>Aún no hay productos publicados para esta demostración.</p>
+      )}
+    </div>
+    <div data-sequence-mode="list" hidden>
+      {research.length ? (
+        <ul class="catalog-cards" data-view="list" data-scene-group>
+          {research.map((entry) => (
+            <DirectoryResult index={indexResearch(entry)}>
+              <ResearchCard {entry} />
+            </DirectoryResult>
+          ))}
+        </ul>
+      ) : (
+        <p>Aún no hay investigaciones publicadas para esta demostración.</p>
+      )}
+    </div>
+  </>
+)}
+{pattern === 'portrait' && (
+  <>
+    <div data-sequence-mode="vertical">
+      <TeamGrid group="direction" />
+    </div>
+    <div data-sequence-mode="horizontal" hidden>
+      <TeamGrid group="organization" />
+    </div>
+  </>
+)}
+{pattern === 'horizon' && <SiteFooter />}
+{pattern === 'geo' &&
+  landscapes.map(([variant, title, description], index) => (
+    <div data-sequence-mode={variant} hidden={index > 0}>
+      <CompactHero id={`demo-geo-${variant}`} {variant} {title} {description} />
+    </div>
+  ))}
 <SceneMotion />
 
 <style>
+  [data-sequence-mode][hidden] {
+    display: none;
+  }
+  .example-history {
+    list-style: none;
+  }
   .example-pair {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: var(--space-card);
+  }
+  @media (min-width: 48rem) {
+    [data-sequence-mode='verticals'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .example-copy {
     padding-inline-start: var(--space-stack);

@@ -6,11 +6,9 @@ import { splitHeading } from './typography';
 export function organicReveal(
   root: HTMLElement,
   options: SequenceOptions = {},
-  variant: 'organic' | 'landscape' = 'organic',
 ) {
-  return nativeSequence(root, variant, options, (run) => {
+  return nativeSequence(root, 'organic', options, (run) => {
     const { all, reveal, add, scale, spread, tokens } = run;
-    const landscape = variant === 'landscape';
     const [art] = all('[data-scene-art]');
     if (art) {
       // Keep the existing CSS hover scale independent from this transform.
@@ -43,13 +41,7 @@ export function organicReveal(
     const lines = all('[data-scene-title]').flatMap((heading) =>
       splitHeading(run, heading, 'lines'),
     );
-    reveal(
-      lines,
-      'bottom',
-      landscape ? 0.16 : 0.22,
-      0.4,
-      spread('--motion-stagger-line', 0.12),
-    );
+    reveal(lines, 'bottom', 0.22, 0.4, spread('--motion-stagger-line', 0.12));
     reveal(
       all('[data-scene-copy]'),
       'left',
@@ -57,11 +49,7 @@ export function organicReveal(
       0.4,
       spread('--motion-stagger-line', 0.08),
     );
-    const actions = all<HTMLElement | SVGElement>(
-      landscape
-        ? '[data-scene-actions] > :is([data-scene-link-text], [data-card-arrow])'
-        : '[data-scene-actions]',
-    );
+    const actions = all<HTMLElement | SVGElement>('[data-scene-actions]');
     add(
       actions,
       {

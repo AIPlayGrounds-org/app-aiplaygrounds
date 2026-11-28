@@ -1,5 +1,3 @@
-import { waapi } from 'animejs/waapi';
-import { cssBezier } from './easing';
 import {
   masks,
   scene,
@@ -12,7 +10,6 @@ import {
 type Target = HTMLElement | SVGElement;
 type Tracks = Record<string, string[] | number[]>;
 type Offset = (index: number) => number;
-const translationCurves = new Map<string, string>();
 
 /** Independent tracks run on the document timeline, without a JS tick in production. */
 export function nativeSequence(
@@ -40,16 +37,6 @@ function nativeTracks(
   const run = scene(root, name, options);
   const animations: Animation[] = [];
   const ease = options.ease || run.tokens.value('--editorial-entrance-ease');
-  const travelEase = () => {
-    const cached = translationCurves.get(ease);
-    if (cached) return cached;
-    const curve = cssBezier(ease);
-    if (!curve) return ease;
-    // The original JS tracks interpolated both factors of calc(distance * intensity).
-    const result = waapi.convertEase((time) => 1 - (1 - curve(time)) ** 2);
-    translationCurves.set(ease, result);
-    return result;
-  };
   const speed = options.speed ?? 1;
   let frame = 0;
   let duration = 0;
@@ -68,32 +55,15 @@ function nativeTracks(
     offset?: Offset,
     curve = ease,
   ) => {
-    if (!targets.length) return;
-    const times = targets.map((_, index) =>
-      timing(start, length, offset?.(index) ?? 0),
-    );
-    // Properties sharing a clock can use a single browser effect per element.
-    if (Object.keys(tracks).length > 1) {
-      for (const [index, target] of targets.entries()) {
-        const animation = target.animate(tracks, {
-          ...times[index],
-          fill: 'both',
-          easing: curve,
-        });
-        animation.pause();
-        animations.push(animation);
-      }
-      return;
+    for (const [index, target] of targets.entries()) {
+      const animation = target.animate(tracks, {
+        ...timing(start, length, offset?.(index) ?? 0),
+        fill: 'both',
+        easing: curve,
+      });
+      animation.pause();
+      animations.push(animation);
     }
-    const effect = waapi.animate(targets, {
-      ...tracks,
-      duration: run.at(length),
-      delay: (_, index) => times[index].delay,
-      ease: curve,
-      autoplay: false,
-      persist: true,
-    });
-    animations.push(...effect.animations);
   };
   // Explicit offsets/easing preserve the original multi-phase transform in one track.
   const keyframes = (
@@ -119,6 +89,7 @@ function nativeTracks(
     start: number,
     length: number,
     offset?: Offset,
+    curve = ease,
   ) =>
     add(
       targets,
@@ -126,6 +97,7 @@ function nativeTracks(
       start,
       length,
       offset,
+      curve,
     );
   const rules = (targets: HTMLElement[], start: number, length: number) => {
     if (typeof CSS.registerProperty !== 'function') return;
@@ -210,7 +182,6 @@ function nativeTracks(
     reveal,
     rules,
     ease,
-    travelEase,
     start,
     revert,
   };

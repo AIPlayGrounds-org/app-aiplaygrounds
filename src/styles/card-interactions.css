@@ -68,6 +68,7 @@
         var(--surface-motion, 0) * var(--arrow-x, var(--motion-arrow-x))
       )
       calc(var(--surface-motion, 0) * var(--arrow-y, var(--motion-arrow-y)));
-    transition: translate var(--editorial-response) var(--editorial-ease-out);
+    transition: translate var(--arrow-duration, var(--editorial-response))
+      var(--editorial-ease-out);
   }
 }

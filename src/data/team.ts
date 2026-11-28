@@ -183,7 +183,7 @@ export const team: readonly TeamMember[] = [
   },
   {
     id: 'keyla-serna',
-    name: 'Keyla Elyneth Serna Berrocal',
+    name: 'Keyla Serna',
     organizationRole: { vertical: 'Integrante' },
     professionalRole: 'Business Intelligence Analyst',
     photo: keylaPhoto,

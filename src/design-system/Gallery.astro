@@ -135,7 +135,7 @@ const foundations = [
 ];
 const primitiveColors = variables.filter(
   (token) =>
-    /^--(brand-|web-light-|editorial-|terrain-)/.test(token) &&
+    /^--(brand-|web-light-|editorial-|terrain-|geo-|initiative-)/.test(token) &&
     new RegExp(`${token}:\\s*#`).test(tokens),
 );
 const semanticColors = [
@@ -515,8 +515,9 @@ function snippet(
             <h3>Container Queries</h3>
             <p>
               Tamaño relativo al espacio del componente. La tarjeta de Equipo
-              usa unidades <code>cqi</code> dentro de un contenedor de ancho; no
-              necesita un umbral por viewport.
+              usa unidades <code>cqi</code> dentro de un contenedor de ancho.
+              Las tarjetas de colaboración amplían la ilustración cuando su
+              propio ancho deja espacio suficiente junto al texto.
             </p>
             <ul class="foundation-list">
               {containerLayouts.map(({ path, query }) => (

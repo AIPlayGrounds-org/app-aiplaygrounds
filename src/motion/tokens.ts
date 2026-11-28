@@ -50,6 +50,8 @@ export function motionTokens(element: Element) {
 
 export function groupDelay(target: Element, position: number) {
   const tokens = motionTokens(target);
+  const stagger = tokens.optional('--motion-stagger-scene');
+  if (stagger) return position * tokens.ms('--motion-stagger-scene');
   return Math.min(
     position * tokens.ms('--motion-stagger-group'),
     tokens.ms('--motion-delay-group-max'),

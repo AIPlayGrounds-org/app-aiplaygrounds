@@ -50,7 +50,7 @@ const { primary, secondary } = researchFacets(
     }}
   >
     {entries.map(({ entry, index }, position) => (
-      <DirectoryResult {index} reveal>
+      <DirectoryResult {index}>
         <ResearchCard {entry} eager={position === 0} />
       </DirectoryResult>
     ))}

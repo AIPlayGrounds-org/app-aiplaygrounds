@@ -36,8 +36,16 @@ const load = (name: SequenceName) => {
 const historyTraversal = performance
   .getEntriesByType('navigation')
   .some((entry) => 'type' in entry && entry.type === 'back_forward');
+const opening = (name?: string) => name === 'kinetic' || name === 'geo';
+const legacy = (name?: string) =>
+  name === 'metrics' ||
+  name === 'narrative' ||
+  name === 'organic' ||
+  name === 'convergence';
 
 const finish = (root: HTMLElement) => {
+  root.removeAttribute('data-opening-pending');
+  root.removeAttribute('data-scene-waiting');
   pending.delete(root);
   loading.delete(root);
   active.get(root)?.revert();
@@ -51,6 +59,7 @@ const stopTrace = (root: HTMLElement) => {
 };
 const clear = () => {
   for (const root of [...active.keys(), ...loading]) finish(root);
+  for (const root of pending) root.removeAttribute('data-scene-waiting');
   for (const root of traces.keys()) stopTrace(root);
   requests.clear();
 };
@@ -60,7 +69,7 @@ const { signal } = motionLifetime(() => {
 });
 const visible = (root: HTMLElement) => {
   const rect = root.getBoundingClientRect();
-  return rect.top < innerHeight && rect.bottom > 0;
+  return rect.top <= innerHeight && rect.bottom >= 0 && rect.height > 0;
 };
 const play = async (
   root: HTMLElement,
@@ -73,20 +82,39 @@ const play = async (
     return;
   }
   loading.add(root);
+  let deadline: number | undefined;
   try {
     const name = root.dataset.scene as SequenceName;
+    if (
+      opening(name) &&
+      !root.hasAttribute('data-opening-pending') &&
+      (name === 'kinetic' || root.hasAttribute('data-opening-expired'))
+    ) {
+      finish(root);
+      return;
+    }
     const delay = position ? groupDelay(root, position) : 0;
     const budget = motionTokens(root).ms(
-      name === 'kinetic'
+      opening(name)
         ? '--motion-delay-opening-max'
         : '--motion-delay-entry-load-max',
     );
-    const pattern = ready.get(name) ?? (await load(name));
+    let pattern = ready.get(name);
+    if (!pattern) {
+      deadline = window.setTimeout(
+        () => finish(root),
+        Math.max(0, budget - (performance.now() - entered)),
+      );
+      pattern = await load(name);
+    }
     if (!loading.has(root) || !allowMotion() || !visible(root)) {
       finish(root);
       return;
     }
-    if (performance.now() - entered > budget) {
+    if (
+      performance.now() - entered > budget ||
+      root.hasAttribute('data-opening-expired')
+    ) {
       finish(root);
       return;
     }
@@ -97,21 +125,23 @@ const play = async (
         onComplete: () => finish(root),
       }),
     );
+    root.removeAttribute('data-opening-pending');
+    root.removeAttribute('data-scene-waiting');
   } catch {
     finish(root);
   } finally {
+    window.clearTimeout(deadline);
     loading.delete(root);
   }
 };
-const trace = async (root: HTMLElement) => {
-  if (!allowMotion() || !visible(root)) return;
-  finish(root);
+const trace = async (root: HTMLElement, name: 'trace' | 'icon-hover') => {
+  if (!allowMotion() || !visible(root) || loading.has(root)) return;
+  if (pending.has(root)) return;
   stopTrace(root);
   const request = Symbol();
   requests.set(root, request);
   try {
-    // Signal Build and Active Trace share one import, even for early keyboard focus.
-    const tracePattern = ready.get('trace') ?? (await load('trace'));
+    const tracePattern = ready.get(name) ?? (await load(name));
     if (requests.get(root) !== request || !allowMotion() || !visible(root))
       return;
     traces.set(root, tracePattern(root, { onComplete: () => stopTrace(root) }));
@@ -122,6 +152,20 @@ const trace = async (root: HTMLElement) => {
 };
 
 if (roots.length && 'IntersectionObserver' in window) {
+  document.addEventListener(
+    'motion:settle',
+    (event) => {
+      if (!(event.target instanceof Element)) return;
+      for (const root of event.target.querySelectorAll<HTMLElement>(
+        '[data-scene]',
+      )) {
+        finish(root);
+        stopTrace(root);
+        requests.delete(root);
+      }
+    },
+    { signal },
+  );
   observer = new IntersectionObserver(
     (entries) => {
       const batch = new Map<Element, number>();
@@ -139,12 +183,16 @@ if (roots.length && 'IntersectionObserver' in window) {
           continue;
         }
         if (!pending.has(target)) continue;
+        const name = target.dataset.scene as SequenceName;
         if (intersectionRatio < entryRatio) {
-          // Load while the composition is still at the viewport edge; never hide it while waiting.
-          void load(target.dataset.scene as SequenceName).catch(() => {});
+          // Warm the module at the viewport edge before an entrance can start.
+          void load(name).catch(() => {});
           continue;
         }
-        if (boundingClientRect.top < 0) {
+        if (
+          boundingClientRect.top < 0 &&
+          (legacy(name) || name === 'horizon')
+        ) {
           finish(target);
           continue;
         }
@@ -158,8 +206,16 @@ if (roots.length && 'IntersectionObserver' in window) {
   );
   for (const root of roots) {
     bindSceneInterruption(root, () => finish(root), signal);
-    if (root.dataset.scene === 'signal') {
-      bindTraceTriggers(root, () => void trace(root).catch(() => {}), signal);
+    const name = root.dataset.scene;
+    if (name === 'signal' || name === 'icon') {
+      bindTraceTriggers(
+        root,
+        () =>
+          void trace(root, name === 'signal' ? 'trace' : 'icon-hover').catch(
+            () => {},
+          ),
+        signal,
+      );
       root.addEventListener('pointerleave', () => requests.delete(root), {
         signal,
         passive: true,
@@ -170,15 +226,50 @@ if (roots.length && 'IntersectionObserver' in window) {
     const initial = beforeFirstPlay && !historyTraversal;
     beforeFirstPlay = false;
     if (!allowMotion()) return;
+    const preflight = document.documentElement.hasAttribute(
+      'data-scene-preflight',
+    );
+    const waiting: HTMLElement[] = [];
+    // Match the observer's percentage bottom margin, which resolves against
+    // the viewport width. An edge that's just peeking in has not entered yet.
+    const entryBottom =
+      innerHeight - document.documentElement.clientWidth * 0.08;
     for (const root of pending) {
-      if (root.dataset.scene === 'kinetic') {
-        if (initial) void play(root, 0);
-        else finish(root);
-      } else if (!initial && visible(root)) finish(root);
-      else observer?.observe(root);
+      const name = root.dataset.scene;
+      const rect = root.getBoundingClientRect();
+      const inViewport =
+        rect.top < innerHeight && rect.bottom > 0 && rect.height > 0;
+      const entered =
+        inViewport &&
+        Math.min(rect.bottom, entryBottom) - Math.max(0, rect.top) >=
+          rect.height * entryRatio;
+      if (opening(name) && inViewport) {
+        if (initial) {
+          observer?.observe(root);
+          void play(root, 0);
+        } else finish(root);
+      } else if (
+        (!initial && inViewport) ||
+        (initial && entered && !legacy(name) && !preflight)
+      ) {
+        // A visible surface that was never prepared must not flash back to its start.
+        finish(root);
+      } else {
+        if (!legacy(name) && !opening(name)) waiting.push(root);
+        observer?.observe(root);
+      }
     }
+    for (const root of waiting) root.setAttribute('data-scene-waiting', '');
+    document.documentElement.removeAttribute('data-scene-preflight');
   };
-  window.addEventListener('resize', clear, { signal });
+  window.addEventListener(
+    'resize',
+    () => {
+      clear();
+      observePending();
+    },
+    { signal },
+  );
   window.addEventListener(
     'pageshow',
     ({ persisted }) => {

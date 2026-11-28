@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
+import { initiativeArt } from '../src/components/site/initiative-art.ts';
 
 const page = readFileSync('src/pages/index.astro', 'utf8').replace(/\s+/g, ' ');
 const source = readFileSync(
@@ -49,17 +50,9 @@ test('Inicio conserva orden, textos y destinos acordados', () => {
   assert.doesNotMatch(page, /https?:\/\//);
 });
 
-test('ilustraciones locales, WebP y variantes limitadas', () => {
+test('paisajes locales WebP y Geo Editorial para las verticales', () => {
   const assets = readFileSync('src/assets/inicio.ts', 'utf8');
-  for (const name of [
-    'inicio-hero-lago',
-    'ai-foundations',
-    'ai-for-software',
-    'ai-for-science',
-    'ai-for-finance',
-    'cta-plazoleta',
-    'footer-lomas',
-  ]) {
+  for (const name of ['inicio-hero-lago', 'cta-plazoleta', 'footer-lomas']) {
     assert.ok(assets.includes(`${name}.png`));
     assert.ok(existsSync(`referencias/inicio/${name}.png`));
   }
@@ -70,18 +63,17 @@ test('ilustraciones locales, WebP y variantes limitadas', () => {
     'src/components/site/VerticalCard.astro',
     'utf8',
   );
-  assert.match(vertical, /format="webp"/);
-  assert.match(vertical, /width=\{960\}/);
+  assert.match(vertical, /<GeoEditorialArt variant=\{illustration\}/);
   const initiative = readFileSync(
     'src/components/site/InitiativeCard.astro',
     'utf8',
   );
-  const art = readFileSync('src/components/site/InitiativeArt.astro', 'utf8');
   assert.match(initiative, /<InitiativeArt\b/);
   for (const illustration of ['labs', 'academy', 'organizations', 'research']) {
     if (illustration !== 'research')
       assert.ok(page.includes(`illustration="${illustration}"`));
-    assert.ok(art.includes(`variant === '${illustration}'`));
+    assert.match(initiativeArt[illustration].route, /^M/);
+    assert.ok(initiativeArt[illustration].pieces.length > 10);
   }
 });
 

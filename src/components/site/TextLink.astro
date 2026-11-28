@@ -2,19 +2,28 @@
 import { ArrowUpRight } from '@lucide/astro';
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
-const { class: className, ...attributes } = Astro.props;
+type Props = HTMLAttributes<'a'> & { sweepPart?: number };
+const { class: className, sweepPart, ...attributes } = Astro.props;
 ---
 
 <a class:list={['text-link', className]} {...attributes}>
-  {attributes['data-scene-actions'] ? (
-    <span data-scene-link-text>
+  {sweepPart !== undefined ? (
+    <span class="link-visual" data-sweep-part={sweepPart}>
       <slot />
+      <ArrowUpRight aria-hidden="true" data-card-arrow />
     </span>
   ) : (
-    <slot />
+    <>
+      {attributes['data-scene-actions'] ? (
+        <span data-scene-link-text>
+          <slot />
+        </span>
+      ) : (
+        <slot />
+      )}
+      <ArrowUpRight aria-hidden="true" data-card-arrow />
+    </>
   )}
-  <ArrowUpRight aria-hidden="true" data-card-arrow />
 </a>
 
 <style>
@@ -25,6 +34,11 @@ const { class: className, ...attributes } = Astro.props;
     min-height: 44px;
     font-size: var(--type-control);
     font-weight: var(--weight-medium);
+  }
+  .link-visual {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
   }
   .text-link :global(svg) {
     width: var(--icon-chevron);

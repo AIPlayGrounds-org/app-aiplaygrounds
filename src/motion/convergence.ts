@@ -1,5 +1,20 @@
+import { waapi } from 'animejs/waapi';
+import { cssBezier } from './easing';
 import { nativeSequence } from './native-sequence';
 import type { SequenceOptions } from './scene';
+
+const translationCurves = new Map<string, string>();
+
+function travelEase(ease: string) {
+  const cached = translationCurves.get(ease);
+  if (cached) return cached;
+  const curve = cssBezier(ease);
+  if (!curve) return ease;
+  // The original JS tracks interpolated both factors of calc(distance * intensity).
+  const result = waapi.convertEase((time) => 1 - (1 - curve(time)) ** 2);
+  translationCurves.set(ease, result);
+  return result;
+}
 
 export function compositionalConvergence(
   root: HTMLElement,
@@ -9,7 +24,7 @@ export function compositionalConvergence(
     root,
     'convergence',
     options,
-    ({ all, reveal, add, distance, spread, tokens, travelEase }) => {
+    ({ all, reveal, add, distance, spread, tokens, ease }) => {
       const columns = tokens.optional('--motion-convergence-axis') === 'inline';
       const reversed = root.dataset.artSide === 'end';
       const introEdge = columns ? (reversed ? 'right' : 'left') : 'top';
@@ -32,12 +47,14 @@ export function compositionalConvergence(
         '--motion-distance-card',
         columns && reversed ? -1 : 1,
       );
-      const entryOpacity = tokens.number('--motion-opacity-ink');
       // Controls keep their hit areas and focus decoration.
       const forms = all('[data-scene-form]');
       const rows = all('[data-scene-row]');
-      const stagger = spread('--motion-stagger-group', 0.22);
-      const easing = travelEase();
+      const rowInterval =
+        options.stagger ?? tokens.ms('--motion-stagger-convergence-row');
+      const rowDuration =
+        tokens.ms('--motion-duration-convergence-row') /
+        tokens.ms('--duration-convergence');
       add(
         forms,
         {
@@ -49,23 +66,22 @@ export function compositionalConvergence(
         0.23,
         0.62,
         undefined,
-        easing,
+        travelEase(ease),
       );
       add(
         rows,
         {
           transform: [
-            `translateY(${distance('--motion-distance-ink')})`,
-            'translateY(0px)',
+            `translateX(${distance('--motion-distance-convergence-row')})`,
+            'translateX(0px)',
           ],
+          opacity: [0, 1],
         },
         0.36,
-        0.42,
-        stagger,
-        easing,
+        rowDuration,
+        (index) => index * rowInterval,
+        options.ease || tokens.value('--editorial-ease-out'),
       );
-      add(forms, { opacity: [entryOpacity, 1] }, 0.23, 0.62);
-      add(rows, { opacity: [entryOpacity, 1] }, 0.36, 0.42, stagger);
     },
   );
 }

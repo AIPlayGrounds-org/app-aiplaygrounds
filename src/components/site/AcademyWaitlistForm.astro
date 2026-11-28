@@ -1,0 +1,114 @@
+---
+import FormField from '../composed/FormField.astro';
+import Button from '../ui/Button.astro';
+import Radio from '../ui/Radio.astro';
+import { lines } from '../../data/academy';
+---
+
+<form
+  id="academy-form"
+  action="/api/academy-waitlist"
+  method="post"
+  aria-labelledby="waitlist-title"
+  aria-describedby="waitlist-availability"
+>
+  <p id="waitlist-availability" data-scene-row>
+    No hay convocatorias abiertas y la lista de espera aún no está habilitada.
+  </p>
+  <fieldset disabled aria-label="Datos de registro">
+    <FormField
+      id="academy-name"
+      name="name"
+      label="Nombre"
+      autocomplete="name"
+      maxLength={120}
+      placeholder="Tu nombre"
+      error="Escribe tu nombre."
+      data-scene-row
+    />
+    <FormField
+      id="academy-email"
+      name="email"
+      kind="email"
+      label="Correo electrónico"
+      autocomplete="email"
+      maxLength={254}
+      placeholder="Tu correo electrónico"
+      error="Escribe tu correo electrónico."
+      data-scene-row
+    />
+    <fieldset class="line-choices" data-scene-row>
+      <legend>
+        ¿Qué línea te interesa? <span aria-hidden="true">*</span>
+      </legend>
+      {lines.map(({ value, title }) => (
+        <label>
+          <Radio native name="line" {value} required />
+          {title}
+        </label>
+      ))}
+    </fieldset>
+    <Button type="submit" variant="primary" disabled data-scene-row>
+      Avisarme de próximas convocatorias
+    </Button>
+  </fieldset>
+</form>
+
+<style>
+  fieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack);
+    min-width: 0;
+  }
+  .line-choices {
+    gap: var(--space-inline);
+  }
+  .line-choices legend {
+    margin-bottom: var(--space-inline);
+    font-weight: var(--weight-medium);
+  }
+  .line-choices label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control);
+    padding: var(--space-related) var(--space-control);
+    border: var(--stroke-default) solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--editorial-background);
+    color: var(--secondary-text);
+  }
+  .line-choices input {
+    appearance: auto;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  #waitlist-availability {
+    margin-bottom: var(--space-stack);
+    color: var(--secondary-text);
+    font-weight: var(--weight-heading);
+  }
+  #academy-form :global(.form-field input:disabled) {
+    color: var(--secondary-text);
+    border-color: var(--line);
+    opacity: 1;
+  }
+  #academy-form :global(.form-field input:disabled::placeholder) {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  #academy-form :global(button) {
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    white-space: normal;
+    padding-block: var(--space-control);
+  }
+  #academy-form :global(button:disabled) {
+    background: var(--editorial-sand);
+    color: var(--secondary-text);
+    opacity: 1;
+  }
+</style>

@@ -132,7 +132,7 @@ for (const demo of demos) {
         tokens.ms(
           pattern === 'sequences'
             ? '--motion-stagger-group'
-            : '--motion-stagger-contours',
+            : '--motion-stagger-group',
         ),
       ),
       delay: read('delay', 0),
@@ -149,32 +149,54 @@ for (const demo of demos) {
         if (!valid()) return;
         const roots = trigger
           ? [trigger]
-          : [...stage.querySelectorAll<HTMLElement>('[data-scene]')];
+          : [...stage.querySelectorAll<HTMLElement>('[data-scene]')].filter(
+              (root) => !root.closest('[hidden]'),
+            );
+        if (!roots.length) {
+          status.textContent =
+            'No hay elementos publicados para esta variante.';
+          return;
+        }
         const progress = field('progress');
-        const effects = roots.map((root, index) =>
-          run(root, {
-            manual: true,
-            ...(field('duration')?.value && { duration: read('duration', 0) }),
-            ...(field('stagger')?.value && { stagger: settings.stagger }),
-            speed: read('speed', 1),
-            intensity: read('intensity', 1),
-            ease: field('ease')?.value,
-            delay: field('stagger')?.value
-              ? Math.min(
-                  index * settings.stagger,
-                  tokens.ms('--motion-delay-group-max'),
-                )
-              : groupDelay(root, index),
-            ...(index === roots.length - 1 && {
-              onProgress: (value: number) => {
-                if (progress && !paused)
-                  progress.value = String(Math.round(value * 100));
-              },
-            }),
-          }),
-        );
+        const effects: Playback[] = [];
+        const groupPositions = new Map<Element, number>();
+        let longest = 0;
+        try {
+          for (const [index, root] of roots.entries()) {
+            const group = root.closest('[data-scene-group]');
+            const position = group ? (groupPositions.get(group) ?? 0) : 0;
+            if (group) groupPositions.set(group, position + 1);
+            effects.push(
+              run(root, {
+                manual: true,
+                ...(field('duration')?.value && {
+                  duration: read('duration', 0),
+                }),
+                ...(field('stagger')?.value && { stagger: settings.stagger }),
+                speed: read('speed', 1),
+                intensity: read('intensity', 1),
+                ease: field('ease')?.value,
+                delay:
+                  pattern === 'trace' || pattern === 'icon-hover'
+                    ? 0
+                    : field('stagger')?.value
+                      ? position * settings.stagger
+                      : groupDelay(root, position),
+                onProgress: (value: number) => {
+                  if (progress && !paused && index === longest)
+                    progress.value = String(Math.round(value * 100));
+                },
+              }),
+            );
+            if (effects[index].duration >= effects[longest].duration)
+              longest = index;
+          }
+        } catch (error) {
+          effects.forEach((effect) => effect.revert());
+          throw error;
+        }
         current = {
-          duration: Math.max(...effects.map((effect) => effect.duration)),
+          duration: effects[longest]?.duration ?? 0,
           pause: () => effects.forEach((effect) => effect.pause()),
           resume: () => effects.forEach((effect) => effect.resume()),
           seek: (time) => effects.forEach((effect) => effect.seek(time)),
@@ -255,10 +277,10 @@ for (const demo of demos) {
           },
         );
       } else if (pattern === 'svg' && mode === 'layers') {
-        const { compactEntrance } = await import('../motion/hero');
+        const { landscapeAssembly } = await import('../motion/hero');
         if (!valid()) return;
-        current = compactEntrance(
-          stage.querySelector('svg[data-compact-motion]')!,
+        current = landscapeAssembly(
+          stage.querySelector<HTMLElement>('[data-svg-mode="layers"]')!,
           {
             manual: true,
             speed: read('speed', 1),
@@ -336,7 +358,7 @@ for (const demo of demos) {
   );
   for (const root of stage.querySelectorAll<HTMLElement>('[data-scene]')) {
     bindSceneInterruption(root, reset, signal);
-    if (pattern === 'trace')
+    if (pattern === 'trace' || pattern === 'icon-hover')
       bindTraceTriggers(root, () => void play(root), signal);
   }
   resets.set(demo, reset);

@@ -41,7 +41,7 @@ Con permiso para publicar los originales, prepara un manifiesto local por ID. `u
 
 Ejecuta `npm run sync:events -- --covers /ruta/manifiesto.json` con ImageMagick 7 (`magick`). Produce WebP de hasta 800 px y 240 px, sin recorte. Si cambia la URL de portada, la nueva necesita autorización propia. El auditor del build admite solo WebP referenciados en la colección: al sustituir una imagen, elimina las variantes obsoletas. Si se revoca una autorización, retira las dos referencias del registro y los WebP del repositorio; no vuelvas a incluirla en el manifiesto. Sin archivos locales la interfaz omite la imagen, no hace hotlink ni muestra sustitutos.
 
-`PUBLIC_COMMUNITY_WHATSAPP_URL` se configura al compilar, solo con una invitación vigente `https://chat.whatsapp.com/…` verificada por el responsable. Sin ella no hay botón de acceso.
+Comunidad publica la invitación de WhatsApp aprobada. `PUBLIC_COMMUNITY_WHATSAPP_URL` permite sustituirla al compilar por otra invitación HTTPS de `chat.whatsapp.com`; se conservan los parámetros de consulta.
 
 ## Verificación inicial
 

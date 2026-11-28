@@ -2,12 +2,20 @@ import { motionTokens } from './tokens';
 
 export const sequenceDurations = {
   kinetic: '--duration-hero',
-  assembly: '--duration-assembly',
+  lift: '--duration-deep-lift',
+  catalog: '--duration-catalog-lift',
+  icon: '--duration-icon-assembly',
+  'icon-hover': '--duration-icon-hover',
+  cinematic: '--duration-cinematic',
+  sweep: '--duration-horizontal-sweep',
+  editorial: '--duration-editorial-stagger',
+  portrait: '--duration-portrait',
+  horizon: '--duration-rising-horizon',
+  geo: '--duration-geo',
   metrics: '--duration-metrics',
   narrative: '--duration-narrative',
   organic: '--duration-organic',
   convergence: '--duration-convergence',
-  landscape: '--duration-landscape',
   signal: '--duration-signal-build',
   trace: '--duration-active-trace',
 } as const;

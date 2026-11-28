@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { inicioImages } from '../../assets/inicio';
+import SceneMotion from './SceneMotion.astro';
 
 interface Props {
-  reveal?: boolean;
+  animate?: boolean;
 }
-const { reveal = false } = Astro.props;
+const { animate = true } = Astro.props;
 
 const groups = [
   {
@@ -33,12 +34,9 @@ const groups = [
 ];
 ---
 
-<footer class="footer">
-  <div
-    class="site-container footer-inner"
-    data-reveal={reveal ? '' : undefined}
-  >
-    <div class="footer-intro">
+<footer class="footer" data-scene={animate ? 'horizon' : undefined}>
+  <div class="site-container footer-inner">
+    <div class="footer-intro" data-footer-identity>
       <a class="footer-brand" href="/" translate="no">
         <img
           src="/logo-ai-playgrounds.svg"
@@ -55,7 +53,7 @@ const groups = [
         © 2026 Fundación AI PlayGrounds. Todos los derechos reservados.
       </p>
     </div>
-    <nav aria-label="Navegación del pie de página">
+    <nav aria-label="Navegación del pie de página" data-footer-nav>
       {groups.map(({ title, links }) => (
         <div>
           <h2>{title}</h2>
@@ -66,18 +64,21 @@ const groups = [
       ))}
     </nav>
   </div>
-  <div class="landscape-frame" data-reveal={reveal ? 'ink' : undefined}>
-    <Image
-      src={inicioImages.footer}
-      alt=""
-      format="webp"
-      widths={[480, 768, 1024, 1440, 2092]}
-      sizes="(max-width: 650px) 650px, 100vw"
-      loading="lazy"
-      class="landscape"
-    />
+  <div class="landscape-frame">
+    <div class="landscape-motion" data-scene-art>
+      <Image
+        src={inicioImages.footer}
+        alt=""
+        format="webp"
+        widths={[480, 768, 1024, 1440, 2092]}
+        sizes="(max-width: 650px) 650px, 100vw"
+        loading="lazy"
+        class="landscape"
+      />
+    </div>
   </div>
 </footer>
+<SceneMotion />
 <style>
   .footer {
     background: var(--home-surface, var(--background));
@@ -88,7 +89,7 @@ const groups = [
     display: flex;
     justify-content: space-between;
     gap: calc(var(--space-unit) * 12);
-    padding-block: calc(var(--space-unit) * 12) var(--space-related);
+    padding-block: calc(var(--space-unit) * 15) calc(var(--space-unit) * 8);
   }
   .footer-intro {
     max-width: 24rem;
@@ -146,12 +147,17 @@ const groups = [
     left: 50%;
     transform: translateX(-50%);
   }
+  .landscape-motion {
+    position: absolute;
+    inset: 0;
+  }
   @media (min-width: 48.01rem) {
     .footer-inner {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
       gap: clamp(1.5rem, 4vw, 3rem);
-      padding-top: clamp(3rem, 4vw, 3.75rem);
+      padding-block: calc(clamp(3rem, 4vw, 3.75rem) + var(--space-control) * 2)
+        calc(var(--space-unit) * 16);
     }
     nav {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -165,6 +171,12 @@ const groups = [
     nav {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-stack);
+    }
+  }
+  @media (48rem < width < 60rem) {
+    .footer-inner {
+      padding-top: calc(clamp(3rem, 4vw, 3.75rem) + var(--space-stack));
+      padding-bottom: calc(var(--space-unit) * 12);
     }
   }
   @media (max-width: 23rem) {

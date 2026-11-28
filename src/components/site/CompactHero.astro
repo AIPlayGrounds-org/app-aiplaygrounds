@@ -1,10 +1,7 @@
 ---
 import CompactHeroArt from './CompactHeroArt.astro';
-import {
-  compactHeroArt,
-  compactHeroBackground,
-  type CompactHeroVariant,
-} from './compact-hero-art';
+import OpeningMotion from './OpeningMotion.astro';
+import type { CompactHeroVariant } from './compact-hero-art';
 
 interface Props {
   id: string;
@@ -14,27 +11,32 @@ interface Props {
   label?: string;
 }
 const { id, title, description, variant, label } = Astro.props;
-const [ink] = compactHeroArt[variant].palette;
+const context = {
+  construction: ['labs', 'grove'],
+  exploration: ['research', 'lilac'],
+  convergence: ['team', 'grove'],
+  connection: ['community', 'rose'],
+}[variant];
 ---
 
 <section
   {id}
   class="compact-hero site-container"
   data-variant={variant}
+  data-scene="geo"
   style={{
-    '--hero-ink': ink,
-    '--hero-surface': compactHeroBackground(variant),
+    '--hero-ink': `var(--editorial-${context[1]}-ink)`,
+    '--hero-surface': `var(--geo-${context[0]}-surface)`,
   }}
 >
-  <div class="hero-art" aria-hidden="true">
-    <CompactHeroArt {id} {variant} />
+  <OpeningMotion />
+  <div class="hero-copy">
+    {label && <span class="hero-label">{label}</span>}
+    <h1>{title}</h1>
+    <p>{description}</p>
   </div>
-  <div class="hero-layout">
-    <div class="hero-copy">
-      {label && <span class="hero-label">{label}</span>}
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </div>
+  <div class="hero-art">
+    <CompactHeroArt {id} {variant} />
   </div>
 </section>
 
@@ -50,25 +52,20 @@ const [ink] = compactHeroArt[variant].palette;
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: var(--editorial-background);
+    display: grid;
+    grid-template-columns: minmax(0, 48%) minmax(0, 47%);
+    column-gap: 5%;
+    min-block-size: clamp(17.5rem, 25vw, 21.25rem);
+    background: var(--hero-surface);
+    /* The approved terrain surface is light even inside a dark preview. */
+    color: var(--web-light-text);
     border: var(--stroke-default) solid
       color-mix(in oklab, var(--line) 70%, var(--editorial-background));
     border-radius: var(--editorial-radius);
   }
-  @supports (background: color-mix(in oklab, white, black)) {
-    .compact-hero {
-      background: var(--hero-surface);
-    }
-  }
-  .hero-layout {
-    display: flex;
-    align-items: center;
-    min-block-size: clamp(17.5rem, 25vw, 21.25rem);
-    padding-inline: clamp(1.125rem, 3.3vw, 3rem);
-    position: relative;
-  }
   .hero-copy {
-    inline-size: 64%;
+    align-self: center;
+    padding-inline-start: clamp(1.125rem, 3.3vw, 3rem);
     padding-block: calc(var(--space-unit) * 9);
   }
   .hero-label {
@@ -87,57 +84,41 @@ const [ink] = compactHeroArt[variant].palette;
   }
   h1 {
     max-inline-size: 45.625rem;
-    font-size: clamp(2.125rem, 3.65vw, 3.3125rem);
+    font-size: var(--type-compact-hero);
     overflow-wrap: break-word;
   }
   p {
     max-inline-size: 40.625rem;
     margin-block-start: var(--space-stack);
-    color: var(--secondary-text);
+    color: var(--web-light-secondary-text);
     font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
   }
   .hero-art {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline: 0;
-    inline-size: 100%;
-    aspect-ratio: 1440 / 340;
-    min-block-size: 12rem;
-    max-block-size: 100%;
+    min-inline-size: 0;
+    overflow: clip;
     pointer-events: none;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .compact-hero[data-opening-pending] .hero-art {
+      opacity: 0;
+    }
+  }
+  /* Keep a dedicated artwork row when the two columns no longer fit the copy. */
   @media (max-width: 46rem) {
+    .compact-hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-block-size: 0;
+    }
     .hero-copy {
-      inline-size: 100%;
-      padding-block: calc(var(--space-unit) * 7) clamp(5.375rem, 14vw, 7rem);
+      padding-inline: clamp(1.125rem, 3.3vw, 3rem);
+      padding-block: calc(var(--space-unit) * 7) var(--space-stack);
     }
     h1 {
-      font-size: clamp(1.875rem, 5vw, 2.125rem);
+      font-size: var(--type-compact-hero-mobile);
       text-wrap: pretty;
     }
     .hero-art {
-      inset-inline-start: -40%;
-      inline-size: 140%;
-      block-size: min(100%, clamp(6.5rem, 33vw, 12rem));
-      min-block-size: 0;
-      aspect-ratio: auto;
-      opacity: 0.72;
-      mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        var(--brand-black) 36%
-      );
+      block-size: clamp(9.0625rem, 25vw, 12rem);
     }
   }
 </style>
-
-<script>
-  import { allowMotion } from '../../motion/preferences';
-  if (allowMotion()) {
-    void import('../../motion/hero')
-      .then(({ mountCompactArt }) => mountCompactArt(document))
-      .catch(() => {
-        /* The artwork is already in its final state. */
-      });
-  }
-</script>

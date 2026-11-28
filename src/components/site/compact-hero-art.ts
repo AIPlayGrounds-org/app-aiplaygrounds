@@ -1,138 +1,212 @@
-type Bounds = [x: number, y: number, width: number, height: number];
+import { geoFill } from './geo-editorial-landscapes';
 
-interface Art {
-  palette: [ink: string, mid: string, light: string];
-  land: [string, string, string];
-  contours: string[];
-  grid: Bounds;
-  dots: Bounds;
-  routes: string[];
-  points: [x: number, y: number, radius: number][];
-  terminals?: Bounds[];
+interface GeoSurface {
+  d: string;
+  fill: string;
+  opacity: number;
 }
 
-// Geometry from the approved inline SVGs in referencia-heroes-acceso.html.
-// The surfaces extend below the 1440 × 340 viewBox; the hero crops them.
-export const compactHeroArt: Record<
-  'convergence' | 'construction' | 'exploration' | 'connection',
-  Art
-> = {
-  convergence: {
-    palette: ['#527A53', '#95AF7C', 'var(--terrain-convergence-light)'],
-    land: [
-      'M470 350 C620 328 698 267 823 281 S1002 321 1104 244 S1285 179 1460 119 L1460 360 H0 Z',
-      'M590 350 C725 333 794 315 892 301 S1031 234 1152 251 S1304 263 1460 185 L1460 360 H0 Z',
-      'M725 350 C881 351 956 311 1080 298 S1270 319 1460 235 L1460 360 H0 Z',
-    ],
-    contours: [
-      'M630 350 C800 312 851 232 1000 245 S1183 208 1460 56',
-      'M633 352 C804 307 853 228 1002 237 S1188 198 1460 68',
-      'M636 354 C808 302 855 224 1004 229 S1193 188 1460 80',
-      'M639 356 C812 297 857 220 1006 221 S1198 178 1460 92',
-      'M642 358 C816 292 859 216 1008 213 S1203 168 1460 104',
-      'M645 360 C820 287 861 212 1010 205 S1208 158 1460 116',
-      'M648 362 C824 282 863 208 1012 197 S1213 148 1460 128',
-      'M651 364 C828 277 865 204 1014 189 S1218 138 1460 140',
-      'M654 366 C832 272 867 200 1016 181 S1223 128 1460 152',
-      'M657 368 C836 267 869 196 1018 173 S1228 118 1460 164',
-    ],
-    grid: [1060, 15, 420, 310],
-    dots: [1185, 44, 180, 75],
-    routes: ['M1120 152h47v-38h74', 'M1328 102v18m-9-9h18'],
-    points: [[1167, 114, 3]],
+const surface = (d: string, tone: string, opacity = 1): GeoSurface => ({
+  d,
+  fill: geoFill(tone),
+  opacity,
+});
+
+// Keep this rear crest behind the front slope once the two layers settle.
+const rearCrest = '389 62';
+const rearPeak = `M0 327L91 255L164 237L240 128L306 180L${rearCrest}L437 122L532 16L640 115V340H0Z`;
+const mainPeak = 'M90 340L202 245L281 207L392 39L482 168L549 116L640 201V340Z';
+// Intersections on (281,207)→(392,39) at y=104 and (392,39)→(482,168) at y=107.
+const snowLeft = 392 - (65 * 111) / 168;
+const snowRight = 392 + (68 * 90) / 129;
+export const researchSnow = [
+  {
+    silhouette: rearPeak,
+    // Overdraw the upper contour; the moving silhouette clips the snow to both slopes.
+    shapes: [surface('M532 8L484 69L515 59L530 83L549 55L591 70Z', 'snow')],
   },
-  construction: {
-    palette: ['#326B7B', '#83A8AD', 'var(--terrain-construction-light)'],
-    land: [
-      'M465 350 L680 312 L810 267 L937 292 L1071 215 L1175 242 L1310 136 L1460 166 L1460 360 H0 Z',
-      'M600 350 L788 320 L920 325 L1040 269 L1163 287 L1298 212 L1460 235 L1460 360 H0 Z',
-      'M790 350 L958 335 L1090 311 L1230 329 L1350 273 L1460 260 L1460 360 H0 Z',
-    ],
-    contours: [
-      'M650 350 L826 302 L945 302 L1082 212 L1180 212 L1340 83 H1460',
-      'M661 350 L835 307 L952 307 L1086 220 L1184 220 L1344 93 H1460',
-      'M672 350 L844 312 L959 312 L1090 228 L1188 228 L1348 103 H1460',
-      'M683 350 L853 317 L966 317 L1094 236 L1192 236 L1352 113 H1460',
-      'M694 350 L862 322 L973 322 L1098 244 L1196 244 L1356 123 H1460',
-      'M705 350 L871 327 L980 327 L1102 252 L1200 252 L1360 133 H1460',
-      'M716 350 L880 332 L987 332 L1106 260 L1204 260 L1364 143 H1460',
-    ],
-    grid: [895, 10, 585, 330],
-    dots: [1000, 46, 125, 75],
-    routes: ['M1090 147h67v-34h81v-41h78', 'M1227 183h90v-42h143'],
-    points: [[1317, 141, 3]],
-    terminals: [
-      [1153, 109, 8, 8],
-      [1234, 68, 8, 8],
+  {
+    silhouette: mainPeak,
+    shapes: [
+      // The lighter base continues underneath the folded face to avoid a seam.
+      surface(
+        `M392 39L${snowLeft} 104L376 97L389 123L408 89L428 103L${snowRight} 107Z`,
+        'snow',
+      ),
+      surface(`M392 39L408 89L428 103L${snowRight} 107Z`, 'research-2'),
     ],
   },
-  exploration: {
-    palette: ['#79629F', '#A89AC6', 'var(--terrain-exploration-light)'],
-    land: [
-      'M480 350 C668 327 785 300 898 303 S1051 267 1143 192 S1330 109 1460 179 L1460 360 H0 Z',
-      'M665 350 C820 323 926 339 1040 288 S1207 239 1270 262 S1388 232 1460 223 L1460 360 H0 Z',
-      'M820 350 C1006 351 1133 314 1240 312 S1395 288 1460 292 L1460 360 H0 Z',
+] as const;
+
+export const compactHeroArt = {
+  construction: [
+    [
+      surface(
+        'M0 340L55 283L146 212L229 169L296 185L385 107L463 72L535 95L640 36V340Z',
+        'labs-1',
+      ),
+      surface(
+        'M0 340L146 212L229 169L203 253L296 185L385 107L357 227L463 72L535 95L503 191L640 36V340Z',
+        'labs-2',
+      ),
     ],
-    contours: [
-      'M855 350 C1000 312 1056 176 1236 159 S1411 214 1460 142',
-      'M835 350 C987 301 1051 163 1232 148 S1419 206 1466 130',
-      'M815 350 C974 290 1046 150 1228 137 S1427 198 1472 118',
-      'M795 350 C961 279 1041 137 1224 126 S1435 190 1478 106',
-      'M775 350 C948 268 1036 124 1220 115 S1443 182 1484 94',
-      'M755 350 C935 257 1031 111 1216 104 S1451 174 1490 82',
-      'M735 350 C922 246 1026 98 1212 93 S1459 166 1496 70',
-      'M715 350 C909 235 1021 85 1208 82 S1467 158 1502 58',
-      'M695 350 C896 224 1016 72 1204 71 S1475 150 1508 46',
-      'M675 350 C883 213 1011 59 1200 60 S1483 142 1514 34',
-      'M655 350 C870 202 1006 46 1196 49 S1491 134 1520 22',
-      'M635 350 C857 191 1001 33 1192 38 S1499 126 1526 10',
+    [
+      surface(
+        'M0 340L95 303L190 264L287 191L366 150L431 158L501 229L640 145V340Z',
+        'labs-3',
+      ),
+      surface(
+        'M287 191L366 150L431 158L501 229L409 214L344 249L252 280Z',
+        'labs-4',
+      ),
     ],
-    grid: [1055, 15, 425, 325],
-    dots: [1280, 36, 145, 70],
-    routes: ['M1188 156v-35h82', 'M1253 210h118m-43-12v24', 'M1115 262l76-65'],
-    points: [
-      [1188, 156, 3],
-      [1270, 121, 3],
-      [1328, 210, 3],
+    [
+      surface(
+        'M0 340L113 309L207 321L298 278L371 232L457 244L535 206L640 228V340Z',
+        'labs-4',
+      ),
+      surface(
+        'M371 232L457 244L535 206L640 228V340L496 321L401 295Z',
+        'labs-5',
+        0.77,
+      ),
     ],
-  },
-  connection: {
-    palette: ['#A63D55', '#D96A72', 'var(--terrain-connection-light)'],
-    land: [
-      'M470 350 C637 326 742 273 875 299 S1051 320 1152 240 S1323 153 1460 202 L1460 360 H0 Z',
-      'M620 350 C790 333 900 325 1006 273 S1172 285 1252 240 S1400 174 1460 173 L1460 360 H0 Z',
-      'M790 350 C970 347 1037 321 1145 313 S1354 327 1460 264 L1460 360 H0 Z',
+    [surface('M0 340L171 330L284 308L380 321L496 302L640 315V340Z', 'labs-3')],
+  ],
+  exploration: [
+    [
+      surface(rearPeak, 'research-1'),
+      surface(
+        `M${rearCrest}L345 220L437 122L532 16L495 230L640 115V340H240Z`,
+        'research-2',
+      ),
     ],
-    contours: [
-      'M620 350 C790 285 918 322 1070 236 S1270 70 1460 124',
-      'M634 350 C801 291 924 313 1075 227 S1277 76 1460 138',
-      'M648 350 C812 297 930 304 1080 218 S1284 82 1460 152',
-      'M662 350 C823 303 936 295 1085 209 S1291 88 1460 166',
-      'M676 350 C834 309 942 286 1090 200 S1298 94 1460 180',
-      'M690 350 C845 315 948 277 1095 191 S1305 100 1460 194',
-      'M704 350 C856 321 954 268 1100 182 S1312 106 1460 208',
-      'M860 350 C1000 325 1070 124 1230 154 S1390 240 1460 210',
-      'M870 350 C1010 320 1082 134 1235 161 S1390 228 1460 202',
-      'M880 350 C1020 315 1094 144 1240 168 S1390 216 1460 194',
-      'M890 350 C1030 310 1106 154 1245 175 S1390 204 1460 186',
-      'M900 350 C1040 305 1118 164 1250 182 S1390 192 1460 178',
+    [
+      surface(mainPeak, 'research-3'),
+      surface(
+        'M392 39L365 180L281 207L202 245L90 340H366L441 235L482 168Z',
+        'research-4',
+      ),
+      surface('M392 39L482 168L441 235L365 180Z', 'research-5'),
     ],
-    grid: [1070, 10, 410, 320],
-    dots: [1235, 38, 170, 80],
-    routes: ['M1130 188h53v-44h57', 'M1322 217h70', 'M1365 72v16m-8-8h16'],
-    points: [
-      [1183, 144, 3.5],
-      [1322, 217, 3.5],
+    [
+      surface(
+        'M0 340L150 307L252 273L316 297L398 254L480 290L567 233L640 262V340Z',
+        'research-4',
+      ),
+      surface('M398 254L480 290L436 340H316Z', 'research-5'),
+      surface('M567 233L640 262V340H436L480 290Z', 'research-5', 0.65),
     ],
-  },
-};
+  ],
+  convergence: [
+    [
+      surface(
+        'M0 267L88 198L167 142L223 159L294 93L353 130L415 65L490 116L561 37L640 93V340H0Z',
+        'team-1',
+      ),
+      surface(
+        'M294 93L267 201L353 130L415 65L389 214L490 116L561 37L544 198L640 93V340H0Z',
+        'team-2',
+      ),
+    ],
+    [
+      surface(
+        'M0 340L77 253L180 208L241 226L304 187L380 221L465 177L542 199L640 143V340Z',
+        'team-3',
+      ),
+      surface(
+        'M0 340L77 253L180 208L156 290L241 226L304 187L280 264L380 221L465 177L435 255L542 199L640 143V340Z',
+        'team-4',
+        0.53,
+      ),
+    ],
+    [
+      surface(
+        'M0 340L107 297L183 285L250 258L342 247L418 254L490 242L555 257L640 247V340Z',
+        'lagoon',
+      ),
+      surface(
+        'M152 306L236 276L342 256L418 266L490 252L568 267L640 258V340H47Z',
+        'lagoon-depth',
+        0.73,
+      ),
+    ],
+    [
+      surface('M0 340L78 306L161 319L218 340Z', 'team-4'),
+      surface('M640 237L587 266L548 305L469 340H640Z', 'team-4'),
+      surface('M640 266L598 287L572 320L535 340H640Z', 'team-5'),
+    ],
+    [
+      surface(
+        'M253 301L367 287L479 290L446 296L334 298Z',
+        'lagoon-reflection',
+        0.65,
+      ),
+      surface(
+        'M197 321L294 313L406 318L379 324L276 325Z',
+        'lagoon-reflection',
+        0.55,
+      ),
+    ],
+  ],
+  connection: [
+    [
+      surface(
+        'M0 177L117 155L231 163L343 123L484 145L640 91V340H0Z',
+        'coastal-air',
+      ),
+      surface(
+        'M0 210L123 198L242 216L391 177L518 186L640 151V340H0Z',
+        'coastal-water',
+      ),
+      surface(
+        'M0 274L155 250L284 275L420 237L546 258L640 216V340H0Z',
+        'coastal-depth',
+      ),
+    ],
+    [
+      surface(
+        'M78 272L139 209L202 187L257 216L294 268L204 286L139 284Z',
+        'community-2',
+      ),
+      surface('M139 209L202 187L257 216L223 250L179 257Z', 'community-3'),
+      surface('M223 250L257 216L294 268L204 286Z', 'community-4'),
+    ],
+    [
+      surface(
+        'M345 197L393 145L446 153L488 195L435 211L377 215Z',
+        'community-2',
+      ),
+      surface('M393 145L446 153L488 195L435 211L420 176Z', 'community-4', 0.75),
+    ],
+    [
+      surface(
+        'M287 340L365 287L438 274L488 230L552 202L590 144L640 124V340Z',
+        'community-3',
+      ),
+      surface(
+        'M365 287L438 274L488 230L552 202L590 144L640 124V184L568 239L501 264L451 305L398 320Z',
+        'community-4',
+      ),
+      surface('M398 340L451 305L501 264L568 239L640 184V340Z', 'community-5'),
+      surface(
+        'M282 340L365 287L438 274L488 230L552 202L590 144L640 124L640 130L595 152L557 208L494 236L444 280L370 294L302 340Z',
+        'coastal-shore',
+      ),
+    ],
+    [
+      surface(
+        'M52 306L151 300L214 306L167 310L93 310Z',
+        'community-surface',
+        0.7,
+      ),
+      surface(
+        'M311 235L365 230L422 234L389 239L334 239Z',
+        'community-surface',
+        0.75,
+      ),
+    ],
+  ],
+} satisfies Record<string, GeoSurface[][]>;
 
 export type CompactHeroVariant = keyof typeof compactHeroArt;
-
-export function compactHeroBackground(
-  variant: CompactHeroVariant,
-  inkPercentage = 5,
-) {
-  const [ink] = compactHeroArt[variant].palette;
-  return `color-mix(in oklab, var(--editorial-background), ${ink} ${inkPercentage}%)`;
-}

@@ -6,12 +6,20 @@ interface Props {
   description: string;
   layout?: 'stacked' | 'inline';
   tone?: 'warm' | 'grove' | 'sand' | 'lilac' | 'rose';
+  demoDraw?: boolean;
 }
-const { title, description, layout = 'stacked', tone = 'warm' } = Astro.props;
+const {
+  title,
+  description,
+  layout = 'stacked',
+  tone = 'warm',
+  demoDraw = false,
+} = Astro.props;
 ---
 
 <Card
-  data-motion-draw="motif"
+  data-scene={demoDraw ? undefined : 'icon'}
+  data-motion-draw={demoDraw ? 'motif' : undefined}
   class:list={['info-card', layout, `tone-${tone}`]}
   surface="inherit"
   density="none"
@@ -20,7 +28,7 @@ const { title, description, layout = 'stacked', tone = 'warm' } = Astro.props;
   <div class="motif">
     <slot name="icon" />
   </div>
-  <div>
+  <div data-scene-copy>
     <h3>{title}</h3>
     <p>{description}</p>
   </div>
@@ -78,7 +86,3 @@ const { title, description, layout = 'stacked', tone = 'warm' } = Astro.props;
     color: var(--secondary-text);
   }
 </style>
-
-<script>
-  import '../../motion/draw-trigger';
-</script>

@@ -1,26 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPastCommunityEvents } from '../../data/community-events';
 import { ChevronDown } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Select from '../ui/Select.astro';
 import SearchField from '../composed/SearchField.astro';
 import CommunityEvent from './CommunityEvent.astro';
 
-const now = Date.now();
-const events = (
-  await getCollection('communityEvents', ({ data }) => data.status === 'listed')
-).map(({ data }) => data);
-const previous = events
-  .filter((event) => Date.parse(event.endAt ?? event.startAt) <= now)
-  .sort(
-    (a, b) => b.startAt.localeCompare(a.startAt) || a.id.localeCompare(b.id),
-  );
-// Editorial pin: Workshop Práctico de Claude Code. Retain a chronological fallback.
-const featuredId = 'evt-ZXii0cJ5FuANudM';
-const featured =
-  previous.find((event) => event.id === featuredId) ??
-  previous.find((event) => event.ownedCalendar);
-const getYear = (event: (typeof events)[number]) =>
+const { previous, featured } = await getPastCommunityEvents();
+const getYear = (event: (typeof previous)[number]) =>
   new Intl.DateTimeFormat('es-PE', {
     year: 'numeric',
     timeZone: event.timezone ?? 'UTC',
@@ -99,11 +86,12 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     </div>
     <p class="sr-only" role="status" data-results-status></p>
     {previous.length > 0 ? (
-      <ol class="event-list" role="list">
+      <ol class="event-list" role="list" data-scene-group>
         {previous.map((event) => (
           <li
             hidden={event.id === featured?.id}
             data-history-row
+            data-scene="editorial"
             data-is-featured={event.id === featured?.id ? '' : undefined}
             data-search={[
               event.title,
@@ -194,6 +182,7 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
 
   if (form && search && clear && more) {
     function filter() {
+      root?.dispatchEvent(new Event('motion:settle', { bubbles: true }));
       limit = pageSize;
       render(true);
     }

@@ -66,8 +66,12 @@ function mount(catalog: HTMLElement) {
   let view = defaultView;
   let currentSort: Sort = 'recent';
   let editingQuery = false;
+  let rendered = false;
 
   function render(historyAction?: 'pushState' | 'replaceState') {
+    if (rendered)
+      cards.dispatchEvent(new Event('motion:settle', { bubbles: true }));
+    rendered = true;
     const filters = new Map<string, Set<string>>();
     const selected = checkboxes.filter((input) => applied.has(input));
     for (const { name, value } of selected) {

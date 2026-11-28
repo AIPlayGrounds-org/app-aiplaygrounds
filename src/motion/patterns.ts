@@ -8,19 +8,27 @@ export type Pattern = (
 export const patterns: Record<SequenceName, () => Promise<Pattern>> = {
   kinetic: () =>
     import('./kinetic').then(({ immersiveEntrance }) => immersiveEntrance),
-  assembly: () =>
-    import('./assembly').then(({ layeredAssembly }) => layeredAssembly),
+  lift: () => import('./assembly').then(({ staggeredLift }) => staggeredLift),
+  catalog: () => import('./assembly').then(({ catalogLift }) => catalogLift),
+  icon: () => import('./assembly').then(({ iconAssembly }) => iconAssembly),
+  'icon-hover': () => import('./assembly').then(({ iconHover }) => iconHover),
+  cinematic: () =>
+    import('./editorial').then(({ cinematicReveal }) => cinematicReveal),
+  sweep: () =>
+    import('./editorial').then(({ horizontalSweep }) => horizontalSweep),
+  editorial: () =>
+    import('./editorial').then(({ editorialStagger }) => editorialStagger),
+  portrait: () =>
+    import('./editorial').then(({ portraitReveal }) => portraitReveal),
+  horizon: () =>
+    import('./editorial').then(({ risingHorizon }) => risingHorizon),
+  geo: () =>
+    import('./hero').then(({ landscapeAssembly }) => landscapeAssembly),
   metrics: () => import('./metrics').then(({ rollingDigits }) => rollingDigits),
   narrative: () =>
     import('./narrative').then(({ narrativeFlow }) => narrativeFlow),
   organic: () =>
     import('./organic-reveal').then(({ organicReveal }) => organicReveal),
-  landscape: () =>
-    import('./organic-reveal').then(
-      ({ organicReveal }) =>
-        (root, options) =>
-          organicReveal(root, options, 'landscape'),
-    ),
   convergence: () =>
     import('./convergence').then(
       ({ compositionalConvergence }) => compositionalConvergence,

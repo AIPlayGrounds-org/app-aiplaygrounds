@@ -1,126 +1,59 @@
-import { waapi } from 'animejs/waapi';
-import { createScope } from 'animejs/scope';
-import { allowMotion, motionLifetime } from './preferences';
-import { motionTokens } from './tokens';
+import { nativeSequence } from './native-sequence';
+import type { SequenceOptions } from './scene';
 
-function scene(
-  scope: ReturnType<typeof createScope>,
-  effects: ReturnType<typeof waapi.animate>[],
+export function landscapeAssembly(
+  root: HTMLElement,
+  options: SequenceOptions = {},
 ) {
-  return {
-    duration: Math.max(0, ...effects.map(({ duration }) => duration)),
-    pause: () => effects.forEach((effect) => effect.pause()),
-    resume: () => effects.forEach((effect) => effect.resume()),
-    seek: (time: number) =>
-      effects.forEach((effect) =>
-        effect.seek(Math.min(time, effect.duration), true),
-      ),
-    revert: () => scope.revert(),
-  };
-}
-export function compactEntrance(
-  root: SVGSVGElement,
-  overrides: { speed?: number; ease?: string; manual?: boolean } = {},
-) {
-  const tokens = motionTokens(root);
-  const scope = createScope({ root });
-  const speed = overrides.speed ?? 1;
-  const effects: ReturnType<typeof waapi.animate>[] = [];
-  const group = (
-    selector: string,
-    duration: number,
-    delay: number,
-    step: number,
-    property: Record<string, (string | number)[]>,
-    ease = tokens.value('--motion-ease-standard'),
-  ) => {
-    const nodes = root.querySelectorAll<SVGElement>(selector);
-    if (!nodes.length) return;
-    effects.push(
-      waapi.animate(nodes, {
-        ...property,
-        duration: duration / speed,
-        delay: (_, index) => (delay + index * step) / speed,
-        ease: overrides.ease || ease,
-        persist: overrides.manual ?? false,
-        onComplete: (effect) => effect.revert(),
-      }),
-    );
-  };
-  scope.add(() => {
-    group(
-      '.land',
-      tokens.ms('--duration-land'),
-      0,
-      tokens.ms('--motion-stagger-land'),
-      {
-        opacity: [0, 1],
-        transform: [
-          `translateY(${tokens.value('--motion-distance-land')}) scaleY(${tokens.value('--motion-scale-land')})`,
-          'translateY(0px) scaleY(1)',
+  return nativeSequence(root, 'geo', options, (run) => {
+    const total = run.tokens.ms('--duration-geo');
+    const ease = options.ease || run.tokens.value('--motion-ease-geo');
+    const travel = (
+      target: SVGGElement,
+      x: number,
+      y: number,
+      delay: number,
+    ) => {
+      run.keyframes(
+        [target],
+        [
+          { transform: `translate(${x}px, ${y}px)`, easing: ease },
+          { transform: 'translate(0px, 0px)' },
         ],
-      },
-      tokens.value('--editorial-entrance-ease'),
-    );
-    const draw = { strokeDasharray: ['1 1', '1 1'], strokeDashoffset: [1, 0] };
-    const appear = { opacity: [0, 1] };
-    group(
-      '.contours path',
-      tokens.ms('--duration-contours'),
-      tokens.ms('--motion-delay-contours'),
-      tokens.ms('--motion-stagger-contours'),
-      draw,
-    );
-    group(
-      '.marks path',
-      tokens.ms('--duration-marks'),
-      tokens.ms('--motion-delay-marks'),
-      tokens.ms('--motion-stagger-marks'),
-      draw,
-    );
-    group(
-      '.grid',
-      tokens.ms('--duration-layer'),
-      tokens.ms('--motion-delay-grid'),
-      0,
-      appear,
-    );
-    group(
-      '.marks :is(circle, rect)',
-      tokens.ms('--duration-points'),
-      tokens.ms('--motion-delay-points'),
-      tokens.ms('--motion-stagger-points'),
-      appear,
-    );
-    group(
-      '.dot-row',
-      tokens.ms('--duration-layer'),
-      tokens.ms('--motion-delay-dots'),
-      tokens.ms('--motion-stagger-dots'),
-      appear,
-    );
+        delay / total,
+        900 / total,
+      );
+    };
+    const fade = (target: SVGGElement, delay: number) =>
+      run.keyframes(
+        [target],
+        [{ opacity: 0 }, { opacity: 1 }],
+        delay / total,
+        225 / total,
+      );
+    run.all<SVGGElement>('[data-geo-layer]').forEach((layer) => {
+      const index = Number(layer.dataset.geoLayer);
+      const x = (index % 2 === 0 ? 54 : -36) * run.intensity;
+      const y = (34 + index * 7) * run.intensity;
+      const delay = index * (options.stagger ?? 155);
+      // CSS transforms of an SVG group use the group's local user coordinates.
+      // The Bézier's linear x axis makes its y exactly 1 - (1 - t)^3.
+      travel(layer, x, y, delay);
+      fade(
+        layer.querySelector<SVGGElement>('[data-geo-terrain]') ?? layer,
+        delay,
+      );
+      const counter = layer.querySelector<SVGGElement>(
+        '[data-geo-snow-counter]',
+      );
+      const snow = counter?.querySelector<SVGGElement>('[data-geo-snow]');
+      if (counter && snow) {
+        // The clip rides with its mountain. Undo that travel inside the clip
+        // so both caps still follow the original, independent snow track.
+        travel(counter, -x, -y, delay);
+        travel(snow, 54 * run.intensity, (34 + 2 * 7) * run.intensity, 160);
+        fade(snow, 160);
+      }
+    });
   });
-  return scene(scope, effects);
-}
-
-export function mountCompactArt(root: ParentNode) {
-  const arts = root.querySelectorAll<SVGSVGElement>('[data-compact-motion]');
-  let scenes: ReturnType<typeof compactEntrance>[] = [];
-  const clean = () => {
-    for (const scene of scenes) scene.revert();
-    scenes = [];
-  };
-  const { signal } = motionLifetime(clean);
-  const play = () => {
-    clean();
-    if (allowMotion()) scenes = [...arts].map((art) => compactEntrance(art));
-  };
-  window.addEventListener(
-    'pageshow',
-    ({ persisted }) => {
-      if (persisted) play();
-    },
-    { signal },
-  );
-  play();
 }

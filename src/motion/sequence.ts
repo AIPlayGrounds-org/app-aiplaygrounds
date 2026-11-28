@@ -22,8 +22,9 @@ export function sequence(
   name: SequenceName,
   options: SequenceOptions,
   build: (run: ReturnType<typeof timelineTracks>) => void,
+  defaultEase: `--editorial-${string}` = '--editorial-entrance-ease',
 ) {
-  const run = timelineTracks(root, name, options);
+  const run = timelineTracks(root, name, options, defaultEase);
   if (run.at(1) === 0) return staticPlayback(run.at(1), options);
   try {
     build(run);
@@ -38,16 +39,18 @@ function timelineTracks(
   root: Element,
   name: SequenceName,
   options: SequenceOptions,
+  defaultEase: `--editorial-${string}`,
 ) {
   const run = scene(root, name, options);
   const { tokens, at, disposal } = run;
+  const seekRender: (() => void)[] = [];
   const ease = (token: `--editorial-${string}` | `--motion-${string}`) =>
     timelineEase(options.ease || tokens.value(token));
   const timeline = createTimeline({
     autoplay: false,
     delay: options.delay,
     playbackRate: options.speed ?? 1,
-    defaults: { ease: ease('--editorial-entrance-ease') },
+    defaults: { ease: ease(defaultEase) },
     onUpdate: options.onProgress
       ? (animation) => options.onProgress?.(animation.progress)
       : undefined,
@@ -104,8 +107,10 @@ function timelineTracks(
       duration: timeline.duration + (options.delay ?? 0),
       pause: () => timeline.pause(),
       resume: () => timeline.resume(),
-      seek: (time: number) =>
-        timeline.seek(Math.max(0, time - (options.delay ?? 0)), true),
+      seek: (time: number) => {
+        timeline.seek(Math.max(0, time - (options.delay ?? 0)), true);
+        seekRender.forEach((render) => render());
+      },
       revert,
     };
   };
@@ -114,6 +119,8 @@ function timelineTracks(
     timeline,
     reveal,
     prepare,
+    ease,
+    seekRender,
     start,
     revert,
   };

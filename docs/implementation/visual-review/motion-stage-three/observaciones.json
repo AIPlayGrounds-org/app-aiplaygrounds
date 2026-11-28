@@ -1,0 +1,747 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "verticalBackgrounds": [
+        "color(srgb 0.953882 0.938588 0.937882)",
+        "color(srgb 0.942353 0.948471 0.941176)",
+        "color(srgb 0.942353 0.943529 0.890118)",
+        "color(srgb 0.965412 0.935294 0.875294)"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/ai-labs/",
+      "h1": 28
+    },
+    {
+      "width": 320,
+      "route": "/investigacion/",
+      "h1": 28
+    },
+    {
+      "width": 320,
+      "route": "/equipo/",
+      "h1": 28
+    },
+    {
+      "width": 320,
+      "route": "/comunidad/",
+      "h1": 28
+    },
+    {
+      "width": 390,
+      "verticalBackgrounds": [
+        "color(srgb 0.953882 0.938588 0.937882)",
+        "color(srgb 0.942353 0.948471 0.941176)",
+        "color(srgb 0.942353 0.943529 0.890118)",
+        "color(srgb 0.965412 0.935294 0.875294)"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/ai-labs/",
+      "h1": 28
+    },
+    {
+      "width": 390,
+      "route": "/investigacion/",
+      "h1": 28
+    },
+    {
+      "width": 390,
+      "route": "/equipo/",
+      "h1": 28
+    },
+    {
+      "width": 390,
+      "route": "/comunidad/",
+      "h1": 28
+    },
+    {
+      "width": 768,
+      "verticalBackgrounds": [
+        "color(srgb 0.953882 0.938588 0.937882)",
+        "color(srgb 0.942353 0.948471 0.941176)",
+        "color(srgb 0.942353 0.943529 0.890118)",
+        "color(srgb 0.965412 0.935294 0.875294)"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/ai-labs/",
+      "h1": 32
+    },
+    {
+      "width": 768,
+      "route": "/investigacion/",
+      "h1": 32
+    },
+    {
+      "width": 768,
+      "route": "/equipo/",
+      "h1": 32
+    },
+    {
+      "width": 768,
+      "route": "/comunidad/",
+      "h1": 32
+    },
+    {
+      "width": 820,
+      "verticalBackgrounds": [
+        "color(srgb 0.953882 0.938588 0.937882)",
+        "color(srgb 0.942353 0.948471 0.941176)",
+        "color(srgb 0.942353 0.943529 0.890118)",
+        "color(srgb 0.965412 0.935294 0.875294)"
+      ]
+    },
+    {
+      "width": 820,
+      "route": "/ai-labs/",
+      "h1": 32
+    },
+    {
+      "width": 820,
+      "route": "/investigacion/",
+      "h1": 32
+    },
+    {
+      "width": 820,
+      "route": "/equipo/",
+      "h1": 32
+    },
+    {
+      "width": 820,
+      "route": "/comunidad/",
+      "h1": 32
+    },
+    {
+      "width": 1440,
+      "verticalBackgrounds": [
+        "color(srgb 0.953882 0.938588 0.937882)",
+        "color(srgb 0.942353 0.948471 0.941176)",
+        "color(srgb 0.942353 0.943529 0.890118)",
+        "color(srgb 0.965412 0.935294 0.875294)"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/ai-labs/",
+      "h1": 44.4
+    },
+    {
+      "width": 1440,
+      "route": "/investigacion/",
+      "h1": 44.4
+    },
+    {
+      "width": 1440,
+      "route": "/equipo/",
+      "h1": 44.4
+    },
+    {
+      "width": 1440,
+      "route": "/comunidad/",
+      "h1": 44.4
+    }
+  ],
+  "forms": [
+    {
+      "mode": "contact",
+      "rows": [
+        "Tipo de consulta *",
+        "Nombre completo *",
+        "Organización o empresa *",
+        "Correo electrónico *",
+        "¿Qué te gustaría conversar? *",
+        "Enviar consulta"
+      ],
+      "disabled": false,
+      "tracks": [
+        {
+          "speed": 1,
+          "timers": [
+            [
+              496.79999999999995,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              596.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              696.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              796.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              896.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              996.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ]
+          ],
+          "opacity": 1
+        },
+        {
+          "speed": 0.5,
+          "timers": [
+            [
+              496.79999999999995,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              596.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              696.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              796.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              896.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              996.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ]
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "mode": "waitlist",
+      "rows": [
+        "waitlist-availability",
+        "Nombre *",
+        "Correo electrónico *",
+        "¿Qué línea te interesa? *",
+        "Avisarme de próximas convocatorias"
+      ],
+      "disabled": true,
+      "tracks": [
+        {
+          "speed": 1,
+          "timers": [
+            [
+              496.79999999999995,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              596.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              696.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              796.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              896.8,
+              420,
+              1,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ]
+          ],
+          "opacity": 1
+        },
+        {
+          "speed": 0.5,
+          "timers": [
+            [
+              496.79999999999995,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              596.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              696.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              796.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ],
+            [
+              896.8,
+              420,
+              0.5,
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0.686027,
+                7.53535
+              ]
+            ]
+          ],
+          "opacity": 1
+        }
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "route": "/",
+      "samples": [
+        {
+          "time": 200,
+          "opacity": [
+            0,
+            0
+          ]
+        },
+        {
+          "time": 799,
+          "opacity": [
+            0,
+            0
+          ]
+        },
+        {
+          "time": 850,
+          "opacity": [
+            0.58794,
+            0
+          ]
+        },
+        {
+          "time": 899,
+          "opacity": [
+            0.83119,
+            0
+          ]
+        },
+        {
+          "time": 940,
+          "opacity": [
+            0.919674,
+            0.504685
+          ]
+        },
+        {
+          "time": 1440,
+          "opacity": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/empresas/",
+      "samples": [
+        {
+          "time": 200,
+          "opacity": [
+            0,
+            0
+          ]
+        },
+        {
+          "time": 799,
+          "opacity": [
+            0,
+            0
+          ]
+        },
+        {
+          "time": 850,
+          "opacity": [
+            0.58794,
+            0
+          ]
+        },
+        {
+          "time": 899,
+          "opacity": [
+            0.83119,
+            0
+          ]
+        },
+        {
+          "time": 940,
+          "opacity": [
+            0.919674,
+            0.504685
+          ]
+        },
+        {
+          "time": 1440,
+          "opacity": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/formacion/",
+      "samples": [
+        {
+          "time": 200,
+          "opacity": [
+            0
+          ]
+        },
+        {
+          "time": 799,
+          "opacity": [
+            0
+          ]
+        },
+        {
+          "time": 850,
+          "opacity": [
+            0.58794
+          ]
+        },
+        {
+          "time": 899,
+          "opacity": [
+            0.83119
+          ]
+        },
+        {
+          "time": 940,
+          "opacity": [
+            0.919674
+          ]
+        },
+        {
+          "time": 1510,
+          "opacity": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "snow": [
+    [
+      {
+        "time": 159,
+        "opacity": 0,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 159,
+        "opacity": 0,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 160,
+        "opacity": 0,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 160,
+        "opacity": 0,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 200,
+        "opacity": 0.177778,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 200,
+        "opacity": 0.177778,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 385,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 385,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 675,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 675,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 1060,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 1060,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ],
+    [
+      {
+        "time": 1365,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-0)"
+      },
+      {
+        "time": 1365,
+        "opacity": 1,
+        "compensation": 0,
+        "clip": "url(#DI1-geo-snow-clip-1)"
+      }
+    ]
+  ]
+}

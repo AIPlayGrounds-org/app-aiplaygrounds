@@ -11,6 +11,7 @@ interface Props {
   paragraphs: string[];
   buttons: { label: string; href: string; variant: 'primary' | 'outline' }[];
   illustration?: ImageMetadata;
+  panoramic?: boolean;
   density?: 'compact';
   animate?: boolean;
 }
@@ -20,10 +21,11 @@ const {
   paragraphs,
   buttons,
   illustration,
+  panoramic = false,
   density,
   animate = true,
 } = Astro.props;
-const home = id === 'I8' && Astro.url.pathname === '/';
+const surfaceMotion = panoramic || Boolean(illustration);
 ---
 
 <section
@@ -32,9 +34,12 @@ const home = id === 'I8' && Astro.url.pathname === '/';
   data-density={density}
 >
   <div
-    class:list={['closing', { 'closing-cutout': illustration }]}
+    class:list={[
+      'closing',
+      { 'closing-cutout': illustration, 'closing-panoramic': panoramic },
+    ]}
     data-scene={animate ? 'organic' : undefined}
-    data-surface-motion={home || Boolean(illustration) || undefined}
+    data-surface-motion={surfaceMotion || undefined}
     data-card-outline
   >
     <div class="closing-copy">
@@ -47,11 +52,11 @@ const home = id === 'I8' && Astro.url.pathname === '/';
           <Button
             href={button.href}
             variant={button.variant}
-            data-surface-motion={home || Boolean(illustration) || undefined}
+            data-surface-motion={surfaceMotion || undefined}
             data-scene-actions
           >
             {button.label}
-            {(home || illustration) && (
+            {surfaceMotion && (
               <ArrowUpRight
                 aria-hidden="true"
                 class="size-icon-sm"
@@ -178,21 +183,32 @@ const home = id === 'I8' && Astro.url.pathname === '/';
     border-radius: var(--editorial-radius);
   }
   @media (min-width: 60rem) {
-    :global(body.home) .closing {
+    .closing-panoramic {
       grid-template-columns: minmax(0, 55%) 1fr;
       min-height: clamp(21rem, 28vw, 24.5rem);
     }
-    :global(body.home) .closing-copy {
+    .closing-panoramic .closing-copy {
       position: relative;
       z-index: var(--layer-hit-area);
       padding-inline-end: clamp(1.5rem, 3vw, 2.5rem);
     }
-    :global(body.home) .closing-image {
+    .closing-panoramic .closing-image {
       position: absolute;
       inset: auto 0 0 auto;
       width: 91%;
       height: auto;
       pointer-events: none;
+    }
+  }
+  @media (width < 60rem) {
+    .closing-panoramic {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .closing-panoramic .closing-image {
+      display: block;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
     }
   }
   @media (min-width: 60rem) {

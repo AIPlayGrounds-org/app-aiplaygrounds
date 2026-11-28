@@ -5,9 +5,8 @@ import AcademyMotif from '../components/site/AcademyMotif.astro';
 import ClosingCTA from '../components/site/ClosingCTA.astro';
 import EditorialMotion from '../components/site/EditorialMotion.astro';
 import FormCTA from '../components/site/FormCTA.astro';
-import FormField from '../components/composed/FormField.astro';
+import AcademyWaitlistForm from '../components/site/AcademyWaitlistForm.astro';
 import RollingValue from '../components/site/RollingValue.astro';
-import Radio from '../components/ui/Radio.astro';
 import ImmersiveCard from '../components/site/ImmersiveCard.astro';
 import ImmersiveHero from '../components/site/ImmersiveHero.astro';
 import InformationalCard from '../components/site/InformationalCard.astro';
@@ -18,69 +17,7 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import TextLink from '../components/site/TextLink.astro';
 import Button from '../components/ui/Button.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const pillars = [
-  {
-    title: 'Aplicación práctica',
-    description:
-      'Construye soluciones para problemas reales de tu trabajo o de tus propios proyectos.',
-    icon: 'practice',
-  },
-  {
-    title: 'Criterio técnico',
-    description:
-      'Comprende cómo funcionan tus soluciones, evalúa sus resultados y decide qué mejorar.',
-    icon: 'judgment',
-  },
-  {
-    title: 'Autonomía',
-    description:
-      'Aplica lo aprendido a nuevos desafíos, aunque cambien las herramientas.',
-    icon: 'autonomy',
-  },
-] as const;
-
-const lines = [
-  {
-    value: 'software-with-ai',
-    title: 'Software with AI',
-    eyebrow: 'IA durante el desarrollo',
-    description:
-      'Aprende a utilizar IA para mejorar cómo desarrollas, pruebas y mantienes software, conservando el control sobre tus decisiones técnicas.',
-    image: academyImages.software,
-  },
-  {
-    value: 'ai-engineering',
-    title: 'AI Engineering',
-    eyebrow: 'IA dentro de la aplicación',
-    description:
-      'Aprende a integrar capacidades de inteligencia artificial en aplicaciones y sistemas, comprendiendo su funcionamiento, evaluación y límites.',
-    image: academyImages.engineering,
-  },
-];
-
-const formats = [
-  {
-    title: 'Workshop',
-    description:
-      'Sesiones prácticas enfocadas en una tarea o desafío concreto.',
-    icon: 'workshop',
-    tone: 'grove',
-  },
-  {
-    title: 'Full Day',
-    description: 'Una jornada intensiva de aprendizaje y construcción.',
-    icon: 'day',
-    tone: 'rose',
-  },
-  {
-    title: 'Cursos',
-    description:
-      'Varias sesiones para desarrollar capacidades y construir soluciones por etapas.',
-    icon: 'courses',
-    tone: 'lilac',
-  },
-] as const;
+import { formats, lines, pillars } from '../data/academy';
 
 const metrics = [
   ['300+', 'inscritos'],
@@ -127,9 +64,9 @@ const metrics = [
           problemas y tecnologías.
         </p>
       </div>
-      <ul class="info-grid" role="list" data-reveal-group>
+      <ul class="info-grid" role="list" data-scene-group>
         {pillars.map(({ title, description, icon }) => (
-          <li data-reveal="card">
+          <li>
             <InformationalCard {title} {description}>
               <AcademyMotif slot="icon" name={icon} />
             </InformationalCard>
@@ -153,16 +90,10 @@ const metrics = [
           desarrollar y las capacidades que quieras adquirir.
         </p>
       </div>
-      <ul class="line-grid" role="list" data-reveal-group>
-        {lines.map(({ title, eyebrow, description, image }) => (
-          <li data-reveal="card">
-            <ImmersiveCard
-              {title}
-              {eyebrow}
-              {description}
-              {image}
-              sizes="(min-width: 86rem) 632px, (min-width: 48rem) 46vw, 92vw"
-            />
+      <ul class="line-grid" role="list" data-scene-group>
+        {lines.map((line) => (
+          <li>
+            <ImmersiveCard {...line} />
           </li>
         ))}
       </ul>
@@ -182,9 +113,9 @@ const metrics = [
           de profundidad.
         </p>
       </div>
-      <ul class="info-grid" role="list" data-reveal-group>
+      <ul class="info-grid" role="list" data-scene-group>
         {formats.map(({ title, description, icon, tone }) => (
-          <li data-reveal="fade">
+          <li>
             <InformationalCard {title} {description} {tone} layout="inline">
               <AcademyMotif slot="icon" name={icon} />
             </InformationalCard>
@@ -253,55 +184,7 @@ const metrics = [
       description="Registra tu interés en AI Academy y recibe información sobre futuras convocatorias en nuestras líneas formativas."
       illustration={academyImages.waitlist}
     >
-      <form
-        id="academy-form"
-        action="/api/academy-waitlist"
-        method="post"
-        aria-labelledby="waitlist-title"
-        aria-describedby="waitlist-availability"
-      >
-        <p id="waitlist-availability">
-          No hay convocatorias abiertas y la lista de espera aún no está
-          habilitada.
-        </p>
-        <fieldset disabled aria-label="Datos de registro">
-          <FormField
-            id="academy-name"
-            name="name"
-            label="Nombre"
-            autocomplete="name"
-            maxLength={120}
-            placeholder="Tu nombre"
-            error="Escribe tu nombre."
-            data-scene-row
-          />
-          <FormField
-            id="academy-email"
-            name="email"
-            kind="email"
-            label="Correo electrónico"
-            autocomplete="email"
-            maxLength={254}
-            placeholder="Tu correo electrónico"
-            error="Escribe tu correo electrónico."
-            data-scene-row
-          />
-          <fieldset class="line-choices" data-scene-row>
-            <legend>
-              ¿Qué línea te interesa? <span aria-hidden="true">*</span>
-            </legend>
-            {lines.map(({ value, title }) => (
-              <label>
-                <Radio native name="line" {value} required />
-                {title}
-              </label>
-            ))}
-          </fieldset>
-          <Button type="submit" variant="primary" disabled data-scene-row>
-            Avisarme de próximas convocatorias
-          </Button>
-        </fieldset>
-      </form>
+      <AcademyWaitlistForm />
     </FormCTA>
   </main>
   <SiteFooter />
@@ -333,9 +216,6 @@ const metrics = [
     margin-top: clamp(1.5rem, 3vw, 2rem);
   }
   .line-grid > li {
-    --scene-matte: var(
-      --editorial-wood
-    ); /* Color del borde inferior de las escenas de madera. */
     display: grid;
     min-width: 0;
   }
@@ -397,62 +277,6 @@ const metrics = [
       clamp(1.6rem, 0.95rem + 4vw, 4.25rem)/var(--leading-display)
       var(--font-heading);
     letter-spacing: -0.04em; /* design-exception: Ajuste óptico del título en la composición de la Academia. */
-  }
-  fieldset {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-stack);
-    min-width: 0;
-  }
-  .line-choices {
-    gap: var(--space-inline);
-  }
-  .line-choices legend {
-    margin-bottom: var(--space-inline);
-    font-weight: var(--weight-medium);
-  }
-  .line-choices label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-control);
-    padding: var(--space-related) var(--space-control);
-    border: var(--stroke-default) solid var(--line);
-    border-radius: var(--radius-small);
-    background: var(--editorial-background);
-    color: var(--secondary-text);
-  }
-  .line-choices input {
-    appearance: auto;
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-  }
-  #waitlist-availability {
-    margin-bottom: var(--space-stack);
-    color: var(--secondary-text);
-    font-weight: var(--weight-heading);
-  }
-  #academy-form :global(.form-field input:disabled) {
-    color: var(--secondary-text);
-    border-color: var(--line);
-    opacity: 1;
-  }
-  #academy-form :global(.form-field input:disabled::placeholder) {
-    color: var(--muted-foreground);
-    opacity: 1;
-  }
-  #academy-form :global(button) {
-    width: fit-content;
-    max-width: 100%;
-    height: auto;
-    min-height: 2.75rem;
-    white-space: normal;
-    padding-block: var(--space-control);
-  }
-  #academy-form :global(button:disabled) {
-    background: var(--editorial-sand);
-    color: var(--secondary-text);
-    opacity: 1;
   }
   @media (min-width: 48rem) {
     .line-grid,

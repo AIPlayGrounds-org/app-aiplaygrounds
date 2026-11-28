@@ -59,8 +59,10 @@ const {
 <style>
   .path-card {
     --path-inset: clamp(1.125rem, 2vw, 1.625rem);
-    --path-wash: var(--editorial-grove);
-    --path-ink: var(--editorial-grove-ink);
+    --path-wash: var(--initiative-labs-surface);
+    --path-ink: var(--initiative-labs-ink);
+    --arrow-x: var(--motion-arrow-initiative-x);
+    --arrow-y: var(--motion-arrow-editorial-y);
     display: grid;
     grid-template-rows: auto auto 1fr auto;
     min-inline-size: 0;
@@ -69,13 +71,13 @@ const {
     background: var(--editorial-card);
   }
   .path-academy {
-    --path-wash: var(--editorial-sand);
-    --path-ink: var(--editorial-sand-ink);
+    --path-wash: var(--initiative-academy-surface);
+    --path-ink: var(--initiative-academy-ink);
   }
   .path-organizations,
   .path-research {
-    --path-wash: var(--editorial-lilac);
-    --path-ink: var(--editorial-lilac-ink);
+    --path-wash: var(--initiative-organization-surface);
+    --path-ink: var(--initiative-organization-ink);
   }
   .path-illustration {
     display: grid;

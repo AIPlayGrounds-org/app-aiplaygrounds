@@ -5,6 +5,7 @@ import { inicioImages } from '../../assets/inicio';
 import ClosingCTA from '../../components/site/ClosingCTA.astro';
 import SiteFooter from '../../components/site/SiteFooter.astro';
 import SiteHeader from '../../components/site/SiteHeader.astro';
+import { verticals } from '../../data/verticals';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/atlas-preview.css';
 
@@ -17,29 +18,28 @@ const atlasHero = import.meta.env.DEV
   ? (await import('../../../referencias/inicio/hero-laguna.png')).default
   : inicioImages.hero;
 
-// Preview copy mirrors Inicio. The live page remains the editorial source.
-const fields = [
-  {
-    title: 'AI Foundations',
-    image: inicioImages.foundations,
-    text: 'Cómo funcionan los modelos y métodos de inteligencia artificial, cómo evaluarlos y cómo mejorarlos. AI Foundations se ocupa de los fundamentos técnicos de la IA.',
-  },
-  {
-    title: 'AI for Software',
-    image: inicioImages.software,
-    text: 'IA aplicada al diseño, la construcción, las pruebas y la mejora del software. El proceso de desarrollo y el criterio para trabajar con IA están en el centro.',
-  },
-  {
-    title: 'AI for Science',
-    image: inicioImages.science,
-    text: 'Inteligencia artificial aplicada a preguntas y procesos científicos, con atención a los datos, el método y la validación de los resultados.',
-  },
-  {
-    title: 'AI for Finance',
-    image: inicioImages.finance,
-    text: 'Aplicaciones de inteligencia artificial a problemas y procesos financieros: su utilidad, sus riesgos y las decisiones que requieren criterio humano.',
-  },
-];
+// Keep the historical art available only in the comparison route.
+const pictorial = import.meta.env.DEV
+  ? {
+      foundations: (
+        await import('../../../referencias/inicio/ai-foundations.png')
+      ).default,
+      terraces: (
+        await import('../../../referencias/inicio/ai-for-software.png')
+      ).default,
+      observatory: (
+        await import('../../../referencias/inicio/ai-for-science.png')
+      ).default,
+      commerce: (await import('../../../referencias/inicio/ai-for-finance.png'))
+        .default,
+    }
+  : undefined;
+const fields = pictorial
+  ? verticals.map((field) => ({
+      ...field,
+      image: pictorial[field.illustration],
+    }))
+  : [];
 const events = [
   {
     name: 'hack@latam',
@@ -324,6 +324,6 @@ const trail =
     </div>
   </main>
   <div class="atlas-incumbent">
-    <SiteFooter />
+    <SiteFooter animate={false} />
   </div>
 </BaseLayout>

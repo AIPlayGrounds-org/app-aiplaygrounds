@@ -7,64 +7,68 @@ export function immersiveEntrance(
   options: SequenceOptions = {},
 ) {
   return nativeSequence(root, 'kinetic', options, (run) => {
-    const {
-      all,
-      keyframes,
-      scale,
-      distance,
-      spread,
-      reveal,
-      add,
-      ease,
-      travelEase,
-    } = run;
+    const { all, keyframes, scale, distance, reveal, tokens } = run;
+    const ease = options.ease || tokens.value('--motion-ease-kinetic-entry');
+    const settle = tokens.value('--motion-ease-kinetic-settle');
+    const base = tokens.ms('--duration-hero');
+    const phase = (token: `--motion-${string}`) => tokens.ms(token) / base;
     const [heading] = all('h1');
     if (heading) {
       const words = splitHeading(run, heading, 'words');
-      const delay = spread('--motion-stagger-word', 0.22);
+      const interval =
+        options.stagger ?? tokens.ms('--motion-stagger-kinetic-word');
       keyframes(
         words,
         [
           {
-            scale: `1 ${scale('--motion-scale-word')}`,
+            transform: `translateY(${distance('--motion-distance-kinetic-word')}) scaleY(${scale('--motion-scale-kinetic-word')})`,
+            opacity: tokens.number('--motion-opacity-kinetic-word'),
             offset: 0,
             easing: ease,
           },
           {
-            scale: `1 ${scale('--motion-scale-word-settle')}`,
-            offset: 0.66,
-            easing: ease,
+            transform: `translateY(${distance('--motion-distance-kinetic-overshoot')}) scaleY(${scale('--motion-scale-kinetic-settle')})`,
+            opacity: 1,
+            offset: 0.72,
+            easing: settle,
           },
-          { scale: '1 1', offset: 1 },
+          { transform: 'translateY(0) scaleY(1)', opacity: 1, offset: 1 },
         ],
         0,
-        0.68,
-        delay,
-        'forwards',
-      );
-      keyframes(
-        words,
-        [
-          {
-            translate: `0 ${distance('--motion-shift-word')}`,
-            easing: travelEase(),
-          },
-          { translate: '0 0em' },
-        ],
-        0,
-        0.68 * 0.66,
-        delay,
-        'forwards',
+        phase('--motion-duration-kinetic-word'),
+        (index) => index * interval,
       );
     }
-    // The H1 is never masked, including when the script arrives after paint.
-    reveal(all('[data-scene-copy]'), 'left', 0.18, 0.62);
-    add(
+    reveal(
+      all('[data-scene-copy]'),
+      'left',
+      phase('--motion-delay-kinetic-copy'),
+      phase('--motion-duration-kinetic-copy'),
+      undefined,
+      ease,
+    );
+    keyframes(
       all('[data-scene-actions] > *'),
-      { scale: [scale('--motion-scale-action'), 1] },
-      0.56,
-      0.36,
-      spread('--motion-stagger-group', 0.08),
+      [
+        {
+          scale: String(scale('--motion-scale-kinetic-action')),
+          opacity: tokens.number('--motion-opacity-kinetic-action'),
+          offset: 0,
+          easing: ease,
+        },
+        {
+          scale: String(scale('--motion-scale-kinetic-action-settle')),
+          opacity: 1,
+          offset: 0.72,
+          easing: settle,
+        },
+        { scale: '1', opacity: 1, offset: 1 },
+      ],
+      phase('--motion-delay-kinetic-action'),
+      phase('--motion-duration-kinetic-action'),
+      (index) =>
+        index *
+        (options.stagger ?? tokens.ms('--motion-stagger-kinetic-action')),
     );
   });
 }

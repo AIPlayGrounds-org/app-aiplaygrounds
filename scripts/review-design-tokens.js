@@ -270,7 +270,7 @@ export default async function reviewDesignTokens(page, origin) {
       element.querySelectorAll('.motion-reel').length,
     ];
   }, '/src/motion/patterns.ts');
-  if (JSON.stringify(observed) !== JSON.stringify([1780, 6, 0]))
+  if (JSON.stringify(observed) !== JSON.stringify([1680, 6, 0]))
     throw new Error(
       `La secuencia de métricas no propagó los tokens: ${observed}.`,
     );
