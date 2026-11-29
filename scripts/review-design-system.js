@@ -331,15 +331,84 @@ export default async function reviewDesignSystem(
     await page.setViewportSize({ width: 1440, height: 950 });
     await page.goto(`${origin}/empresas/`);
     const card = page
-      .locator('[data-card-interactive][data-reveal="card"]')
+      .locator('[data-scene="lift"] [data-scene-card][data-card-hit-area]')
       .first();
     await card.scrollIntoViewIfNeeded();
-    await card.locator('[data-card-link]').hover();
+    const link = card.locator('[data-card-link]');
+    const arrow = link.locator('[data-card-arrow]');
+    await page.mouse.move(0, 0);
+    const restEdge = await card.evaluate(
+      (el) => getComputedStyle(el).borderColor,
+    );
+    const restArrow = await arrow.evaluate(
+      (el) => getComputedStyle(el).translate,
+    );
+    await card.hover({ position: { x: 10, y: 10 } });
+    await page.waitForFunction(
+      (el) =>
+        getComputedStyle(el).getPropertyValue('--surface-motion').trim() ===
+        '1',
+      await card.elementHandle(),
+    );
+    await page.waitForFunction(
+      ({ element, initial }) =>
+        getComputedStyle(element).borderColor !== initial,
+      { element: await card.elementHandle(), initial: restEdge },
+    );
+    await page.waitForFunction(
+      ({ element, initial }) => getComputedStyle(element).translate !== initial,
+      { element: await arrow.elementHandle(), initial: restArrow },
+    );
+    assert(
+      await card.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return Boolean(
+          document
+            .elementFromPoint(box.left + 10, box.top + 10)
+            ?.closest('[data-card-link]'),
+        );
+      }),
+      'La superficie completa activa el enlace de la tarjeta',
+    );
+    await page.mouse.move(0, 0);
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert(
+      await link.evaluate(
+        (el) =>
+          el.matches(':focus-visible') &&
+          getComputedStyle(el).outlineStyle !== 'none' &&
+          getComputedStyle(el).outlineWidth !== '0px',
+      ),
+      'El enlace de la tarjeta conserva foco visible',
+    );
     assert(
       (await card.evaluate((el) =>
         getComputedStyle(el).getPropertyValue('--surface-motion').trim(),
       )) === '1',
-      'Feedback de movimiento al pasar el puntero por una tarjeta',
+      'El foco activa el movimiento de la tarjeta',
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${origin}/empresas/`);
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    const reducedEdge = await card.evaluate(
+      (el) => getComputedStyle(el).borderColor,
+    );
+    const reducedArrow = await arrow.evaluate(
+      (el) => getComputedStyle(el).translate,
+    );
+    await card.hover({ position: { x: 10, y: 10 } });
+    await page.waitForFunction(
+      ({ element, initial }) =>
+        getComputedStyle(element).borderColor !== initial,
+      { element: await card.elementHandle(), initial: reducedEdge },
+    );
+    assert(
+      (await arrow.evaluate((el) => getComputedStyle(el).translate)) ===
+        reducedArrow,
+      'Movimiento reducido conserva el borde activo sin desplazar la flecha',
     );
     assert(errors.length === 0, errors.join('\n'));
     return `Playwright: navegación, formularios, directorios, movimiento y responsive${gallery ? ', incluido el catálogo' : ''}.`;
