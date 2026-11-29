@@ -27,7 +27,21 @@ const pages: Record<string, HeaderCTA> = {
     href: '#EM6',
     trackingId: 'header_contact',
   },
-  '/formacion': { label: 'Explora', href: '#F4', trackingId: 'header_formats' },
+  '/formacion': {
+    label: 'Regístrate',
+    href: '#F7',
+    trackingId: 'header_registration',
+  },
+  '/comunidad': {
+    label: 'Únete',
+    href: '#C6',
+    trackingId: 'header_community_closing',
+  },
+  '/equipo': {
+    label: 'Conecta',
+    href: '#E4',
+    trackingId: 'header_team_closing',
+  },
   '/ai-labs': { label: 'Explora', href: '#B3', trackingId: 'header_products' },
   '/investigacion': {
     label: 'Explora',
@@ -36,17 +50,8 @@ const pages: Record<string, HeaderCTA> = {
   },
 };
 
-export function resolveHeaderCTA(
-  pathname: string,
-  invitation?: string,
-): HeaderCTA | undefined {
+export function resolveHeaderCTA(pathname: string): HeaderCTA | undefined {
   const path = pathname.replace(/\/+$/, '') || '/';
-  if (path === '/comunidad') {
-    const href = communityInvitation(invitation);
-    return href
-      ? { label: 'Únete', href, trackingId: 'header_whatsapp' }
-      : undefined;
-  }
   if (/^\/ai-labs\/[^/]+$/.test(path))
     return {
       label: 'Explora',

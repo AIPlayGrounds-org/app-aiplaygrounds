@@ -20,10 +20,7 @@ const audience = [
   ['Empresas', '/empresas/'],
 ];
 const pathname = Astro.url.pathname;
-const cta = resolveHeaderCTA(
-  pathname,
-  import.meta.env.PUBLIC_COMMUNITY_WHATSAPP_URL,
-);
+const cta = resolveHeaderCTA(pathname);
 ---
 
 <span class="header-sentinel" data-header-sentinel aria-hidden="true"></span>
