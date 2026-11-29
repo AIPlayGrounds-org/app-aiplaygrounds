@@ -43,3 +43,8 @@ const { title, description, bodyClass, editorial } = Astro.props;
     <slot />
   </body>
 </html>
+
+<script>
+  import { trackLinks } from '../scripts/analytics';
+  trackLinks(document, location.pathname);
+</script>

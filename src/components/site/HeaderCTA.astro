@@ -1,0 +1,19 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import type { HeaderCTA } from '../../data/header-cta';
+interface Props {
+  cta: HeaderCTA;
+}
+const { cta } = Astro.props;
+---
+
+<Button
+  href={cta.href}
+  variant="primary"
+  data-cta={cta.trackingId}
+  class="header-cta"
+>
+  {cta.label}
+  <ArrowRight slot="trailing" aria-hidden="true" class="size-icon-chevron" />
+</Button>

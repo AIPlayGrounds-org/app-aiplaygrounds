@@ -149,11 +149,9 @@ import FormCTA from '../components/site/FormCTA.astro';
 </BaseLayout>
 
 <script>
-  import { trackLinks } from '../scripts/analytics';
   import { wireSectionLinks } from '../scripts/section-links';
 
   wireSectionLinks(document);
-  trackLinks(document, '/empresas/');
 </script>
 
 <style>

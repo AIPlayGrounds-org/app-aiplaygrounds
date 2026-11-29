@@ -3,6 +3,7 @@ import { ArrowUpRight, FileText } from '@lucide/astro';
 import ShareEntry from '../directory/ShareEntry.astro';
 import Button from '../ui/Button.astro';
 import type { Research } from '../../data/research';
+import { isExternalWebLink } from '../../utils/external-link.mjs';
 
 interface Props {
   entry: Research;
@@ -51,9 +52,20 @@ const links = [
     <ul class="research-resource-links" role="list">
       {links.map(({ label, url }) => (
         <li>
-          <a href={url}>
+          <a
+            href={url}
+            target={isExternalWebLink(url, Astro.url) ? '_blank' : undefined}
+            rel={
+              isExternalWebLink(url, Astro.url)
+                ? 'noopener noreferrer'
+                : undefined
+            }
+          >
             {label}{' '}
             <ArrowUpRight class="size-icon-chevron" aria-hidden="true" />
+            {isExternalWebLink(url, Astro.url) && (
+              <span class="sr-only"> (abre en una pestaña nueva)</span>
+            )}
           </a>
         </li>
       ))}

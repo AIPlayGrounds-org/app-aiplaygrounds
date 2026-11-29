@@ -1,7 +1,8 @@
 ---
 import { Plus } from '@lucide/astro';
 import Dropdown from '../ui/Dropdown.astro';
-import Button from '../ui/Button.astro';
+import HeaderCTA from './HeaderCTA.astro';
+import { resolveHeaderCTA } from '../../data/header-cta';
 
 interface Props {
   immersive?: boolean;
@@ -19,10 +20,10 @@ const audience = [
   ['Empresas', '/empresas/'],
 ];
 const pathname = Astro.url.pathname;
-const organizations = pathname === '/empresas/';
-const cta = organizations
-  ? { label: 'Ver opciones', href: '#EM2' }
-  : { label: 'Ver comunidad', href: '/comunidad/#C4' };
+const cta = resolveHeaderCTA(
+  pathname,
+  import.meta.env.PUBLIC_COMMUNITY_WHATSAPP_URL,
+);
 ---
 
 <span class="header-sentinel" data-header-sentinel aria-hidden="true"></span>
@@ -50,15 +51,11 @@ const cta = organizations
         </a>
       ))}
     </nav>
-    <div class="desktop-cta">
-      <Button
-        href={cta.href}
-        variant="primary"
-        data-cta={organizations ? 'header_opportunities' : undefined}
-      >
-        {cta.label}
-      </Button>
-    </div>
+    {cta && (
+      <div class="desktop-cta">
+        <HeaderCTA {cta} />
+      </div>
+    )}
     <Dropdown class="mobile-nav">
       <summary slot="trigger">
         Menú{' '}
@@ -82,15 +79,11 @@ const cta = organizations
             {label}
           </a>
         ))}
-        <div class="mobile-cta">
-          <Button
-            href={cta.href}
-            variant="primary"
-            data-cta={organizations ? 'header_opportunities' : undefined}
-          >
-            {cta.label}
-          </Button>
-        </div>
+        {cta && (
+          <div class="mobile-cta">
+            <HeaderCTA {cta} />
+          </div>
+        )}
       </nav>
     </Dropdown>
   </div>
@@ -121,13 +114,47 @@ const cta = organizations
       menu.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('nav a');
-        if (link?.pathname !== location.pathname || !link.hash) return;
+        if (!link) return;
         menu.open = false;
-        menu.querySelector('summary')?.focus({ preventScroll: true });
+        if (
+          link.origin === location.origin &&
+          link.pathname === location.pathname &&
+          link.hash
+        )
+          menu.querySelector('summary')?.focus({ preventScroll: true });
+      });
+    });
+  document
+    .querySelectorAll<HTMLAnchorElement>('.header-cta[href^="#"]')
+    .forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        event.preventDefault();
+        history.pushState(null, '', link.hash);
+        target.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        });
       });
     });
 </script>
 <style>
+  @media (hover: hover) {
+    :global(.site-header .header-cta:hover) {
+      background: var(--interaction-accent);
+    }
+  }
   .site-header {
     position: sticky;
     inset-inline: 0;

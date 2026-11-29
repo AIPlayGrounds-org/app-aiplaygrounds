@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import Spinner from './Spinner.astro';
 import { buttonVariants, buttonSizes } from './button';
+import { isExternalWebLink } from '../../utils/external-link.mjs';
 
 type AccessibleName =
   | { iconOnly?: false }
@@ -30,12 +31,21 @@ const {
   disabled,
   iconOnly,
   tabindex,
+  target,
+  rel,
   class: className,
   ...rest
 } = Astro.props;
 const link = as === 'a' || href !== undefined;
 const Tag = link ? 'a' : 'button';
 const unavailable = disabled || loading;
+const external = link && !unavailable && isExternalWebLink(href, Astro.url);
+const opensNewTab = external || target === '_blank';
+const safeRel = opensNewTab
+  ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(
+      ' ',
+    )
+  : rel;
 if (
   iconOnly &&
   !rest['aria-label']?.trim() &&
@@ -63,6 +73,8 @@ if (
   data-variant={variant}
   data-icon-only={iconOnly || undefined}
   href={link && !unavailable ? href : undefined}
+  target={external ? '_blank' : target}
+  rel={safeRel}
   type={link ? undefined : type}
   disabled={!link && unavailable ? true : undefined}
   aria-disabled={link && unavailable ? 'true' : rest['aria-disabled']}
@@ -73,6 +85,7 @@ if (
   {loading && <Spinner size="xs" />}
   <slot name="leading" />
   <slot />
+  {external && <span class="sr-only"> (abre en una pestaña nueva)</span>}
   <slot name="trailing" />
 </Tag>
 

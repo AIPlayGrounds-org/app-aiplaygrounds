@@ -135,6 +135,7 @@ bloqueantes. El catálogo utiliza las variantes tipadas de los átomos y muestra
 las medidas efectivas de iconos, chips, controles y movimiento.
 
 - **Botones.** [`Button`](src/components/ui/Button.astro) ofrece variantes semánticas y tamaños `xs`–`xl`. El tamaño `md` mide **2.75 rem** de alto y ajusta el relleno con icono. Usa `iconOnly` con nombre accesible y los slots `leading`/`trailing` para los demás iconos. Respeta el foco visible, la semántica de botón/enlace y los estados deshabilitado y cargando.
+- **Enlaces externos.** Los destinos web de otro origen abren en una pestaña nueva con `noopener noreferrer` y un aviso accesible. Los enlaces internos y protocolos como `mailto:` conservan su comportamiento nativo. `Button` y `TextLink` comparten la detección en `src/utils/external-link.mjs`.
 - **Tarjetas.** [`Card`](src/components/ui/Card.astro) separa superficie, densidad, borde e interacción. Las composiciones interiores controlan su layout. Usa `interaction="single-link"` solo cuando exista un único destino real y un `data-card-link`.
 - **Etiquetas.** [`Badge`](src/components/ui/Badge.astro) comparte tamaños, contornos y estados entre `VerticalTag` y `ProductTags`; las etiquetas mantienen su texto y significado.
 - **Campos.** En Empresas, etiquetas encima, borde visible, fondo cálido y foco por contorno. El aspecto deshabilitado es un estado visual; esta documentación no habilita captación.

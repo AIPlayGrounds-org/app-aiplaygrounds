@@ -4,15 +4,11 @@ import InteriorLayout from '../layouts/InteriorLayout.astro';
 import ClosingCTA from '../components/site/ClosingCTA.astro';
 import CommunityCalendar from '../components/site/CommunityCalendar.astro';
 import EditorialMotion from '../components/site/EditorialMotion.astro';
+import { communityInvitation } from '../data/header-cta';
 
-const invitation = import.meta.env.PUBLIC_COMMUNITY_WHATSAPP_URL?.trim();
 const whatsapp =
-  invitation &&
-  /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+\/?(?:\?[^#\s]*)?$/.test(
-    invitation,
-  )
-    ? invitation
-    : 'https://chat.whatsapp.com/ET8AwrRVyg712LIrs6pz59?s=cl&p=a&iam=2';
+  communityInvitation(import.meta.env.PUBLIC_COMMUNITY_WHATSAPP_URL) ??
+  'https://chat.whatsapp.com/ET8AwrRVyg712LIrs6pz59?s=cl&p=a&iam=2';
 ---
 
 <InteriorLayout

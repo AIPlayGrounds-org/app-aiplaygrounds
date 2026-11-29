@@ -11,7 +11,7 @@ type SiteEvents = {
     section: string;
     cta_id: string;
     destination: string;
-    destination_type: 'section' | 'page';
+    destination_type: 'section' | 'page' | 'external';
     inquiry_type?: Inquiry;
   };
   form_start: FormContext;
@@ -41,19 +41,25 @@ export function trackLinks(root: Document, page: string) {
   const onLink = (event: MouseEvent) => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>('a[href]');
-    if (!link || link.origin !== location.origin) return;
+    if (!link) return;
+    const external = link.origin !== location.origin;
+    if (external && (!link.closest('header') || !link.dataset.cta)) return;
     const context = link.closest('header, footer');
     const section =
       context?.tagName.toLowerCase() ?? link.closest('main section')?.id;
     if (!section || (!link.dataset.cta && !context)) return;
-    const destination = link.pathname + link.hash; // Never forward acquisition parameters.
+    const destination =
+      (external ? link.origin : '') + link.pathname + link.hash; // Never forward acquisition parameters.
     track('cta_click', {
       page,
       section,
       cta_id: link.dataset.cta ?? `nav:${destination}`,
       destination,
-      destination_type:
-        link.pathname === location.pathname && link.hash ? 'section' : 'page',
+      destination_type: external
+        ? 'external'
+        : link.pathname === location.pathname && link.hash
+          ? 'section'
+          : 'page',
       inquiry_type: inquiry(link.dataset.inquiryType),
     });
   };

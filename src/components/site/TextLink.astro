@@ -1,12 +1,33 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import type { HTMLAttributes } from 'astro/types';
+import { isExternalWebLink } from '../../utils/external-link.mjs';
 
 type Props = HTMLAttributes<'a'> & { sweepPart?: number };
-const { class: className, sweepPart, ...attributes } = Astro.props;
+const {
+  class: className,
+  sweepPart,
+  href,
+  target,
+  rel,
+  ...attributes
+} = Astro.props;
+const external = isExternalWebLink(href, Astro.url);
+const opensNewTab = external || target === '_blank';
+const safeRel = opensNewTab
+  ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(
+      ' ',
+    )
+  : rel;
 ---
 
-<a class:list={['text-link', className]} {...attributes}>
+<a
+  class:list={['text-link', className]}
+  {...attributes}
+  {href}
+  target={external ? '_blank' : target}
+  rel={safeRel}
+>
   {sweepPart !== undefined ? (
     <span class="link-visual" data-sweep-part={sweepPart}>
       <slot />
@@ -23,6 +44,9 @@ const { class: className, sweepPart, ...attributes } = Astro.props;
       )}
       <ArrowUpRight aria-hidden="true" data-card-arrow />
     </>
+  )}
+  {external && target !== '_blank' && (
+    <span class="sr-only"> (abre en una pestaña nueva)</span>
   )}
 </a>
 
