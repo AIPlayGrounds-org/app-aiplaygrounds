@@ -338,16 +338,6 @@ import { verticals } from '../data/verticals';
     font-size: var(--type-caption);
     color: var(--secondary-text);
   }
-  :global(body.home a[data-slot='button']:active) {
-    background-color: color-mix(in srgb, currentColor 18%, var(--primary));
-  }
-  :global(body.home a[data-slot='button'].border:active) {
-    background-color: color-mix(
-      in srgb,
-      var(--foreground) 13%,
-      var(--background)
-    );
-  }
   :global(
     body.home
       :is(.desktop-nav, .mobile-nav, .footer)

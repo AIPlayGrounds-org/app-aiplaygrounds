@@ -13,7 +13,8 @@ const { cta } = Astro.props;
   variant="primary"
   data-cta={cta.trackingId}
   class="header-cta"
+  iconMotion="right"
 >
   {cta.label}
-  <ArrowRight slot="trailing" aria-hidden="true" class="size-icon-chevron" />
+  <ArrowRight slot="trailing" aria-hidden="true" />
 </Button>

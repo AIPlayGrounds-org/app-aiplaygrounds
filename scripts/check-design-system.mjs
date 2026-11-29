@@ -172,6 +172,27 @@ for (const path of files) {
   }
   for (const css of styles) {
     const tree = postcss.parse(css, { from: path });
+    if (!path.startsWith(`${ui}/`)) {
+      tree.walkRules((rule) => {
+        const selector = rule.selector.replace(/:not\([^()]*\)/g, '');
+        if (
+          !/(?:\.ui-button|\.header-cta|\[data-slot\s*=\s*['"]button['"]\])/.test(
+            selector,
+          )
+        )
+          return;
+        rule.walkDecls((decl) => {
+          if (
+            /^(?:background(?:-color)?|color|border(?:-.*)?|font(?:-.*)?|height|min-height|padding(?:-.*)?|translate|transform|transition(?:-.*)?)$/.test(
+              decl.prop,
+            )
+          )
+            errors.push(
+              `${path}: ${rule.selector} no debe redefinir ${decl.prop} de Button`,
+            );
+        });
+      });
+    }
     tree.walkAtRules('property', (entry) => {
       if (/^--[\w-]+$/.test(entry.params)) definitions.add(entry.params);
     });

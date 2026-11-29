@@ -112,9 +112,8 @@ const accessText = {
           <h2>Modalidad de acceso</h2>
           <p class="access-mode">{product.access}</p>
           {product.url ? (
-            <Button href={product.url} variant="primary">
-              Acceder al producto{' '}
-              <ArrowUpRight class="size-icon-md" aria-hidden="true" />
+            <Button href={product.url} variant="primary" iconMotion="up-right">
+              Acceder al producto <ArrowUpRight aria-hidden="true" />
             </Button>
           ) : (
             <p class="access-note">

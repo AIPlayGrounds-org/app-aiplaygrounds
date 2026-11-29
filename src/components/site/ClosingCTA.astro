@@ -52,17 +52,12 @@ const surfaceMotion = panoramic || Boolean(illustration);
           <Button
             href={button.href}
             variant={button.variant}
+            iconMotion={surfaceMotion ? 'up-right' : undefined}
             data-surface-motion={surfaceMotion || undefined}
             data-scene-actions
           >
             {button.label}
-            {surfaceMotion && (
-              <ArrowUpRight
-                aria-hidden="true"
-                class="size-icon-sm"
-                data-card-arrow
-              />
-            )}
+            {surfaceMotion && <ArrowUpRight aria-hidden="true" />}
           </Button>
         ))}
       </div>
@@ -94,14 +89,6 @@ const surfaceMotion = panoramic || Boolean(illustration);
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-control);
-  }
-  .actions :global(a) {
-    max-width: 100%;
-    height: auto;
-    min-height: 2.75rem;
-    white-space: normal;
-    text-align: center;
-    padding-block: var(--space-control);
   }
   .closing h2 {
     font-size: var(--type-section);
@@ -179,9 +166,6 @@ const surfaceMotion = panoramic || Boolean(illustration);
   :global(body.home) .closing-section {
     padding-bottom: clamp(2rem, 4vw, 3.25rem);
   }
-  :global(body.home) .actions :global(a) {
-    border-radius: var(--editorial-radius);
-  }
   @media (min-width: 60rem) {
     .closing-panoramic {
       grid-template-columns: minmax(0, 55%) 1fr;
@@ -233,7 +217,8 @@ const surfaceMotion = panoramic || Boolean(illustration);
     .closing-image {
       display: block;
       height: auto;
-      aspect-ratio: 2.8 / 1;
+      aspect-ratio: auto;
+      object-fit: contain;
     }
     .closing-cutout .closing-image {
       width: min(100%, 34rem);
@@ -259,9 +244,6 @@ const surfaceMotion = panoramic || Boolean(illustration);
     }
     [data-density='compact'] .actions :global(a) {
       width: auto;
-    }
-    [data-density='compact'] .closing-image {
-      aspect-ratio: 3.5 / 1;
     }
   }
 </style>

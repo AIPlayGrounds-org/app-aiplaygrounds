@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Info, Plus } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, ArrowDown, Info, Plus } from '@lucide/astro';
 import type { ComponentProps } from 'astro/types';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -61,9 +61,24 @@ const button = {
   fullWidth: values.width === 'full',
   disabled: values.state === 'disabled',
   loading: values.state === 'loading',
+  iconMotion:
+    values.symbol === 'arrow'
+      ? ('right' as const)
+      : values.symbol === 'up-right'
+        ? ('up-right' as const)
+        : values.symbol === 'down'
+          ? ('down' as const)
+          : undefined,
   href: values.element === 'link' ? '#overview' : undefined,
 };
-const Icon = values.symbol === 'plus' ? Plus : ArrowRight;
+const Icon =
+  values.symbol === 'plus'
+    ? Plus
+    : values.symbol === 'up-right'
+      ? ArrowUpRight
+      : values.symbol === 'down'
+        ? ArrowDown
+        : ArrowRight;
 const badge = {
   variant: values.variant as ComponentProps<typeof Badge>['variant'],
   size: values.size as ComponentProps<typeof Badge>['size'],

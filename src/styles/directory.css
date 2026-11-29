@@ -355,18 +355,6 @@
   gap: var(--space-control) var(--space-stack);
   margin-block-start: var(--space-stack);
 }
-.apply-button {
-  min-block-size: 44px;
-  padding-inline: var(--space-card);
-  border-radius: var(--radius-small);
-  color: var(--primary-foreground);
-  background: var(--primary);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-}
-.apply-button:hover {
-  opacity: 0.85;
-}
 .filter-dialog {
   position: fixed;
   inset: 0 0 0 auto;

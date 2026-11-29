@@ -203,7 +203,14 @@ function snippet(
   values: Record<string, string>,
   fallback: string,
 ) {
-  const icon = values.symbol === 'plus' ? 'Plus' : 'ArrowRight';
+  const icon =
+    values.symbol === 'plus'
+      ? 'Plus'
+      : values.symbol === 'up-right'
+        ? 'ArrowUpRight'
+        : values.symbol === 'down'
+          ? 'ArrowDown'
+          : 'ArrowRight';
   if (name === 'Button') {
     const attrs = Object.entries({
       variant: values.variant,
@@ -213,6 +220,10 @@ function snippet(
       href: values.element === 'link' && '#overview',
       disabled: values.state === 'disabled',
       loading: values.state === 'loading',
+      iconMotion:
+        values.icon !== 'none' &&
+        values.symbol !== 'plus' &&
+        (values.symbol === 'arrow' ? 'right' : values.symbol),
       iconOnly: values.icon === 'only',
       'aria-label': values.icon === 'only' && 'Continuar',
     })

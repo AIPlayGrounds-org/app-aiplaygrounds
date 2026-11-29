@@ -60,7 +60,7 @@ export const components: Record<string, Entry> = {
   Button: {
     description: 'Acciones y enlaces con aspecto de botón.',
     props:
-      'variant, size, shape, fullWidth, disabled, loading, iconOnly, as, href; slots leading y trailing.',
+      'variant, size, shape, fullWidth, disabled, loading, iconOnly, iconMotion, as, href; slots leading y trailing.',
     accessibility:
       'Usa un nombre accesible para los iconos sin texto. Tab muestra el foco real.',
     usage:
@@ -76,7 +76,7 @@ export const components: Record<string, Entry> = {
       size: ['md', ...Object.keys(buttonSizes).filter((size) => size !== 'md')],
       state: ['normal', 'disabled', 'loading'],
       icon: ['none', 'leading', 'trailing', 'only'],
-      symbol: ['arrow', 'plus'],
+      symbol: ['arrow', 'up-right', 'down', 'plus'],
       shape: ['default', 'square', 'circle'],
       width: ['auto', 'full'],
       element: ['button', 'link'],

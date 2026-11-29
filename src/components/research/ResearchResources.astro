@@ -43,9 +43,8 @@ const links = [
     </p>
   )}
   {entry.source && (
-    <Button href={entry.source} variant="primary">
-      Consultar original{' '}
-      <ArrowUpRight class="size-icon-md" aria-hidden="true" />
+    <Button href={entry.source} variant="primary" iconMotion="up-right">
+      Consultar original <ArrowUpRight aria-hidden="true" />
     </Button>
   )}
   {links.length > 0 && (

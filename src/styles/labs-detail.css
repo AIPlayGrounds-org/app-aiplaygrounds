@@ -169,13 +169,10 @@ main#contenido:has(> .labs-detail) {
   margin-block-end: var(--space-related);
 }
 .audience-list svg,
-.detail-panel svg,
+.detail-panel svg:not([data-slot='button'] svg),
 .related-products h2 svg {
   flex: none;
   color: var(--editorial-lilac-ink);
-}
-.access-panel [data-slot='button'] svg {
-  color: currentColor;
 }
 .technology-list {
   display: flex;

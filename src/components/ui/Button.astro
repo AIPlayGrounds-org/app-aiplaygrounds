@@ -17,6 +17,7 @@ type Props = HTMLAttributes<'button'> &
     shape?: 'square' | 'circle';
     fullWidth?: boolean;
     loading?: boolean;
+    iconMotion?: 'right' | 'up-right' | 'down';
   };
 
 const {
@@ -28,6 +29,7 @@ const {
   shape,
   fullWidth,
   loading,
+  iconMotion,
   disabled,
   iconOnly,
   tabindex,
@@ -72,6 +74,7 @@ if (
   data-size={size}
   data-variant={variant}
   data-icon-only={iconOnly || undefined}
+  data-icon-motion={iconMotion}
   href={link && !unavailable ? href : undefined}
   target={external ? '_blank' : target}
   rel={safeRel}
@@ -98,11 +101,15 @@ if (
       --ds-size: var(--button-height-md);
       box-shadow: none;
       text-shadow: none;
-      font-family: inherit;
+      font-family: var(--font-sans);
       font-size: var(--type-control);
       font-weight: var(--button-weight);
       gap: var(--button-icon-gap);
       white-space: normal;
+      max-width: 100%;
+      height: auto;
+      min-height: var(--ds-size);
+      border-radius: var(--radius-small);
       transition-property: color, background-color, border-color;
       transition-duration: var(--duration-control);
     }
@@ -184,24 +191,37 @@ if (
       translate: none;
       scale: none;
     }
-    .ui-button:is(
-        [data-variant='primary'],
-        [data-variant='outline'],
-        [data-variant='secondary']
-      ):active:not(:disabled, .ds-btn-disabled) {
+    .ui-button[data-variant='primary']:not(:disabled, .ds-btn-disabled) {
+      background-color: var(--brand-black);
+      color: var(--brand-white);
+    }
+    .ui-button[data-variant='primary']:active:not(:disabled, .ds-btn-disabled) {
       background-color: color-mix(
-        in oklab,
-        var(--primary) 16%,
-        var(--secondary)
+        in srgb,
+        var(--interaction-accent) 50%,
+        var(--brand-black)
       );
-      color: var(--foreground);
+      color: var(--brand-white);
     }
     @media (hover: hover) {
       .ui-button[data-variant='primary']:hover:not(
           :disabled,
           .ds-btn-disabled
+        ):not(:active) {
+        background-color: var(--interaction-accent);
+      }
+      :global([data-theme='dark'])
+        .ui-button[data-variant='primary']:hover:not(
+          :disabled,
+          .ds-btn-disabled,
+          :active
         ) {
-        --ds-btn-bg: color-mix(in oklab, var(--primary) 90%, transparent);
+        /* El acento claro del tema oscuro necesita oscurecerse para texto blanco. */
+        background-color: color-mix(
+          in srgb,
+          var(--interaction-accent) 65%,
+          var(--brand-black)
+        );
       }
       .ui-button[data-variant='outline']:hover:not(
           :disabled,
@@ -220,6 +240,46 @@ if (
       opacity: var(--disabled-opacity);
       color: var(--ds-btn-fg, var(--foreground));
       background-color: var(--ds-btn-color, transparent);
+      transition: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ui-button[data-icon-motion] :global(svg) {
+        transition: translate var(--duration-event-hover)
+          var(--editorial-ease-out);
+      }
+      .ui-button[data-icon-motion='right']:focus-visible:not(
+          :disabled,
+          .ds-btn-disabled
+        )
+        :global(svg.lucide-arrow-right),
+      .ui-button[data-icon-motion='right']:hover:not(
+          :disabled,
+          .ds-btn-disabled
+        )
+        :global(svg.lucide-arrow-right) {
+        translate: var(--motion-arrow-x) 0;
+      }
+      .ui-button[data-icon-motion='up-right']:focus-visible:not(
+          :disabled,
+          .ds-btn-disabled
+        )
+        :global(svg.lucide-arrow-up-right),
+      .ui-button[data-icon-motion='up-right']:hover:not(
+          :disabled,
+          .ds-btn-disabled
+        )
+        :global(svg.lucide-arrow-up-right) {
+        translate: var(--motion-arrow-editorial-x) var(--motion-arrow-y);
+      }
+      .ui-button[data-icon-motion='down']:focus-visible:not(
+          :disabled,
+          .ds-btn-disabled
+        )
+        :global(svg.lucide-arrow-down),
+      .ui-button[data-icon-motion='down']:hover:not(:disabled, .ds-btn-disabled)
+        :global(svg.lucide-arrow-down) {
+        translate: 0 var(--motion-arrow-down);
+      }
     }
     .ui-button[aria-invalid='true'] {
       border-color: var(--error);
