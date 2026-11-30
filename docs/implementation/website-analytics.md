@@ -31,7 +31,7 @@ están excluidos. La comprobación de Workers Builds también rechaza variables 
 los proveedores en previews. Ninguna preferencia guardada en el navegador
 habilita por sí sola los scripts.
 
-Clarity se permite únicamente en Inicio y Academy, con URL inicial sin query ni
+Clarity se permite únicamente en Inicio y Academy, con URL sin query ni
 fragmento. Empresas, Equipo, Privacidad, Comunidad (invitación privada) y los
 directorios y fichas (estado de búsqueda en la URL y recursos externos) quedan
 fuera de grabación. Clarity y Cloudflare también se omiten cuando el navegador

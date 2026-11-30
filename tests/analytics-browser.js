@@ -175,6 +175,7 @@ async function verifyAnalytics(page) {
     responseMode = 'mismatch';
     await page.goto(`${origin}/${path}/`);
     await consent(true, true);
+    await page.waitForFunction(() => window.mockBeacon);
     if (id === 'empresas')
       check(!trackers.includes('www.clarity.ms'), 'No Clarity on Empresas');
     if (id === 'events') {

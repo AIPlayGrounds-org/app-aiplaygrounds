@@ -34,10 +34,7 @@ export function createAnalytics(config: AnalyticsConfig) {
   const nativeReferrerSafe =
     !referrer || referrer === `${referrerOrigin(referrer)}/`;
   const clarityPage =
-    (page?.page === 'home' || page?.page === 'academy') &&
-    !location.search &&
-    !location.hash &&
-    nativeReferrerSafe;
+    (page?.page === 'home' || page?.page === 'academy') && nativeReferrerSafe;
 
   if (eligible) {
     trackLinks(document);
@@ -64,6 +61,7 @@ export function createAnalytics(config: AnalyticsConfig) {
     const clarity =
       consent.behavior === true &&
       clarityPage &&
+      (active.has('clarity') || (!location.search && !location.hash)) &&
       /^[a-z0-9]+$/.test(config.clarity ?? '')
         ? config.clarity
         : undefined;
