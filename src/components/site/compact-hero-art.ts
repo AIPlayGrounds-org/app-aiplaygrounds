@@ -210,3 +210,59 @@ export const compactHeroArt = {
 } satisfies Record<string, GeoSurface[][]>;
 
 export type CompactHeroVariant = keyof typeof compactHeroArt;
+
+// Wide, shallow frame: the contours end at the baseline instead of at the
+// right edge of the SVG. Overdraw at the left and bottom keeps those anchors
+// joined to the CTA while the planes travel into place.
+export const subscriptionValley = [
+  [
+    surface(
+      'M-70 83L42 69L122 28L177 14L229 47L282 63L324 93L380 91L441 44L483 61L542 106L588 115L644 137L708 146L760 156L788 160L738 178H-70Z',
+      'coastal-air',
+    ),
+    surface(
+      'M441 44L483 61L542 106L588 115L644 137L708 146L661 144L612 136L559 132L504 108Z',
+      'coastal-water',
+    ),
+  ],
+  [
+    surface(
+      'M-70 97L16 87L75 53L119 63L177 14L218 67L270 91L326 114L389 128L457 134L496 148L543 160L509 176H-70Z',
+      'community-2',
+    ),
+    surface(
+      'M177 14L218 67L270 91L326 114L389 128L337 130L274 114L204 91L155 82L180 50Z',
+      'community-3',
+    ),
+  ],
+  [
+    surface(
+      'M246 153L319 119L368 115L425 70L461 85L509 121L562 127L607 142L666 148L710 160L673 177H268Z',
+      'coastal-depth',
+    ),
+    surface(
+      'M425 70L461 85L509 121L562 127L607 142L546 143L492 134L458 115L421 102Z',
+      'community-3',
+    ),
+  ],
+  [
+    surface(
+      'M-70 97L25 82L83 104L139 91L191 113L238 123L282 144L341 154L363 160L332 182H-70Z',
+      'community-4',
+    ),
+    surface(
+      'M-70 134L25 82L83 104L139 91L116 121L174 138L239 146L278 160L244 180H-70Z',
+      'community-5',
+    ),
+  ],
+  [
+    surface(
+      'M-70 150L36 136L117 144L190 138L255 145L325 125L381 119L424 126L466 140L532 143L588 154L637 160L599 178H-70Z',
+      'community-3',
+    ),
+    surface(
+      'M88 174L163 151L233 148L299 148L355 136L342 131L381 121L356 132L372 138L300 155L234 156L181 162L150 174Z',
+      'coastal-shore',
+    ),
+  ],
+] satisfies GeoSurface[][];

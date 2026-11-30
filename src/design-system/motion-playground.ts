@@ -147,11 +147,17 @@ for (const demo of demos) {
       if (approved) {
         const run = await patterns[approved.id]();
         if (!valid()) return;
+        const scene =
+          approved.id === 'trace'
+            ? 'signal'
+            : approved.id === 'icon-hover'
+              ? 'icon'
+              : approved.id;
         const roots = trigger
           ? [trigger]
-          : [...stage.querySelectorAll<HTMLElement>('[data-scene]')].filter(
-              (root) => !root.closest('[hidden]'),
-            );
+          : [
+              ...stage.querySelectorAll<HTMLElement>(`[data-scene="${scene}"]`),
+            ].filter((root) => !root.closest('[hidden]'));
         if (!roots.length) {
           status.textContent =
             'No hay elementos publicados para esta variante.';

@@ -31,18 +31,17 @@ Las microinteracciones globales siguen el [sistema de diseño](../../DESIGN.md#c
 | `cta_click` | Activación de CTA y enlaces internos de cabecera/pie en Empresas | `page`, `section`, `cta_id`, `destination`, `destination_type`, `inquiry_type` opcional; destino sin query. |
 | `form_start` | Primer foco en un campo del formulario por vista | `page`, `form_id`, `cta_origin`, tipo si existe. |
 | `form_error` | Intento con validación, verificación o envío fallido | Contexto del formulario y `reason` fijo; sin valores. |
-| `generate_lead` | Solo ante HTTP aceptado con `status: accepted` y UUID coincidente | Contexto del formulario; sin UUID ni datos personales. |
+| `generate_lead` | HTTP 200 con `status: stored` en Sheets y UUID coincidente | Contexto del formulario; sin UUID ni datos personales. |
 
 `cta_origin` representa el último CTA que llevó al formulario antes del intento; el tipo de la conversión representa la selección final. Usar UTM solo en enlaces externos de adquisición. Las navegaciones dentro del sitio no reescriben atribución.
 
 ## Activación: bloqueada en la configuración actual
 
-El navegador permite comprobar preselección y edición pero no enviar; no carga Turnstile en este estado. El Worker corta con `503 contact_disabled` antes de leer el cuerpo. Formación mantiene su endpoint y flujo propios. No hay modo de éxito simulado en el producto.
-
-1. Validar finalidad, base legal, destinatario y retención; publicar y comprobar una ruta de privacidad real. Si se necesita consentimiento expreso, no activar hasta implementar el control, el contrato de servidor y sus textos aprobados.
-2. Configurar en el build `PUBLIC_CONTACT_ENABLED=true`, `PUBLIC_CONTACT_PRIVACY_URL` (ruta interna), `PUBLIC_CONTACT_POLICY_VERSION`, `PUBLIC_CONTACT_TURNSTILE_SITE_KEY`. El Worker requiere `CONTACT_ENABLED=true`, `CONTACT_ORIGIN` (origen HTTPS exacto), `CONTACT_POLICY_VERSION` (misma versión), `CONTACT_FROM`, `CONTACT_TO`, secretos `CONTACT_TURNSTILE_SECRET`, `CONTACT_BREVO_API_KEY`, `CONTACT_RATE_HMAC` (alto nivel de entropía, mínimo 32 caracteres) y bindings `CONTACT_IP_LIMIT` y `CONTACT_EMAIL_LIMIT` (5 y 3 solicitudes/min respectivamente, IDs separados por entorno). No se crearon bindings, widgets ni recursos remotos.
-3. En entorno autorizado, revisar CSP y Turnstile real, remitente y receptor Brevo, recepción en buzón/spam y deduplicación del envío individual. El navegador bloquea dobles envíos y conserva el UUID de los mismos datos durante 30 min tras resultados inciertos; la deduplicación efectiva depende de la ventana y el contrato de Brevo. Un duplicado sin confirmación previa **no** se convierte en éxito. Una aceptación de Brevo **no** garantiza entrega al buzón.
-4. Activar solo con los pasos anteriores validados. Probar rechazo de origen y token, 422, 429, caída del proveedor y recuperación; no enviar pruebas a destinatarios reales no autorizados.
+El navegador permite comprobar preselección y edición, con el envío
+deshabilitado por defecto. El Worker responde `503 unavailable` antes de leer el cuerpo.
+Cuando se habilita, se guarda la consulta en Sheets y se envía un acuse por
+Resend. La casilla voluntaria es independiente de la consulta. Consulta
+la [guía de configuración, pruebas y recuperación](website-forms.md).
 
 El validador editorial histórico `content/internal/04-feedback/validar-e2.py` corresponde a E221, no al nuevo contrato. `npm run validate:content` contrasta el literal vigente de Inicio y Empresas.
 
@@ -57,8 +56,8 @@ Para repetir la prueba de navegador: servir el build normal en `127.0.0.1:4370`,
 
 ```sh
 mkdir -p /tmp/opencode/empresas
-PUBLIC_CONTACT_ENABLED=true PUBLIC_CONTACT_PRIVACY_URL=/fixture-only/ \
-PUBLIC_CONTACT_POLICY_VERSION=fixture PUBLIC_CONTACT_TURNSTILE_SITE_KEY=fixture \
+PUBLIC_FORMS_EMPRESAS_ENABLED=true PUBLIC_FORMS_PRIVACY_URL=/fixture-only/ \
+PUBLIC_FORMS_POLICY_VERSION=fixture PUBLIC_TURNSTILE_SITE_KEY=fixture \
 npm run build -- --outDir .astro/contact-fixture
 playwright-cli -s=empresas open http://127.0.0.1:4370/ --browser=chromium
 playwright-cli -s=empresas run-code "$(node --input-type=module -e \

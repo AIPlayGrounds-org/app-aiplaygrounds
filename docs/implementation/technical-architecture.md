@@ -13,7 +13,7 @@ Recomendación: **Astro estático y un único Worker pequeño de contacto, dentr
 
 Contenido público preparado explícitamente desde E2 en Content Collections de build. Las fuentes editoriales completas, archivos históricos, pruebas de autorización y herramientas quedan fuera de los assets. No CMS, base de datos, KV, Durable Objects, colas, API de catálogo ni búsqueda remota.
 
-Empresas implementa un formulario y un endpoint en el Worker compartido. Su activación requiere Turnstile validado en servidor, Brevo con destinatario institucional fijo, controles antiabuso y validación legal y operativa. Idempotencia acotada en Brevo, no promesa de entrega exactamente una vez.
+Empresas, AI Academy y Comunidad usan el Worker compartido para validar Turnstile, guardar en Sheets y sincronizar o confirmar por Resend. La [guía de los formularios](website-forms.md) recoge el contrato y las condiciones de activación.
 
 Dirección visual web: superficies mayormente claras (~75 %) y cortes oscuros (~25 %) como orientación global, no cuota por página. La marca canónica sigue siendo predominantemente oscura; la extensión light es una propuesta de aplicación, no una modificación del manual.
 
@@ -39,7 +39,7 @@ Auditoría de solo lectura realizada antes de escribir estos dos entregables:
 
 **Material potencialmente interno/sensible:** `content/internal/` y `content/archive/` incluyen brief, decisiones, feedback, evidencia y datos personales; E2 también incluye datos retenidos e instrucciones no publicables. `.opencode/` contiene herramientas y evaluaciones; hay un `__pycache__` versionado preexistente. No eliminar ni redistribuir estos archivos. El hecho de estar en un repositorio público no concede permiso de publicación en el website; tampoco puede el build garantizar confidencialidad del historial Git. El propietario deberá evaluar por separado esa exposición ya existente. Esta tarea no hace saneamiento de historial ni copia datos privados adicionales.
 
-Se inspeccionaron rutas/manifiestos/archivos versionados y el diff nuevo; no se leyó ni imprimió un almacén de credenciales. No se auditó ninguna cuenta Cloudflare/Brevo/Google/Microsoft ni se solicitó acceso.
+Se inspeccionaron rutas/manifiestos/archivos versionados y el diff nuevo; no se leyó ni imprimió un almacén de credenciales. No se auditó ninguna cuenta de proveedores ni se solicitó acceso.
 
 ### 2.1 Uso de skills y límites
 
@@ -53,7 +53,7 @@ El wizard operativo de Turnstile no se ejecuta: no existe backend aún y el enca
 
 | Fuente | Prioridad y uso |
 | --- | --- |
-| Encargo de Etapa 1 | Stack, alcance técnico, límites y tres aprobaciones; Brevo/Turnstile/analítica previstos, detalles por concretar |
+| Encargo de Etapa 1 | Stack, alcance técnico, límites y tres aprobaciones; formularios y analítica sujetos a configuración |
 | [E1](../../content/entregables-cliente/01-direccion-contenido-estructura/direccion-contenido-estructura-web.md) | Snapshot editorial y actualización posterior: siete páginas, dos tipos, orden, voz y recorridos |
 | [E2](../../content/entregables-cliente/02-contenido-web/contenido-web.md) | Copy público literal, H1/metadatos y modelos; prevalecen sus precisiones posteriores conforme al handoff §1.3 |
 | [Content Handoff](content-handoff.md) | Contrato de transición: §§2–6 rutas/48 IDs/modelos; §§7–10 canales/personas; §§11–13 SEO y aceptación |
@@ -95,13 +95,11 @@ Documentación consultada en este corte; las URLs oficiales siguientes respaldan
 | T4 | [Previews vs Version URLs](https://developers.cloudflare.com/workers/previews/compare-workflows/) y [recursos/aislamiento](https://developers.cloudflare.com/workers/previews/resources/): elección y bindings compartidos frente a aislados; skill Wrangler requiere 4.135+ para Previews |
 | T5 | [Configuración Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/) y [routing de assets/Worker](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/): configuración única y orden de ejecución |
 | T6 | [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/): 300 s, un uso, hostname/action, idempotencia de validación |
-| T7 | [Brevo envío](https://developers.brevo.com/reference/send-transac-email.md), [idempotencia](https://developers.brevo.com/docs/heterogenous-versions-batch-emails.md), [sandbox](https://developers.brevo.com/docs/using-sandbox-mode.md): respuesta, deduplicación y pruebas sin entrega |
+| T7 | [Resend envío](https://resend.com/docs/api-reference/emails/send-email), [idempotencia](https://resend.com/docs/dashboard/emails/idempotency-keys), [Sheets append](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append) |
 | T8 | [Rate Limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/): límites aproximados por ubicación, no contador global estricto |
 | T9 | [Google Consent Mode](https://developers.google.com/tag-platform/security/guides/consent), [Clarity consentimiento](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-management): carga y retirada de consentimiento |
 | T10 | [Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md): revisión técnica, subordinada a E2; [WCAG 2.2](https://www.w3.org/TR/WCAG22/) como criterio normativo de QA futuro |
-| T11 | [Brevo tarifas](https://www.brevo.com/pricing.md): Free disponible; no demuestra cuota transaccional habilitada para una cuenta concreta |
-
-Las páginas Brevo antiguas probadas (`your-first-email` e idempotency con otros nombres) devolvieron 404; se resolvieron desde su `llms.txt` a T7. No fundamentar decisiones en esas URLs fallidas. Límites comerciales, documentación mutable y APIs exactas se revalidan al fijar el lockfile y antes del lanzamiento.
+| T11 | [Resend: límites](https://resend.com/docs/api-reference/rate-limit): verificar la cuota del equipo en el dashboard |
 
 ## 4. Arquitectura general recomendada
 
@@ -110,7 +108,7 @@ Las páginas Brevo antiguas probadas (`your-first-email` e idempotency con otros
 1. **Build:** Node ejecuta Astro, valida Markdown/JSON y crea HTML, CSS, imágenes optimizadas y JavaScript mínimo. Nada se consulta a servicios de contenido en runtime.
 2. **Entrega:** Workers Static Assets sirve las páginas; no pasar todo el sitio por el Worker de aplicación. CDN/SSL/DNS/WAF se configuran en etapa autorizada.
 3. **Runtime:** un `fetch` Worker TypeScript nativo maneja solamente `POST /api/contact` y rechaza métodos/rutas API restantes. No router externo ni servidor Astro.
-4. **Terceros:** Worker → Siteverify → Brevo, secuencial y esperado con `await`. Navegador → GA4/Clarity solo tras consentimiento y activación en producción. WhatsApp/Luma son enlaces, no embeds.
+4. **Terceros:** Worker → Siteverify → Sheets → Resend → actualización de estados en Sheets. Navegador → GA4/Clarity solo tras consentimiento y activación en producción. WhatsApp/Luma son enlaces, no embeds.
 
 ### 4.2 Comparación y selección
 
@@ -137,37 +135,38 @@ flowchart LR
   C --> V --> A["Astro SSG"]
   A --> S["Workers Static Assets / CDN"]
   B["Navegador"] -->|"GET páginas"| S
-  B -->|"POST /api/contact"| W["Worker contacto"]
+  B -->|"POST /api/*"| W["Worker formularios"]
   W -->|"Siteverify"| T["Turnstile"]
-  W -->|"solo tras validación"| M["Brevo API"]
-  M --> I["Buzón institucional fijo"]
+  W -->|"persistencia y estados"| D["Google Sheets"]
+  W -->|"tras guardar"| M["Resend"]
+  M --> I["Confirmación al visitante"]
   B -->|"solo consentimiento"| N["GA4 / Clarity"]
 ```
 
 ```mermaid
 sequenceDiagram
   participant U as Visitante
-  participant F as Empresas EM6
+  participant F as Formulario
   participant W as Worker
   participant T as Siteverify
-  participant B as Brevo
-  U->>F: Elige/revisa tipo visible
+  participant S as Google Sheets
+  participant R as Resend
+  U->>F: Completa los campos y revisa el aviso
   F->>W: Campos + token + UUID intento
   W->>W: Origen, tamaño, schema, rate limit
-  W->>T: Token, secret, action esperada
+  W->>T: Token y secreto
   T-->>W: success + hostname/action
   alt Verificación válida y envío habilitado
-    W->>B: Notificación fija + idempotencyKey
-    alt 201 válido y messageId, modo live
-      B-->>W: Aceptación real del canal
-      W-->>F: 200 accepted
-      F-->>U: Mensaje E2 de recepción
-    else Fallo, duplicado sin prueba local o timeout
-      W-->>F: Error / recepción incierta
-      F-->>U: Mensaje recuperable E2
+    W->>S: Verifica esquema, busca UUID y guarda
+    alt Registro nuevo confirmado
+      W->>R: Preferencias autorizadas y confirmación idempotente
+      W->>S: Actualiza estados por UUID
+      W-->>F: 200 stored con suscripción y correo por separado
+    else Guardado no confirmado
+      W-->>F: 503 save_unconfirmed
     end
   else Validación fallida
-    W-->>F: Error sin enviar a Brevo
+    W-->>F: Error sin almacenar ni contactar Resend
   end
 ```
 
@@ -218,7 +217,7 @@ public/
   _headers                         # Seguridad de assets; no copiar documentos internos
 worker/
   index.ts
-  contact/{schema,handler,brevo,turnstile}.ts
+  {forms,form-config,form-emails,google-sheets,resend}.ts
 scripts/{validate-content,check-output}.ts
 tests/{content,worker,e2e}/
 .github/workflows/{checks,preview,release,monitor}.yml
@@ -358,48 +357,11 @@ Movimiento no necesario por defecto; transiciones breves de propiedades concreta
 
 ## 10. Integraciones y flujos de datos
 
-### 10.1 Empresas: un formulario, dos tipos, cuatro accesos
+### 10.1 Formularios: Empresas, Academy y Eventos
 
-`Proponer una alianza` → Alianza institucional; `Plantear una necesidad` y `Consultar formación` → Oportunidad comercial; `Conversemos` no modifica el tipo. Los cuatro llevan a `#EM6`; JS mejora el selector visible, editable y obligatorio. Entrada directa sin selección. Cinco campos requeridos: tipo, nombre, organización, email y contexto. Consentimiento solo si lo determina la validación legal; si exige casilla, implementar y aprobar antes de activar. No país, cargo, teléfono, adjuntos ni presupuesto.
+La [guía de los formularios](website-forms.md) define los endpoints, esquema y límites, consentimiento, estados de respuesta, manejo de cuotas y procedimiento de recuperación. Los CTA de Empresas mantienen sus cuatro accesos a `#EM6` y la preselección editable de sus dos tipos de consulta. El consentimiento de marketing es voluntario e independiente del tratamiento para responder.
 
-Contrato: `POST /api/contact`, JSON UTF-8 desde el controlador; otros content types se rechazan. Sin JavaScript se conserva la navegación a la sección, no se puede enviar un contacto que requiere verificación. Sin CORS público, credenciales de usuario o GET con datos. Campos: `inquiryType` enum `institutional/commercial`, `name`, `organization`, `email`, `message` y técnicos `turnstileToken`, `submissionId` UUID y `policyVersion`. La versión del servidor es la verdad; el cliente no elige destinatario, modo de envío ni aceptación legal.
-
-Validación cliente HTML + controles accesibles; servidor autoritativo con claves y tipos esperados. Trim, nombres Unicode, sin imponer dos palabras, dominio corporativo ni mínimo distinto de no vacío. Máximos: nombre/organización 200, correo 254 y mensaje 8.000 caracteres; body máximo **32 KiB reales durante lectura**, incluso sin Content-Length. Token ≤2048 caracteres y UUID validado. Correo en texto plano; asunto fijo por tipo y `replyTo` validado, sin nombre de usuario en headers.
-
-Estados UI: envío deshabilitado por defecto; con configuración aprobada, edición → validación → «Enviando…» → recepción o error recuperable. Mensajes de E2 EM6, foco en el primer campo inválido, `aria-describedby`/`aria-invalid`, estado anunciado. No localStorage/sessionStorage de PII ni URL con datos. No vaciar campos antes de accepted.
-
-### 10.2 Validación servidor y antiabuso
-
-Orden: feature flag/configuración completa → método/content type → origen → tamaño/schema → rate limit → Siteverify → Brevo. Fallar cerrado si falta política, secreto, hostname esperado, remitente o destinatario. Modo `disabled` por defecto tanto en build como backend; ocultar formulario cliente no sustituye esta restricción.
-
-- Comparar `Origin` con el origen exacto de entorno; rechazar ausente/no autorizado en el endpoint JSON. Revisar `Sec-Fetch-Site` cuando exista, no confiar en él como autenticación. No permitir `*`, regex genérica de previews ni reflejar CORS. HTTPS, no cookies de sesión, endpoint sin estado de login; no CSRF framework adicional para este contrato.
-- Turnstile managed únicamente en Empresas cuando esté habilitado. Sitekey pública; secret solo Worker. `POST` a Siteverify con timeout propuesto 5 s; aceptar únicamente respuesta válida `success === true`, `action === 'contact'` y hostname exacto del entorno. Token de 300 s/un uso; reset de widget propio tras intento consumido/expiración. Sin bypass por error de red o consentimiento de analítica rechazado.
-- Idempotencia de Siteverify solo para reintentar la misma validación con su UUID; no equivale a deduplicación del email. No usar resultados de prueba en live. No transmitir IP a Siteverify por defecto: es opcional; evaluar necesidad, uso y aviso antes de activarlo.
-- Binding Rate Limiting propuesto, no almacenamiento propio: 5 solicitudes/minuto por HMAC temporal de IP para frenar flood antes de Siteverify, y 3/minuto por HMAC del email normalizado para intentos válidos. Claves distintas por entorno y ventana, nunca IP/email crudos en logs. Es excepción razonada en formulario anónimo: no hay usuario autenticado; ajustar por falsos positivos en redes compartidas. T8 advierte límites aproximados por ubicación; no llamarlos cuota global, garantía de no abuso o deduplicación. Si el plan no permite binding/rule requerido, retener activación hasta protección equivalente aprobada, no habilitar pago automático.
-- Responder 429 con Retry-After; no bucles de reintento. No honeypot o tiempo mínimo obligatorio inicial que bloquee autocompletado/tecnología asistiva. WAF complementa, no sustituye validación; nunca challenge global que impida leer el sitio institucional.
-
-### 10.3 Brevo, confirmación e idempotencia sin base de datos
-
-Se usa `fetch` nativo a `https://api.brevo.com/v3/smtp/email` con `api-key` secreto, timeout de 9 s y respuesta acotada. Notificación única a buzón fijo del responsable; remitente validado del dominio autorizado, `replyTo` email del visitante. No crear contactos, marketing, newsletter, CRM, automatizaciones o acuse al visitante. Mensaje de texto plano con los campos y la versión de política; revisar métricas de seguimiento del proveedor antes de activar.
-
-Prevenir doble clic en cliente y mantener **UUID de intento estable para mismo payload** en memoria; cambiar tipo/campo crea nuevo UUID. En petición repetida tras resultado incierto, conservar UUID y datos, obtener token Turnstile nuevo. `headers.idempotencyKey` en el JSON Brevo (no confundir con header HTTP) usa ese UUID. T7 documenta ventana de **30 minutos** y error `duplicate_parameter`; referencia del endpoint también menciona `IdempotencyKey`. Verificar capitalización aceptada, single-message, concurrencia y ventana efectiva en integración controlada de P10; no asumir TTL histórico de 15 min ni que sandbox pruebe deduplicación de entregas reales.
-
-**Semántica honesta de respuesta:**
-
-| Resultado | Respuesta propia / UI |
-| --- | --- |
-| Validación inválida | 422 con códigos de campo → mensajes E2; no llamada Brevo |
-| Turnstile/origen fallidos | 403 y error recuperable, sin detalles sensibles |
-| Demasiado grande / formato | 413 / 415 y error comprensible, no éxito |
-| Brevo live devuelve 201 + `messageId` válido | 200 `{ status: accepted, requestId }` → recepción E2; significa aceptación por el canal, **no entrega al buzón ni lectura humana** |
-| 202 programado, cuerpo inválido, timeout, 4xx/5xx, cuota o duplicado sin confirmación propia | 502/503 o estado recuperable pertinente; «No pudimos confirmar la recepción…»; nunca convertir cualquier 2xx/error duplicate en éxito |
-| Sandbox/mock | Resultado de prueba explícito en entorno privado; no mensaje de recepción real habilitado por ese resultado |
-
-Esperar respuesta de Brevo en la petición, no `waitUntil` con éxito prematuro. Cliente propuesto 20 s para el flujo completo; si expira, resultado incierto, no cancelación garantizada del envío. Sin reintento automático de envío; visitante reintenta conscientemente con mismo UUID y token nuevo. Pasados 30 min, no hay garantía de deduplicación de proveedor; no reiniciar silenciosamente una solicitud incierta como nueva. Antes de reintentar fuera de ventana, explicar el riesgo y permitir nueva consulta deliberada; texto de esa ayuda técnica se valida al implementar. No persistir PII para extender la ventana.
-
-No garantía exactamente-una-vez, deduplicación entre dispositivos ni historial recuperable tras cerrar pestaña. Se elige esta limitación proporcional en A1; deduplicación global estricta exigiría estado duradero, fuera del alcance sin DB. Si falla la prueba de idempotencia del proveedor, no afirmar que el requisito está resuelto ni agregar KV/DO clandestinamente: mantener envío deshabilitado y registrar riesgo para decisión final de alcance.
-
-Recepción operativa se comprueba extremo a extremo a buzón controlado y también en spam; sandbox da 201 con messageId pero **no envía**. API aceptada puede rebotar después: responsable revisa actividad Brevo/buzón y alertas; no webhook/cola añadidos solo para afirmar entrega. Si el propietario entiende «recibido» como entrega física y no aceptación del canal, mantener éxito/captación retenidos hasta una solución compatible expresamente decidida en A3; no cambiar copy E2 por cuenta técnica.
+El estado inicial está deshabilitado. El Worker exige configuración, origen, campos válidos, bindings antiabuso y Siteverify con hostname y action. Google Sheets utiliza OAuth 2.0 de cuenta de servicio y es la fuente principal: se verifica el esquema y se almacena con `RAW` antes de iniciar Resend. Se conserva el UUID durante reintentos de navegador y se contrastan los datos con una huella HMAC. Los fallos de proveedor se reflejan por separado en la fila y en el resultado. La aceptación de correo no garantiza entrega.
 
 ### 10.4 WhatsApp, analítica y Search Console
 
@@ -426,14 +388,8 @@ Fuera de Git: secretos locales en archivo ignorado con permisos restringidos, nu
 | Variable / binding propuesto | Ubicación y regla |
 | --- | --- |
 | `SITE_URL`, `DEPLOY_CONTEXT` | Build/config por entorno; origen productivo confirmado antes de release; preview siempre noindex |
-| `PUBLIC_CONTACT_TURNSTILE_SITE_KEY` | Cliente, solo cuando formulario habilitado; llave por entorno |
 | `PUBLIC_GA4_ID`, `PUBLIC_CLARITY_ID` | Build públicos opcionales; solo producción consentida; no secretos |
-| `CONTACT_ENABLED`, `PUBLIC_CONTACT_ENABLED` | Runtime y proyección de build; deben coincidir; runtime manda y falla cerrado |
-| `CONTACT_ORIGIN` | Origen HTTPS exacto; su hostname debe coincidir con el de Siteverify |
-| `PUBLIC_CONTACT_PRIVACY_URL`, `PUBLIC_CONTACT_POLICY_VERSION`, `CONTACT_POLICY_VERSION` | Ruta interna y versión aprobadas; versiones de build y servidor coincidentes. No habilitar si falta implementar consentimiento obligatorio |
-| `CONTACT_FROM`, `CONTACT_TO` | Remitente validado y buzón fijo en el servidor |
-| `CONTACT_TURNSTILE_SECRET`, `CONTACT_BREVO_API_KEY`, `CONTACT_RATE_HMAC` | Secretos por entorno; nunca públicos |
-| `ASSETS`, `CONTACT_IP_LIMIT`, `CONTACT_EMAIL_LIMIT` | Bindings nativos; los dos límites se provisionan y prueban antes de activar; sin modo simulado en Worker |
+| Formularios | [Variables públicas, configuración privada, secretos y bindings](website-forms.md#configuración) |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Solo job de deploy confiable/GitHub Environment; token mínimo para operación/recurso; no exposición a código de PR no confiable |
 
 Canales públicos en `channels.json` sin secretos; URL WhatsApp es pública cuando autorizada, pero no imprimir invitaciones privadas de evidencia. Esquema env falla si se solicita live con configuración incompleta. `.env.example` solo nombres/valores inocuos o vacíos, nunca credenciales de prueba reales. No solicitar credenciales en esta etapa.
@@ -473,14 +429,14 @@ Dominio/origen, cuenta/zona y nombre Worker PENDIENTES, no deducidos del nombre 
 | Workers Static Assets | Solicitudes estáticas gratuitas según T3; no atravesar compute innecesariamente ni activar Workers Caching de pago por inferencia |
 | Worker Free | T3: 100.000 requests/día, CPU 10 ms/invocación; await de red no equivale a CPU. Perf real del handler debe caber; no promesa de SLA |
 | Turnstile | Usar oferta gratuita sujeta a límites/widget/domains actuales; no crear widget ni asumir hostname de preview autorizado |
-| Brevo | Free existe (T11); cuota transaccional habilitada, validación de cuenta, dominio y remitente pendientes. No se afirma envío ilimitado ni se asigna cuota no comprobada |
+| Resend y Google Sheets | Confirmar cuotas, permisos y remitente en el entorno autorizado antes de habilitar |
 | GitHub Actions | Revisar condiciones/minutos/artefactos del repositorio público real; workflows cortos, cancelar builds repetidos, retención propuesta 7 días para PR y 30 para release; no runner pago |
 | Access/observabilidad | Preferir asignación gratuita disponible; comprobar número de revisores, retención y alertas; sin Logpush, Sentry o monitor SaaS adicional por defecto |
 | Dominio/buzón | Se asume uso de activos existentes, no compra; si no existen, coste externo y decisión explícita antes de activación |
 
 Objetivo incremental de hosting **0 dentro de cuotas**, no garantía de coste operativo total cero. No upgrade, add-on o tarjeta automática. Si se excede cuota, deshabilitar captación mediante flag/release seguro y notificar, no comprar capacidad por cuenta del agente. Alertas de uso/errores propuestas al 70/90 % cuando la plataforma permita; ausencia de alerta nativa se cubre con revisión programada/manual documentada, no falso monitor configurado. Tarifas de Logs anuncian cambio el 01/12/2026 en T3: revalidar si implementación/lanzamiento ocurre después.
 
-Rollback: registrar versión Worker + manifiesto de assets + SHA de release y anterior conocida. En incidente, operador autorizado restablece versión anterior con mecanismo de deployments del CLI verificado o redeploy del artefacto anterior sin rebuild; smoke de HTML, 404, headers, consentimiento y contacto. Assets acompañan versión, pero secretos, bindings, DNS, política, buzón y efectos de Brevo **no se revierten** con el código. Mantener compatibilidad de secretos/config y runbook de restauración; si se filtró un secreto, rotar además de rollback. No `git reset --hard`, reescritura de historial ni reversión de trabajo ajeno. No activar rollback automático sobre causas legales o datos/permisos retirados: una versión antigua podría volver a exponerlos.
+Rollback: registrar versión Worker + manifiesto de assets + SHA de release y anterior conocida. En incidente, operador autorizado restablece versión anterior con mecanismo de deployments del CLI verificado o redeploy del artefacto anterior sin rebuild; smoke de HTML, 404, headers, consentimiento y contacto. Assets acompañan versión, pero secretos, bindings, DNS, política y operaciones de Sheets/Resend **no se revierten** con el código. Mantener compatibilidad de secretos/config y runbook de restauración; si se filtró un secreto, rotar además de rollback. No `git reset --hard`, reescritura de historial ni reversión de trabajo ajeno. No activar rollback automático sobre causas legales o datos/permisos retirados: una versión antigua podría volver a exponerlos.
 
 ## 12. Seguridad y privacidad
 
@@ -489,7 +445,7 @@ Rollback: registrar versión Worker + manifiesto de assets + SHA de release y an
 - CSP: empezar en Report-Only en preview, después enforce; base `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`, `form-action 'self'`; añadir solo orígenes concretos de Turnstile/GA4/Clarity cuando necesarios. Hashes de scripts inline deterministas de build o externalizarlos; no nonce estático ni `unsafe-inline` para todo. Verificar dominios efectivos documentados por terceros, no abrir `https:` o `*` para hacer pasar tests. Report-Only no equivale a protección aplicada.
 - `X-Content-Type-Options: nosniff`, Referrer-Policy conservadora `strict-origin-when-cross-origin` o más restrictiva si se necesita, Permissions-Policy sin cámara/micrófono/geolocalización. HSTS tras validar dominio/HTTPS; no includeSubDomains/preload sin revisar subdominios. APIs sin cache, sin stack trace ni detalles del proveedor al cliente.
 - Manejar errores con códigos/correlation ID aleatorio; logs JSON sin nombre/email/organización/contexto/IP/token, sin body ni secrets, sin query string. Deshabilitar payloads de tracing que contengan PII. Permisos mínimos, MFA de operadores y rotación por incidente; no OAuth/CRM para un único envío.
-- El formulario procesa PII en memoria de Worker y transmite campos pertinentes a Brevo/buzón: **sin DB no significa sin almacenamiento**, proveedor y correo pueden conservar datos. Responsable legal/operativo define finalidad, base legal, jurisdicciones/transferencias, destinatarios, retención/borrado, encargados y canal de derechos. No inventar plazos, responsable o texto legal; sin esto captación deshabilitada.
+- El Worker guarda datos personales en Sheets y comparte con Resend los necesarios para preferencias y confirmaciones. Responsable legal/operativo define finalidad, base legal, jurisdicciones/transferencias, destinatarios, retención/borrado, encargados y canal de derechos. Sin esta revisión la captación queda deshabilitada.
 - Política real con versión y URL accesible antes de enviar; casilla nunca premarcada y solo si legalmente necesaria. Evidencia mínima de versión/elección acompañará la notificación según política; no fabricar registro de consentimiento en Git. Permisos de personas separados del consentimiento de visitantes y de analítica.
 - Producción no expone mocks, llaves de prueba ni banderas de depuración. Preview no usa PII real; tests con valores técnicos no institucionales y mocks fuera de collections/artefactos públicos, nunca registros inventados para llenar el diseño.
 
@@ -503,7 +459,7 @@ Presupuestos iniciales propuestos sobre build de producción comprimido: **JS fi
 
 Objetivo CWV de campo p75 móvil/escritorio: LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1. Antes de tráfico suficiente solo resultados de laboratorio: Lighthouse móvil mediana de 3 corridas reproducibles, Performance ≥95 y SEO/Accessibility/Best Practices ≥95 como señales, no certificación; TBT como proxy no equivale a INP. Medir sin consentimiento y con categorías activas. Reportar entorno/red/CPU/versiones y causa de variación. Si se cambia presupuesto, justificar en registro técnico, no eliminar umbral para que CI pase.
 
-Monitorización proporcional: Workers Logs y Traces con muestreo explícito bajo cuota y redacción, métricas de requests/5xx/latencias/clases de error y 429; no PII ni log completo Brevo. Configuración Wrangler propuesta: `observability.enabled: true`, `logs.enabled: true`, `traces.enabled: true`, muestreo inicial 0.1 y redacción de query strings cuando sea compatible; confirmar campos y cuota con la versión fijada. Habilitar observabilidad global no habilita traces por sí solo. Logs estructurados se redactan antes de emitirse, no después de almacenarse. Alertas de fallos de CI/deploy a notificaciones GitHub del responsable; smoke programado vía GitHub Actions sobre rutas públicas críticas/404/headers y aviso por fallo del workflow (programación no garantiza puntualidad). No envío periódico de formularios live que consuma cuota o genere consultas falsas. Actividad/errores/cuota Brevo y recepción en buzón con revisión operativa; acordar responsable antes de A3. Limitación: no hay monitor independiente 24/7 ni SLA gratuito garantizado.
+Monitorización proporcional: Workers Logs, métricas de requests/5xx/latencias/clases de error y 429. Evitar trazas de formularios que capturen URLs de proveedores con emails. Los logs estructurados de formularios usan UUID, formulario y estados fijos. Alertas de fallos de CI/deploy a notificaciones GitHub del responsable; smoke programado sobre rutas públicas críticas/404/headers y aviso por fallo del workflow. No enviar formularios periódicamente para monitorizar. Revisar actividad y cuotas de Sheets y Resend; acordar responsable antes de A3. No se presupone monitorización independiente 24/7 ni SLA gratuito.
 
 ## 14. Estrategia de pruebas
 
@@ -530,7 +486,7 @@ Usar funciones puras para schemas/selectores y runtime local para APIs Worker; n
 - Comparar copy y contexto con E2, orden y omisiones condicionales, atribuciones/cifras históricas y ausencia de promesas nuevas. Validar permisos por persona/atributo/asset y destino real de canales. No automatizable por regex.
 - A2: visual en móvil/escritorio, identidad/ligereza/ritmo de fondos, fonts cargadas, logos, jerarquía y lectura; sin exigir fotos o inventarios inexistentes. Capturas 360/768/1440 y reflow 320, zoom, teclado, lector NVDA o VoiceOver, foco no tapado, mensajes y contraste calculado, forced colors/reduced motion. Revisar WCAG 2.2 AA incluyendo errores y estados de formulario.
 - Turnstile real posterior: token fresco válido, replay/expiración, action/hostname incorrectos y servicio inaccesible; testing keys para CI, no prueba de seguridad productiva por sí sola.
-- Brevo sandbox prueba formato, **no entrega**; prueba live acotada y autorizada a destinatario controlado confirma buzón, error y deduplicación en la ventana. Nunca carga/spam live. Validar SPF/DKIM/DMARC y remitente según proveedor sin modificar registros existentes sin revisar efectos.
+- Las pruebas con mocks cubren el contrato, no entrega. Una prueba real autorizada con destinatario controlado confirma buzón y deduplicación en la ventana. Validar SPF/DKIM/DMARC y remitente sin modificar registros existentes sin revisar efectos.
 - Revisión legal/operativa de política, retención, destinatarios y consentimiento; prueba de Access que impida bypass por URL alternativa. QA responsive en navegadores reales además de emulación.
 - Antes de A3: build exacto, manifiesto de funciones habilitadas/omitidas, DNS/TLS/WAF reales, backups/versión anterior y ensayo de rollback sin tráfico productivo; después de despliegue autorizado smoke y observación. Build local exitoso no certifica deploy, indexación ni recepción.
 
@@ -561,7 +517,7 @@ P01 consultó metadatos npm sin instalar. P02 instaló y verificó localmente:
 
 Starwind CLI se ensayó primero en un directorio temporal: su init por defecto añadía Tabler, forms, animaciones y configuración adicional. Se incorporó únicamente el Button Astro generado y sus dependencias reales, sin modificar configuración global por el asistente. `global.css` contiene solo aliases mínimos del Button de prueba; las restantes variantes, tokens y tema de marca se completan en P04. El enlace de salto es una comprobación accesible, no un componente de navegación institucional definitivo. No se han creado workflows, servicios, secretos ni despliegues.
 
-Dev adicional: TS, ESLint y soporte Astro/TS, Prettier/plugin Astro, Playwright, axe, Lighthouse para QA. `@astrojs/sitemap` solo si evita lógica duplicada y respeta filtro público; de otro modo un sitemap pequeño generado en build. Sin SDK Brevo, React, icon pack completo, date library, Zod duplicado en varias versiones sin necesidad o paquete de estado global. Si Worker necesita validar con Zod, dependencia directa en su target compatible; usar `astro/zod` solo en build, no importar Astro al Worker.
+Dev adicional: TS, ESLint y soporte Astro/TS, Prettier/plugin Astro, Playwright, axe, Lighthouse para QA. `@astrojs/sitemap` solo si evita lógica duplicada y respeta filtro público; de otro modo un sitemap pequeño generado en build. Las integraciones de formularios usan `fetch` y Web Crypto. Si el Worker necesita validar con Zod, usar una dependencia directa en su target compatible; no importar Astro al Worker.
 
 ### 15.2 Riesgos con alcance y mitigación
 
@@ -572,8 +528,8 @@ Dev adicional: TS, ESLint y soporte Astro/TS, Prettier/plugin Astro, Playwright,
 | URL WhatsApp ausente | Bloquea acceso directo | Omitir acción y microcopy dependiente; no inventar sustituto |
 | Colecciones sin inventario | No bloquea sitio institucional | Mantener modelos sin fichas, filtros ni demos |
 | Compatibilidad de Wrangler y toolchain | Riesgo de tooling/reproducibilidad | P02 local, versiones fijadas y configuración única según §4.3 |
-| Idempotencia de Brevo acotada/documentación cambiante | Duplicados o recepción incierta | Prueba single-message y concurrencia pendientes; ventana 30 min documentada por proveedor, sin garantía global ni DB añadida |
-| Brevo no habilitado/remitente/cuota | Captación no operativa | Sandbox no basta; prueba real/monitoreo, flag disabled en fallo, sin pago automático |
+| Idempotencia acotada y filas sin unicidad | Duplicados concurrentes o resultado incierto | Ventana de correo de 24 h; reconciliación por UUID; usar vistas de filtro |
+| Proveedor sin habilitar, permisos o cuotas | Captación no operativa o degradada | E2E autorizado, revisión de estados y activación explícita |
 | Repo público ya contiene internos | Privacidad fuera del bundle y del alcance de este build | No copiar más; propietario evalúa exposición Git separadamente, sin cambiar visibilidad/historial aquí |
 | Preview público por defecto | Exposición anticipada de datos/visual | Access y no bypass o solo local/artefacto sanitizado |
 | Scripts de analítica | Privacidad, rendimiento y PII | Consentimiento previo real, máscara, excluir Clarity en Empresas, red tests |
@@ -595,7 +551,7 @@ ADR aprobados en A1; la elección CLI queda precisada por ADR-07. Detalles opera
 | ADR-05 | Astro/DOM + Starwind gratis, sin React inicial | Stack/skills: interactividad acotada no justifica framework hidratado; no librería propia |
 | ADR-06 | Tokens canónicos separados de extensión web clara | PDF pp.9–13/brand-spec §3/encargo: preservar marca oscura y explorar web light; A2 revisa aplicación |
 | ADR-07 | **APROBADO A1:** Wrangler 4 con `wrangler.jsonc` único | Excepción expresa para este proyecto; `cf` evaluado y descartado por estabilidad/sencillez; SSG y Worker sin adaptador |
-| ADR-08 | Turnstile servidor + origen/schema/límites, Brevo fetch | T6–T8/EM6: protección real sin SDK/DB/servicio de formulario adicional; no envío antes de validación |
+| ADR-08 | Turnstile + origen/esquema/límites, Sheets y Resend por `fetch` | T6–T8: no hay efectos antes de validar y persistir |
 | ADR-09 | Idempotencia de proveedor de alcance acotado | T7/no DB: UUID estable, rate limit no es lock, incertidumbre no éxito; aceptar límite o retener activación |
 | ADR-10 | Analítica directa opt-in, sin GTM, Clarity fuera de Empresas | T9/minimización: no cookieless antes de permiso ni grabación de PII; medir menos a cambio de seguridad |
 | ADR-11 | Previews efímeros protegidos; release manual de SHA | T4/T5/encargo: no Version URLs con recursos live; no staging permanente ni push-to-production |

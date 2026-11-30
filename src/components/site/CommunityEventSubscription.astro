@@ -1,0 +1,164 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import FormField from '../composed/FormField.astro';
+import Button from '../ui/Button.astro';
+import FormCTA from './FormCTA.astro';
+import { publicFormConfig } from '../../data/form-public-config';
+import { websiteForms } from '../../data/website-forms';
+
+interface Props {
+  id: string;
+  privacyUrl?: string;
+  preview?: 'initial' | 'sending' | 'success' | 'partial' | 'error';
+}
+
+const { id, privacyUrl, preview } = Astro.props;
+const config = preview ? undefined : publicFormConfig('events', Astro.url);
+const privacy = privacyUrl ?? '/privacidad/';
+const state = (import.meta.env.DEV && preview) || 'disabled';
+const editable = state === 'initial' || state === 'error';
+const messages = {
+  initial: '',
+  sending: 'Enviando tu suscripción…',
+  success: 'Te has suscrito a nuestros próximos eventos.',
+  partial: 'Guardamos tu registro. Tu suscripción aún está pendiente.',
+  error: 'No pudimos registrar tu suscripción. Inténtalo de nuevo.',
+};
+const headingId = `${id}-title`;
+const consentId = `${id}-consent`;
+const statusId = `${id}-status`;
+---
+
+<FormCTA
+  {id}
+  {headingId}
+  title="No te pierdas nuestros próximos eventos."
+  description="Recibe nuestras próximas convocatorias, workshops y encuentros directamente en tu correo."
+  density="compact"
+  landscape="connection"
+>
+  <form
+    class="subscription-form"
+    method={config ? 'post' : 'dialog'}
+    action={config ? websiteForms.events.endpoint : undefined}
+    aria-labelledby={headingId}
+    aria-describedby={consentId}
+    data-subscription-state={state}
+    data-subscription-preview={editable || undefined}
+    data-website-form={!!config || undefined}
+    data-sitekey={config?.sitekey}
+    data-policy-version={config?.policyVersion}
+    data-privacy-url={config?.privacyUrl}
+  >
+    <fieldset disabled={!editable} class="grid min-w-0 gap-(--space-control)">
+      <legend class="sr-only">Datos de suscripción</legend>
+      <FormField
+        id={`${id}-name`}
+        name="name"
+        label="Nombre"
+        autocomplete="name"
+        maxLength={120}
+        error="Escribe tu nombre."
+        data-scene-row
+      />
+      <FormField
+        id={`${id}-email`}
+        name="email"
+        kind="email"
+        label="Correo electrónico"
+        autocomplete="email"
+        maxLength={254}
+        error="Escribe tu correo electrónico."
+        data-scene-row
+      />
+    </fieldset>
+    {config && <div class="verification" data-turnstile></div>}
+    <Button
+      type="submit"
+      variant="primary"
+      iconMotion="right"
+      loading={state === 'sending'}
+      disabled={!editable}
+      aria-describedby={consentId}
+      data-scene-row
+    >
+      Suscribirme
+      <ArrowRight slot="trailing" aria-hidden="true" />
+    </Button>
+    <p id={consentId} class="form-note" data-scene-row>
+      Al suscribirte, aceptas recibir comunicaciones sobre nuestros eventos.
+      Puedes cancelar tu suscripción en cualquier momento.
+      {privacy && (
+        <>
+          {' '}
+          <a class="underline" href={privacy}>
+            Política de privacidad
+          </a>
+        </>
+      )}
+    </p>
+    {(config || state !== 'disabled') && (
+      <p
+        id={statusId}
+        class="form-note"
+        role="status"
+        tabindex="-1"
+        data-form-status
+        data-feedback-arrive
+        data-scene-row
+      >
+        {state !== 'disabled' && messages[state]}
+      </p>
+    )}
+    <p class="sr-only" role="status" data-validation-status></p>
+    {config && (
+      <noscript>
+        <p>Activa JavaScript para verificar y suscribirte.</p>
+      </noscript>
+    )}
+  </form>
+</FormCTA>
+
+<script>
+  import '../../scripts/website-forms';
+  import { wireValidation } from '../../scripts/form-validation';
+
+  if (import.meta.env.DEV) {
+    for (const form of document.querySelectorAll<HTMLFormElement>(
+      '[data-subscription-preview]',
+    )) {
+      const validation = wireValidation(form, (field) => {
+        if (!field.value.trim()) return field.dataset.requiredMessage;
+        if (field.validity.typeMismatch)
+          return 'Escribe un correo electrónico válido.';
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!validation.validate()) return;
+        const status = form.querySelector(':scope > [data-feedback-arrive]');
+        if (status)
+          status.textContent =
+            'Datos válidos. Esta vista de prueba no envía información.';
+        form.dataset.subscriptionState = 'initial';
+      });
+    }
+  }
+</script>
+
+<style>
+  .subscription-form > :global(button),
+  .verification:not(:empty),
+  .form-note:not(:empty) {
+    margin-block-start: var(--space-stack);
+  }
+  .form-note {
+    color: var(--secondary-text);
+    font-size: var(--type-label);
+  }
+  [data-subscription-state='error'] [role='status'] {
+    color: var(--error);
+  }
+  [data-subscription-state='success'] [role='status'] {
+    color: var(--success);
+  }
+</style>

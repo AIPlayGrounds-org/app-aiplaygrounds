@@ -17,5 +17,16 @@ const { size = 'md', native, class: className, ...rest } = Astro.props;
 <input
   {...rest}
   type="checkbox"
-  class:list={[!native && ['ds-checkbox', sizes[size]], className]}
+  class:list={[
+    !native && ['ds-checkbox', 'ui-checkbox', sizes[size]],
+    className,
+  ]}
 />
+
+<style>
+  @layer utilities {
+    .ui-checkbox:not(:checked, :indeterminate, :disabled) {
+      border-color: var(--input);
+    }
+  }
+</style>

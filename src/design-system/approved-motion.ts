@@ -202,11 +202,11 @@ export const approvedMotion = [
   {
     id: 'geo',
     title: 'Landscape Assembly',
-    name: 'Geo Editorial · cuatro paisajes compactos',
+    name: 'Geo Editorial · paisajes compactos y suscripción',
     api: 'WAAPI · grupos SVG, desplazamiento cúbico y opacidad lineal',
     tokens: '--duration-geo, --motion-ease-geo',
     use: 'Planos de 900 ms, stagger de 155 ms; la nieve inicia a 160 ms. Duración total de 1365 o 1520 ms según el paisaje.',
-    note: 'Texto estático y columnas físicamente separadas. La opacidad se completa en los primeros 225 ms de cada plano.',
+    note: 'La opacidad se completa en los primeros 225 ms de cada plano. En la suscripción, el valle usa las mismas pistas que el hero de Comunidad y entra al alcanzar la sección.',
     code: '<CompactHero {id} {title} {description} variant="exploration" />',
     source: '/src/components/site/CompactHero.astro',
   },
@@ -229,6 +229,11 @@ export const approvedVariants: Partial<
   convergence: {
     contact: 'Contacto · Empresas',
     waitlist: 'Lista de espera · Formación',
+    'events-initial': 'Suscripción · validación local',
+    'events-sending': 'Suscripción · enviando',
+    'events-success': 'Suscripción · éxito (demo)',
+    'events-partial': 'Suscripción · registro guardado (demo)',
+    'events-error': 'Suscripción · error (demo)',
   },
   catalog: { grid: 'Cuadrícula · AI Labs', list: 'Listado · Investigación' },
   icon: { pillars: 'Capacidades', formats: 'Formatos' },
@@ -239,5 +244,6 @@ export const approvedVariants: Partial<
     exploration: 'Investigación · cordillera nevada',
     convergence: 'Equipo · laguna altoandina',
     connection: 'Comunidad · islas y litoral',
+    events: 'Comunidad · paisaje de suscripción',
   },
 };

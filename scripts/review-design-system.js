@@ -126,12 +126,17 @@ export default async function reviewDesignSystem(
     await page.locator('[data-clear]').waitFor();
 
     if (contactEnabled) {
+      await page.route('**/api/contact/availability', (route) =>
+        route.fulfill({
+          json: { policyVersion: 'fixture', privacyUrl: '/fixture-only/' },
+        }),
+      );
       await page.route(
         'https://challenges.cloudflare.com/turnstile/**',
         (route) =>
           route.fulfill({
             contentType: 'application/javascript',
-            body: 'window.turnstile={render:()=> "test-widget",getResponse:()=> "test-token",reset:()=>{}};',
+            body: 'let options; window.turnstile={render:(_, config)=>{options=config; queueMicrotask(()=>options.callback("test-token")); return "test-widget";},reset:()=>options.callback("test-token")};',
           }),
       );
       let attempts = 0;
@@ -141,13 +146,23 @@ export default async function reviewDesignSystem(
         await route.fulfill(
           attempts === 1
             ? { status: 422, json: { field: 'email' } }
-            : { json: { status: 'accepted', requestId: data.submissionId } },
+            : {
+                json: {
+                  status: 'stored',
+                  requestId: data.submissionId,
+                  sync: 'no_consent',
+                  subscription: 'not_subscribed',
+                  email: 'accepted',
+                  recorded: true,
+                },
+              },
         );
       });
       await page.goto(`${origin}/empresas/`);
       const submit = page.locator(
         '#organization-contact button[type="submit"]',
       );
+      await page.locator('#contact-type').focus();
       await submit.click();
       await page.locator('#contact-type[aria-invalid="true"]').waitFor();
       await page.selectOption('#contact-type', 'institutional');

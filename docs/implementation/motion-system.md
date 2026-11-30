@@ -81,6 +81,8 @@ El H1 de los heroes inmersivos es visible en el HTML estático. Cuando la apertu
 
 Los dos casquetes de Investigación conservan el mismo reloj de nieve: inicio a 160 ms, 900 ms de desplazamiento y 225 ms de opacidad lineal. Cada recorte viaja con la ladera correspondiente; una transformación inversa en su interior mantiene la trayectoria independiente del casquete. El SVG usa las siluetas de ambas montañas para definir los recortes.
 
+En la suscripción de Comunidad, Landscape Assembly entra al alcanzar la ilustración (`data-geo-scroll`). Los cinco planos del valle conservan las pistas de desplazamiento y opacidad del hero; su geometría se prolonga por la izquierda y por debajo para mantener esos bordes unidos durante la entrada. Compositional Convergence coordina el título, la descripción y los campos por separado.
+
 Las acciones de Kinetic Typography parten de `--motion-opacity-kinetic-action: 0` desde la guarda de apertura hasta el inicio de su propia pista (800 ms + 100 ms por acción). La preparación mantiene su plazo de salida y el foco asienta la escena.
 
 Las duraciones base definen las proporciones de cada pista. Narrative Flow reutiliza `--motion-stagger-line` (64 ms). Organic Reveal conserva `--motion-scale-landscape-entry` (1,045), `--motion-scale-action` y `--motion-ease-mask`. Los carretes usan `--motion-reel-steps` (4) o `--motion-reel-steps-compact` (3).

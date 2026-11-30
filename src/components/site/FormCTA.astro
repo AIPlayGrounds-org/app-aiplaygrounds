@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import CompactHeroArt from './CompactHeroArt.astro';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import SceneMotion from './SceneMotion.astro';
@@ -11,6 +12,7 @@ interface Props {
   title: string;
   description: string;
   illustration?: ImageMetadata;
+  landscape?: 'connection';
   illustrationSide?: 'start' | 'end';
   illustrationBleed?: string;
   density?: 'standard' | 'compact';
@@ -23,6 +25,7 @@ const {
   title,
   description,
   illustration,
+  landscape,
   illustrationSide = 'start',
   illustrationBleed = '0%',
   density = 'standard',
@@ -35,15 +38,19 @@ const {
     class:list={[
       'conversion-surface',
       `art-${illustrationSide}`,
-      { compact: density === 'compact' },
+      { compact: density === 'compact', 'with-landscape': landscape },
     ]}
-    data-scene={animate && illustration ? 'convergence' : undefined}
+    data-card-outline
+    data-theme={landscape ? 'light' : undefined}
+    data-scene={
+      animate && (illustration || landscape) ? 'convergence' : undefined
+    }
     data-art-side={illustrationSide}
   >
     <div class="surface-fill" data-scene-surface aria-hidden="true"></div>
     <div
       class="intro"
-      data-reveal={animate && !illustration ? 'ink' : undefined}
+      data-reveal={animate && !illustration && !landscape ? 'ink' : undefined}
     >
       <SectionHeading id={headingId} data-scene-title>
         {title}
@@ -53,27 +60,37 @@ const {
     <div
       class="form-slot"
       data-scene-form
-      data-reveal={animate && !illustration ? 'fade' : undefined}
+      data-reveal={animate && !illustration && !landscape ? 'fade' : undefined}
     >
       <slot />
     </div>
-    {illustration && (
-      <div class="art" data-scene-art>
-        <Image
-          src={illustration}
-          alt=""
-          width={1280}
-          widths={[384, 640, 960, 1280]}
-          sizes={
-            density === 'compact'
-              ? '(min-width: 86rem) 780px, (min-width: 48rem) 55vw, (min-width: 32rem) 420px, 88vw'
-              : '(min-width: 86rem) 690px, (min-width: 48rem) 50vw, (min-width: 32rem) 420px, 88vw'
-          }
-          format="webp"
-          loading="lazy"
-          style={{ translate: `0 ${illustrationBleed}` }}
-        />
+    {landscape ? (
+      <div
+        class="terrain"
+        data-scene={animate ? 'geo' : undefined}
+        data-geo-scroll={animate || undefined}
+      >
+        <CompactHeroArt id={`${id}-landscape`} variant="subscription-valley" />
       </div>
+    ) : (
+      illustration && (
+        <div class="art" data-scene-art>
+          <Image
+            src={illustration}
+            alt=""
+            width={1280}
+            widths={[384, 640, 960, 1280]}
+            sizes={
+              density === 'compact'
+                ? '(min-width: 86rem) 780px, (min-width: 48rem) 55vw, (min-width: 32rem) 420px, 88vw'
+                : '(min-width: 86rem) 690px, (min-width: 48rem) 50vw, (min-width: 32rem) 420px, 88vw'
+            }
+            format="webp"
+            loading="lazy"
+            style={{ translate: `0 ${illustrationBleed}` }}
+          />
+        </div>
+      )
     )}
   </div>
 </Section>
@@ -94,7 +111,8 @@ const {
     align-items: start;
     gap: calc(var(--space-unit) * 6);
     padding: var(--block-inset) var(--inset);
-    border: var(--stroke-default) solid var(--line);
+    border: var(--stroke-default) solid transparent;
+    outline-offset: calc(-1 * var(--stroke-default));
     border-radius: var(--radius-large);
   }
   .surface-fill {
@@ -135,6 +153,23 @@ const {
     width: 100%;
     height: auto;
   }
+  .with-landscape .surface-fill {
+    background: var(--geo-community-surface);
+  }
+  .terrain {
+    position: relative;
+    overflow: clip;
+    pointer-events: none;
+    margin-inline-start: calc(-1 * var(--inset));
+    margin-block-end: calc(-1 * var(--block-inset));
+    /* The mobile artwork gets a shallow row after the form. Desktop uses
+       only the space left under the introduction. */
+    block-size: clamp(4rem, 18vw, 7rem);
+  }
+  .terrain > :global(svg) {
+    position: absolute;
+    inset: 0;
+  }
   @media (min-width: 48rem) {
     .conversion-surface {
       --motion-convergence-axis: inline;
@@ -170,6 +205,21 @@ const {
     }
     .compact .art {
       width: min(59%, 49rem);
+    }
+    .with-landscape {
+      grid-template-rows: auto minmax(0, 1fr);
+      row-gap: var(--space-related);
+    }
+    .with-landscape .intro {
+      grid-area: 1 / 1;
+    }
+    .with-landscape .form-slot {
+      grid-area: 1 / 2 / span 2;
+    }
+    .with-landscape .terrain {
+      grid-area: 2 / 1;
+      align-self: stretch;
+      block-size: auto;
     }
   }
   @media (min-width: 68rem) {

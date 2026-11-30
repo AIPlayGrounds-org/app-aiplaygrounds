@@ -48,7 +48,7 @@ const empresa = e2
 const companySources = [
   'src/pages/empresas.astro',
   'src/components/site/OrganizationContactForm.astro',
-  'src/scripts/organization-contact.ts',
+  'src/scripts/website-forms.ts',
 ]
   .map((path) => readFileSync(path, 'utf8'))
   .join('\n');

@@ -42,7 +42,7 @@ flowchart LR
 | **3 · Dirección visual — P04–P05** | Probar identidad web antes de extenderla; depende de base y assets permitidos | Tokens/Starwind, layout y muestra implementada con copy real | Responsive/a11y/perf y capturas; A2 sobre dirección implementada, no mockup ficticio |
 | **4 · Contenido — P06–P07** | Preparar publicación controlada; depende de contrato técnico/editorial, no de inventario nuevo | Siete modelos, extracción pública explícita, selecciones/relaciones y validadores | 7 páginas/48 IDs, hashes/meta/copy, Bootcamp único, cero fichas demo; permiso ausente retiene dato |
 | **5 · Website — P08–P09** | Completar composición institucional y plantillas; depende de A2/modelos | Ocho rutas reales y dos tipos condicionales, navegación/contexto/vacíos/404 | Matriz handoff cubierta, enlaces/anclas/estados correctos; sin inventar corpus ni activar captación |
-| **6 · Integraciones — P10–P11** | Contacto y medición seguros; depende de páginas, contrato API y datos legales/operativos para activación | EM6 único, Worker/Turnstile/Brevo, consentimiento, GA4/Clarity/Search Console preparados | Mocks/unit/E2E; live controlado solo autorizado, sin falsos éxitos; pendientes aislados no frenan resto |
+| **6 · Integraciones — P10–P11** | Formularios y medición seguros; depende de páginas, contrato API y datos legales/operativos para activación | Worker/Turnstile/Sheets/Resend, consentimiento, GA4/Clarity/Search Console preparados | Mocks/unit/E2E; live controlado solo autorizado |
 | **7 · QA integral — P12–P13** | Cerrar regresiones y riesgos; depende de sitio integrado | Evidencia automatizada/manual, correcciones, auditoría output, seguridad/perf/runbook | Criterios de arquitectura §14 y handoff §13 satisfechos o funciones retenidas explícitas; sin nuevo gate |
 | **8 · Release — P14** | Artefacto reproducible y publicación controlada; depende de QA y datos de destino | Release candidate con SHA, manifiesto de funciones, A3; deploy y smoke solo después | Checks del artefacto, rollback disponible, aprobación ligada a SHA; cierre con observación y pendientes reales |
 
@@ -137,14 +137,11 @@ Los comandos concretos se fijan en los manifiestos durante P02/P03; los nombres 
 - **Validaciones:** corpus cero → cero fichas y enlaces/sitemap/JSON-LD de instancias; 404 no soft-404; metadatos/retornos correctos para registro real cuando exista. Verificación visual de primera ficha pública queda ligada a entrada real y permisos, no datos inventados para QA.
 - **Criterio de finalización:** ambos tipos preparados con condiciones completas; ausencia de inventario no es fallo del sitio ni excusa para generar demos.
 
-### P10 — Contacto Empresas y protección · Etapa 6
+### P10 — Formularios y protección · Etapa 6
 
-- **Objetivo:** conectar un solo formulario a un flujo seguro y comprobable.
-- **Dependencias:** P08, runtime/schema Worker, política real/URL/base legal/versionado y destinatario/remitente/Turnstile/Brevo para habilitación live. Sin datos, implementar y probar con mocks, flag disabled.
-- **Alcance:** tres CTA/dos tipos visibles editables, campos/mensajes E2, validación cliente/servidor, origen/tamaño/rate limit, Siteverify/action/hostname y token lifecycle, Brevo fetch esperado/idempotencia acotada, estados accesibles sin PII almacenada en navegador. No CRM, acuse al visitante, colas, DB o servicio extra.
-- **Entregables:** EM6 y `POST /api/contact`, provider adapters mínimos, env contract/flags, pruebas y registro de aceptación/error/deduplicación.
-- **Avance E222-EM:** interfaz, contrato, Worker y pruebas controladas implementados en la misma infraestructura. Siguen pendientes privacidad aplicable, configuración y validación real de Turnstile/Brevo, recepción y deduplicación; [condiciones de activación](empresas.md#activación-bloqueada-en-la-configuración-actual). La analítica cuenta con eventos locales y no se activó un proveedor.
-- **Validaciones:** dobles clics/concurrencia, timeout/duplicado sin confirmación no éxito, retry mismo UUID/token nuevo, sandbox no entrega; prueba real de canal/idempotencia solo autorizada a buzón controlado. Política y permisos reales antes de captación pública.
+- **Objetivo:** conectar Empresas, Academy y Comunidad con un flujo compartido y comprobable.
+- **Entregables:** tres endpoints, Turnstile, persistencia en Sheets, contactos autorizados y correos de confirmación con Resend. Sin CRM ni campañas automáticas.
+- **Validaciones y dependencias:** [guía de los formularios](website-forms.md), con política, identificadores, permisos y E2E autorizado antes de habilitar. La analítica de Empresas sigue usando eventos locales.
 - **Criterio de finalización:** contrato funcional verificado por mocks y runtime; si no hubo recepción real o privacidad completa, live permanece deshabilitado, no se presenta como operativo. La decisión de publicar con función retenida se concentra en A3, no una aprobación extra de etapa.
 
 ### P11 — Consentimiento, analítica y descubrimiento · Etapa 6
@@ -169,7 +166,7 @@ Los comandos concretos se fijan en los manifiestos durante P02/P03; los nombres 
 
 - **Objetivo:** asegurar una salida rápida, mínima y mantenible.
 - **Dependencias:** P12 y build productivo con configuración real no secreta disponible; dominio/canales para pruebas remotas solo autorizadas.
-- **Alcance:** presupuestos JS/CSS/fonts/imágenes, Lighthouse, output allowlist/secrets, CSP/headers/404/cache, protección API, dependencias/lockfiles, cuotas/observabilidad y runbook de incidentes/rollback. Monitor GitHub/Cloudflare/Brevo proporcional sin nuevo SaaS.
+- **Alcance:** presupuestos JS/CSS/fonts/imágenes, Lighthouse, output allowlist/secrets, CSP/headers/404/cache, protección API, dependencias/lockfiles, cuotas/observabilidad y runbook de incidentes/rollback. Monitor GitHub/Cloudflare y de proveedores de formularios.
 - **Entregables:** informe de mediciones/seguridad con entorno/limitaciones, correcciones y runbook con responsables/alertas y alcance del rollback.
 - **Validaciones:** mediana de tres Lighthouse, presets móvil y terceros consentidos/no consentidos, empaquetado sin autoconfiguración, ausencia de PII en logs, headers efectivos, Access/no bypass, flags fail-closed y capacidades Free reales. Ensayo rollback fuera de producción.
 - **Criterio de finalización:** criterios arquitectura §14 satisfechos; riesgos que bloquean funcionalidades se resuelven o esas funcionalidades quedan deshabilitadas en candidato. No SLA ni CWV de campo declarado sin tráfico real.

@@ -1,19 +1,21 @@
-import { academyWaitlist, type AcademyBindings } from './academy-waitlist.ts';
-import {
-  organizationContact,
-  type ContactBindings,
-} from './organization-contact.ts';
+import { websiteForms, type WebsiteForm } from '../src/data/website-forms.ts';
+import { type FormBindings } from './form-config.ts';
+import { websiteForm } from './forms.ts';
 
-type Env = Cloudflare.Env & AcademyBindings & ContactBindings;
+type Env = Cloudflare.Env & FormBindings;
+const formRoutes = Object.entries(websiteForms) as [
+  WebsiteForm,
+  (typeof websiteForms)[WebsiteForm],
+][];
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
 
-    if (pathname === '/api/contact') return organizationContact(request, env);
-
-    if (pathname === '/api/academy-waitlist')
-      return academyWaitlist(request, env);
+    for (const [form, { endpoint }] of formRoutes) {
+      if (pathname === endpoint || pathname === `${endpoint}/availability`)
+        return websiteForm(request, env, form);
+    }
 
     if (pathname === '/api' || pathname.startsWith('/api/')) {
       return Response.json(

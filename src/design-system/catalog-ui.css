@@ -9,7 +9,6 @@
   themes: false;
   prefix: 'ds-';
   include:
-    checkbox, radio, toggle, avatar, divider, alert, tooltip, skeleton, tab,
-    collapse;
+    radio, toggle, avatar, divider, alert, tooltip, skeleton, tab, collapse;
   logs: false;
 }

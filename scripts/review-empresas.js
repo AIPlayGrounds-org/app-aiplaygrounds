@@ -203,10 +203,15 @@ export default async function reviewCompanies(
   const firstResponse = new Promise((resolve) => {
     release = resolve;
   });
+  await page.route(`${enabled}/api/contact/availability`, (route) =>
+    route.fulfill({
+      json: { policyVersion: 'fixture', privacyUrl: '/fixture-only/' },
+    }),
+  );
   await page.route('https://challenges.cloudflare.com/**', async (route) => {
     await route.fulfill({
       contentType: 'application/javascript',
-      body: 'window.turnstile={render:()=> "test-widget",getResponse:()=> "test-token",reset:()=>{}};',
+      body: 'let options; window.turnstile={render:(_, config)=>{options=config; queueMicrotask(()=>options.callback("test-token")); return "test-widget";},reset:()=>options.callback("test-token")};',
     });
   });
   await page.route(`${enabled}/api/contact`, async (route) => {
@@ -218,7 +223,14 @@ export default async function reviewCompanies(
     } else {
       await route.fulfill({
         status: 200,
-        json: { status: 'accepted', requestId: payload.submissionId },
+        json: {
+          status: 'stored',
+          requestId: payload.submissionId,
+          sync: 'no_consent',
+          subscription: 'not_subscribed',
+          email: 'accepted',
+          recorded: true,
+        },
       });
     }
   });

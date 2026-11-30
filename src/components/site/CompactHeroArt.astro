@@ -3,23 +3,28 @@ import GeoEditorialFrame from './GeoEditorialFrame.astro';
 import {
   compactHeroArt,
   researchSnow,
+  subscriptionValley,
   type CompactHeroVariant,
 } from './compact-hero-art';
 
 interface Props {
   id: string;
-  variant: CompactHeroVariant;
+  variant: CompactHeroVariant | 'subscription-valley';
 }
 const { id, variant } = Astro.props;
-const fade = { id: `${id}-geo`, middle: 0.13, opacity: 0.4, end: 0.36 };
+const valley = variant === 'subscription-valley';
+const layers = valley ? subscriptionValley : compactHeroArt[variant];
+const fade = valley
+  ? undefined
+  : { id: `${id}-geo`, middle: 0.13, opacity: 0.4, end: 0.36 };
 const snowCaps = variant === 'exploration' ? researchSnow : [];
 const snowClip = (index: number) => `${id}-geo-snow-clip-${index}`;
 ---
 
 <GeoEditorialFrame
   data-compact-motion
-  viewBox="0 0 640 340"
-  preserveAspectRatio="xMaxYMax meet"
+  viewBox={valley ? '0 0 800 160' : '0 0 640 340'}
+  preserveAspectRatio={valley ? 'xMinYMax meet' : 'xMaxYMax meet'}
   {fade}
   class="compact-terrain"
 >
@@ -30,7 +35,7 @@ const snowClip = (index: number) => `${id}-geo-snow-clip-${index}`;
       </clipPath>
     ))}
   </Fragment>
-  {compactHeroArt[variant].map((layer, index) => {
+  {layers.map((layer, index) => {
     const cap = snowCaps[index];
     const order = variant === 'exploration' && index === 2 ? 3 : index;
     return (

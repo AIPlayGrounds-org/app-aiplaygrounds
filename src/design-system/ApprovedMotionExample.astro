@@ -18,6 +18,7 @@ import InformationalCard from '../components/site/InformationalCard.astro';
 import AcademyMotif from '../components/site/AcademyMotif.astro';
 import ImmersiveCard from '../components/site/ImmersiveCard.astro';
 import CommunityEvent from '../components/site/CommunityEvent.astro';
+import CommunityEventSubscription from '../components/site/CommunityEventSubscription.astro';
 import DirectoryResult from '../components/directory/DirectoryResult.astro';
 import ProductCard from '../components/labs/ProductCard.astro';
 import ResearchCard from '../components/research/ResearchCard.astro';
@@ -182,6 +183,13 @@ const initiatives = [
         <AcademyWaitlistForm />
       </FormCTA>
     </div>
+    {(['initial', 'sending', 'success', 'partial', 'error'] as const).map(
+      (preview) => (
+        <div data-sequence-mode={`events-${preview}`} hidden>
+          <CommunityEventSubscription id={`demo-events-${preview}`} {preview} />
+        </div>
+      ),
+    )}
   </>
 )}
 {pattern === 'lift' && (
@@ -319,6 +327,11 @@ const initiatives = [
       <CompactHero id={`demo-geo-${variant}`} {variant} {title} {description} />
     </div>
   ))}
+{pattern === 'geo' && (
+  <div data-sequence-mode="events" hidden>
+    <CommunityEventSubscription id="demo-geo-events" />
+  </div>
+)}
 <SceneMotion />
 
 <style>

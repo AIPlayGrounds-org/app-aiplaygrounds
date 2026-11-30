@@ -3,17 +3,44 @@ import FormField from '../composed/FormField.astro';
 import Button from '../ui/Button.astro';
 import Radio from '../ui/Radio.astro';
 import { lines } from '../../data/academy';
+import { publicFormConfig } from '../../data/form-public-config';
+import { websiteForms } from '../../data/website-forms';
+const config = publicFormConfig('academy', Astro.url);
 ---
 
 <form
   id="academy-form"
-  action="/api/academy-waitlist"
+  action={websiteForms.academy.endpoint}
   method="post"
   aria-labelledby="waitlist-title"
   aria-describedby="waitlist-availability"
+  data-website-form
+  data-state="disabled"
+  data-sitekey={config?.sitekey}
+  data-policy-version={config?.policyVersion}
+  data-privacy-url={config?.privacyUrl}
 >
   <p id="waitlist-availability" data-scene-row>
-    No hay convocatorias abiertas y la lista de espera aún no está habilitada.
+    {config ? (
+      <>
+        Al registrarte, aceptas recibir correos sobre futuras convocatorias de
+        la línea que elijas. Puedes dejar de recibirlos en cualquier momento.
+        Revisa la{' '}
+        <a class="underline" href="/privacidad/">
+          política de privacidad
+        </a>
+        .
+      </>
+    ) : (
+      <>
+        No hay convocatorias abiertas y la lista de espera aún no está
+        habilitada. Consulta la{' '}
+        <a class="underline" href="/privacidad/">
+          política de privacidad
+        </a>
+        .
+      </>
+    )}
   </p>
   <fieldset disabled aria-label="Datos de registro">
     <FormField
@@ -48,11 +75,35 @@ import { lines } from '../../data/academy';
         </label>
       ))}
     </fieldset>
-    <Button type="submit" variant="primary" disabled data-scene-row>
+    {config && <div data-turnstile></div>}
+    <Button
+      type="submit"
+      variant="primary"
+      disabled
+      aria-describedby="waitlist-availability"
+      data-scene-row
+    >
       Avisarme de próximas convocatorias
     </Button>
   </fieldset>
+  {config && (
+    <noscript>
+      <p>Activa JavaScript para verificar y enviar el registro.</p>
+    </noscript>
+  )}
+  <p class="sr-only" role="status" data-validation-status></p>
+  <p
+    class="form-status"
+    role="status"
+    tabindex="-1"
+    data-form-status
+    data-feedback-arrive
+  ></p>
 </form>
+
+<script>
+  import '../../scripts/website-forms';
+</script>
 
 <style>
   fieldset {
@@ -88,6 +139,15 @@ import { lines } from '../../data/academy';
     margin-bottom: var(--space-stack);
     color: var(--secondary-text);
     font-weight: var(--weight-heading);
+  }
+  .form-status:not(:empty) {
+    margin-block-start: var(--space-stack);
+  }
+  [data-state='error'] .form-status {
+    color: var(--error);
+  }
+  [data-state='success'] .form-status {
+    color: var(--success);
   }
   #academy-form :global(.form-field input:disabled) {
     color: var(--secondary-text);

@@ -6,11 +6,36 @@
   "send_metrics": false,
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "aiplaygrounds.org",
+      "custom_domain": true,
+    },
+  ],
+  "vars": {
+    "FORMS_EMPRESAS_ENABLED": "false",
+    "FORMS_ACADEMY_ENABLED": "false",
+    "FORMS_EVENTS_ENABLED": "false",
+    "FORMS_POLICY_VERSION": "1.0",
+    "FORMS_PRIVACY_URL": "/privacidad/",
+  },
+  "ratelimits": [
+    {
+      "name": "FORMS_IP_LIMIT",
+      "namespace_id": "42101",
+      "simple": { "limit": 5, "period": 60 },
+    },
+    {
+      "name": "FORMS_EMAIL_LIMIT",
+      "namespace_id": "42102",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+  },
 }

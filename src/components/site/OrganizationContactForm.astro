@@ -1,31 +1,30 @@
 ---
 import FormField from '../composed/FormField.astro';
 import Button from '../ui/Button.astro';
+import Checkbox from '../ui/Checkbox.astro';
 import { contactLimits } from '../../data/organization-contact';
+import { publicFormConfig } from '../../data/form-public-config';
+import { websiteForms } from '../../data/website-forms';
 
-const sitekey = import.meta.env.PUBLIC_CONTACT_TURNSTILE_SITE_KEY?.trim();
-const policy = import.meta.env.PUBLIC_CONTACT_POLICY_VERSION?.trim();
-const privacyUrl = import.meta.env.PUBLIC_CONTACT_PRIVACY_URL?.trim();
-const enabled =
-  import.meta.env.PUBLIC_CONTACT_ENABLED === 'true' &&
-  Boolean(
-    sitekey && policy && privacyUrl && /^\/(?![/\\])[^\\\s]*$/.test(privacyUrl),
-  );
+const config = publicFormConfig('empresas', Astro.url);
 ---
 
 <form
   id="organization-contact"
   class="contact-form"
-  action="/api/contact"
+  action={websiteForms.empresas.endpoint}
   method="post"
   aria-labelledby="contact-title"
-  aria-describedby={enabled ? 'contact-privacy' : undefined}
+  aria-describedby="contact-privacy"
   data-cta-origin="direct"
   data-inquiry-field="inquiryType"
-  data-sitekey={enabled ? sitekey : undefined}
-  data-policy-version={enabled ? policy : undefined}
+  data-website-form
+  data-state="disabled"
+  data-sitekey={config?.sitekey}
+  data-policy-version={config?.policyVersion}
+  data-privacy-url={config?.privacyUrl}
 >
-  <fieldset class="contact-fields">
+  <fieldset class="contact-fields" disabled={Boolean(config)}>
     <legend class="sr-only">Datos de la consulta</legend>
     <FormField
       id="contact-type"
@@ -80,14 +79,26 @@ const enabled =
       error="Cuéntanos brevemente qué tienes en mente."
       data-scene-row
     />
+    {config && (
+      <label
+        class="flex items-start gap-(--space-inline) text-(--secondary-text) text-[length:var(--type-label)]"
+        data-scene-row
+      >
+        <Checkbox name="consent" value="yes" size="sm" class="shrink-0" />
+        <span>
+          Quiero recibir correos sobre el tema de mi consulta. Es opcional y
+          puedo darme de baja cuando quiera.
+        </span>
+      </label>
+    )}
   </fieldset>
   <p class="contact-note">* Campos obligatorios.</p>
-  {enabled && (
+  <p id="contact-privacy">
+    Usaremos tus datos para responder tu consulta. Revisa la{' '}
+    <a href="/privacidad/">política de privacidad</a>.
+  </p>
+  {config && (
     <>
-      <p id="contact-privacy">
-        Antes de enviar, revisa la{' '}
-        <a href={privacyUrl}>política de privacidad</a>.
-      </p>
       <div data-turnstile></div>
       <noscript>
         <p>Activa JavaScript para verificar y enviar la consulta.</p>
@@ -98,14 +109,19 @@ const enabled =
     Enviar consulta
   </Button>
   <p class="sr-only" role="status" data-validation-status></p>
-  <p role="status" class="submission-status" data-feedback-arrive></p>
+  <p
+    role="status"
+    tabindex="-1"
+    class="submission-status"
+    data-form-status
+    data-feedback-arrive
+  >
+    {config ? '' : 'El formulario no está disponible en este momento.'}
+  </p>
 </form>
 
 <script>
-  import { wireOrganizationContact } from '../../scripts/organization-contact';
-
-  const form = document.querySelector<HTMLFormElement>('#organization-contact');
-  if (form) wireOrganizationContact(form);
+  import '../../scripts/website-forms';
 </script>
 
 <style>
@@ -117,6 +133,9 @@ const enabled =
   #contact-privacy {
     color: var(--secondary-text);
     font-size: var(--type-label);
+  }
+  #contact-privacy a {
+    text-decoration: underline;
   }
   .contact-fields,
   .contact-pair {

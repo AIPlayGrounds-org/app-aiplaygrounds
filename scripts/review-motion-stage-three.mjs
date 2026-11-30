@@ -581,12 +581,17 @@ try {
     const enabled = await browser.newContext({
       viewport: { width: 1440, height: 1000 },
     });
+    await enabled.route('**/api/contact/availability', (route) =>
+      route.fulfill({
+        json: { policyVersion: 'fixture', privacyUrl: '/fixture-only/' },
+      }),
+    );
     await enabled.route(
       'https://challenges.cloudflare.com/turnstile/**',
       (route) =>
         route.fulfill({
           contentType: 'application/javascript',
-          body: 'window.turnstile={render:()=> "test-widget",getResponse:()=> "test-token",reset:()=>{}};',
+          body: 'let options; window.turnstile={render:(_, config)=>{options=config; queueMicrotask(()=>options.callback("test-token")); return "test-widget";},reset:()=>options.callback("test-token")};',
         }),
     );
     let attempts = 0;
@@ -596,7 +601,16 @@ try {
       return route.fulfill(
         attempts === 1
           ? { status: 422, json: { field: 'email' } }
-          : { json: { status: 'accepted', requestId: submissionId } },
+          : {
+              json: {
+                status: 'stored',
+                requestId: submissionId,
+                sync: 'no_consent',
+                subscription: 'not_subscribed',
+                email: 'accepted',
+                recorded: true,
+              },
+            },
       );
     });
     const company = await load(enabled, `${enabledOrigin}/empresas/`);

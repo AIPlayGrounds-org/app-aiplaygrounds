@@ -13,6 +13,5 @@ export const contactLimits = {
   email: 254,
   message: 8000,
 };
-export const contactAction = 'contact';
 export const contactEmailPattern =
   /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)*$/i;

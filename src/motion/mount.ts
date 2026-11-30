@@ -36,7 +36,9 @@ const load = (name: SequenceName) => {
 const historyTraversal = performance
   .getEntriesByType('navigation')
   .some((entry) => 'type' in entry && entry.type === 'back_forward');
-const opening = (name?: string) => name === 'kinetic' || name === 'geo';
+const opening = (root: HTMLElement) =>
+  root.dataset.scene === 'kinetic' ||
+  (root.dataset.scene === 'geo' && !root.hasAttribute('data-geo-scroll'));
 const legacy = (name?: string) =>
   name === 'metrics' ||
   name === 'narrative' ||
@@ -86,7 +88,7 @@ const play = async (
   try {
     const name = root.dataset.scene as SequenceName;
     if (
-      opening(name) &&
+      opening(root) &&
       !root.hasAttribute('data-opening-pending') &&
       (name === 'kinetic' || root.hasAttribute('data-opening-expired'))
     ) {
@@ -95,7 +97,7 @@ const play = async (
     }
     const delay = position ? groupDelay(root, position) : 0;
     const budget = motionTokens(root).ms(
-      opening(name)
+      opening(root)
         ? '--motion-delay-opening-max'
         : '--motion-delay-entry-load-max',
     );
@@ -243,7 +245,7 @@ if (roots.length && 'IntersectionObserver' in window) {
         inViewport &&
         Math.min(rect.bottom, entryBottom) - Math.max(0, rect.top) >=
           rect.height * entryRatio;
-      if (opening(name) && inViewport) {
+      if (opening(root) && inViewport) {
         if (initial) {
           observer?.observe(root);
           void play(root, 0);
@@ -255,7 +257,7 @@ if (roots.length && 'IntersectionObserver' in window) {
         // A visible surface that was never prepared must not flash back to its start.
         finish(root);
       } else {
-        if (!legacy(name) && !opening(name)) waiting.push(root);
+        if (!legacy(name) && !opening(root)) waiting.push(root);
         observer?.observe(root);
       }
     }
