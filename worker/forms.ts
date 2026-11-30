@@ -116,13 +116,35 @@ export async function websiteForm(
   send = fetch,
 ) {
   const url = new URL(request.url);
+  const technicalError = (
+    provider: string,
+    operation: string,
+    errorCode: string,
+  ) =>
+    console.error({
+      event: 'form_integration_error',
+      level: 'error',
+      form,
+      provider,
+      operation,
+      error_code: errorCode,
+      environment: env.DEPLOYMENT_ENV ?? 'unknown',
+    });
   const availability =
     url.pathname === `${websiteForms[form].endpoint}/availability`;
   const method = availability ? 'GET' : 'POST';
   if (request.method !== method)
     return reply(405, { error: 'method_not_allowed' }, { Allow: method });
   const config = formConfig(env, form, url);
-  if (!config) return reply(503, { error: 'unavailable' });
+  if (!config) {
+    if (env.DEPLOYMENT_ENV === 'production')
+      technicalError(
+        'configuration',
+        'form_config',
+        'configuration_unavailable',
+      );
+    return reply(503, { error: 'unavailable' });
+  }
   if (availability)
     return reply(200, {
       policyVersion: config.policy,
@@ -205,6 +227,7 @@ export async function websiteForm(
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return reply(503, { error: 'unavailable' });
   let key: CryptoKey;
+  let verificationOperation = 'rate_limit';
   try {
     key = await crypto.subtle.importKey(
       'raw',
@@ -220,13 +243,17 @@ export async function websiteForm(
         .success;
     // Preserve the IP gate before the paid/remote work; email is gated after Siteverify.
     if (!(await allow(env.FORMS_IP_LIMIT, 'ip', ip))) return limited();
+    verificationOperation = 'siteverify';
     const check = await send(siteverify, {
       method: 'POST',
       body: new URLSearchParams({ secret: config.turnstile, response: token }),
       redirect: 'manual',
       signal: AbortSignal.timeout(5000),
     });
-    if (!check.ok) return reply(503, { error: 'verification_unavailable' });
+    if (!check.ok) {
+      technicalError('turnstile', 'siteverify', 'provider_unavailable');
+      return reply(503, { error: 'verification_unavailable' });
+    }
     const verification = await readJson(check, 8192);
     if (
       !record(verification) ||
@@ -237,8 +264,14 @@ export async function websiteForm(
         verification.metadata.result_with_testing_key === true)
     )
       return reply(403, { error: 'verification' });
+    verificationOperation = 'rate_limit';
     if (!(await allow(env.FORMS_EMAIL_LIMIT, 'email', email))) return limited();
   } catch {
+    technicalError(
+      verificationOperation === 'siteverify' ? 'turnstile' : 'worker',
+      verificationOperation,
+      'communication_unconfirmed',
+    );
     return reply(503, { error: 'verification_unavailable' });
   }
 
@@ -345,7 +378,7 @@ export async function websiteForm(
       fingerprint,
     ]);
   } catch {
-    console.warn('forms_storage_unconfirmed', { form, id });
+    technicalError('google_sheets', 'store_submission', 'storage_unconfirmed');
     return reply(503, { error: 'save_unconfirmed', requestId: id });
   }
 
@@ -357,6 +390,8 @@ export async function websiteForm(
       config.segment,
       config.topics[selection]!,
     );
+  if (sync.status === 'sync_error')
+    technicalError('resend', 'sync_contact', sync.error);
   if (
     (form === 'empresas' && sync.status !== 'suppressed') ||
     sync.status === 'subscribed'
@@ -371,6 +406,7 @@ export async function websiteForm(
     } catch (error) {
       emailStatus = 'send_error';
       emailError = resendErrorCode(error);
+      technicalError('resend', 'send_confirmation', emailError);
     }
   } else {
     emailStatus = 'not_sent';
@@ -386,12 +422,7 @@ export async function websiteForm(
       emailError,
     ]);
   } catch {
-    console.warn('forms_status_unconfirmed', {
-      form,
-      id,
-      sync: sync.status,
-      email: emailStatus,
-    });
+    technicalError('google_sheets', 'update_status', 'status_unconfirmed');
     return result(sync.status, emailStatus, false);
   }
   return result(sync.status, emailStatus, true);

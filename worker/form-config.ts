@@ -6,6 +6,7 @@ import {
 } from '../src/data/website-forms.ts';
 
 export interface FormBindings {
+  DEPLOYMENT_ENV?: string;
   FORMS_EMPRESAS_ENABLED?: string;
   FORMS_ACADEMY_ENABLED?: string;
   FORMS_EVENTS_ENABLED?: string;

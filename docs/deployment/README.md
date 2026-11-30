@@ -1,5 +1,8 @@
 # Deployment y recuperación
 
+Consulta [monitorización y alertas](monitoring.md) para disponibilidad,
+observabilidad, cuotas y respuesta a incidentes.
+
 ## Estado real
 
 El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El
