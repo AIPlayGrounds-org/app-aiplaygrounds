@@ -3,12 +3,14 @@
 Estado: **versión 1.0 publicada**, según el texto proporcionado.
 La copia histórica está en `docs/implementation/privacy-versions/1.0.md`.
 La fecha de vigencia y la revisión legal siguen pendientes de confirmación.
-Los formularios permanecen deshabilitados hasta completar las pruebas de integración.
-El estado de despliegue y separación de ambientes se documenta en
-[deployment](../deployment/README.md); la activación requiere además resolver
-la identificación y domicilio del responsable.
+El administrador autorizó el lanzamiento técnico y la activación de los
+formularios el 30 de noviembre de 2026, aun estando pendiente la identificación
+completa y el domicilio del responsable. Deben incorporarse posteriormente a la
+política. Esta decisión no acredita cumplimiento legal ni resuelve los demás
+pendientes enumerados abajo. El estado de despliegue se documenta en
+[deployment](../deployment/README.md).
 
-## Pendientes antes de la activación
+## Pendientes legales y operativos
 
 - Confirmar razón social, RUC y domicilio del responsable, y su relación con AI PlayGrounds.
 - Confirmar un canal atendido para derechos y revocaciones, el procedimiento y los plazos aplicables.
@@ -24,7 +26,7 @@ la identificación y domicilio del responsable.
 - `worker/forms.ts`: Workers, verificación de Turnstile, límites, evidencia de consentimiento y escritura en Sheets; `worker/resend.ts`: contactos, segmentos, temas, supresiones y correo. La evidencia por fila incluye fecha, finalidad, mecanismo, decisión, versión y ruta. No acredita por sí sola la aprobación ni el contenido de la versión.
 - `src/scripts/analytics.ts` emite eventos `site:analytics` en memoria; no se encontró un adaptador de analítica externo en el código revisado. Esto no certifica la configuración de infraestructura ni que no existan cookies de proveedores.
 - Fuentes alojadas localmente. Eventos enlazan a Luma; revisar cualquier recurso remoto y tratamiento al seguir enlaces. `scripts/sync-luma-events.mjs` es una sincronización de contenido de desarrollo, no un formulario de este sitio.
-- Los tres formularios permanecen deshabilitados; la configuración remota y los resultados de verificación están documentados en `docs/implementation/website-forms.md`. La validación real de los formularios en producción sigue pendiente.
+- La configuración y los resultados de verificación de los tres formularios están documentados en `docs/implementation/website-forms.md`. La validación real de los formularios en producción sigue pendiente.
 
 ## Archivo de versiones
 
