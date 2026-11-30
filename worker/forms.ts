@@ -223,7 +223,7 @@ export async function websiteForm(
     const check = await send(siteverify, {
       method: 'POST',
       body: new URLSearchParams({ secret: config.turnstile, response: token }),
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(5000),
     });
     if (!check.ok) return reply(503, { error: 'verification_unavailable' });

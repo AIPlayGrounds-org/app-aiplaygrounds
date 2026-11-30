@@ -40,7 +40,7 @@ export function resend(config: ResendConfig, send: typeof fetch) {
     for (let attempt = 0; ; attempt++) {
       const response = await send(`https://api.resend.com${path}`, {
         method,
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(4500),
         headers: {
           Authorization: `Bearer ${key}`,

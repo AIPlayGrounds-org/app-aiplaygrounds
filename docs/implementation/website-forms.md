@@ -31,7 +31,20 @@ resolver identificación y domicilio del responsable.
 - Google OAuth y lectura de metadatos de Sheets respondieron correctamente; se confirmó la existencia de las tres pestañas. Se consultaron segmentos y Topics de Resend en modo lectura y se localizaron los configurados.
 - Resend aceptó un correo TEST enviado directamente con la clave restringida y el destinatario confirmó su recepción. Esto verifica el envío directo, no el flujo completo de un formulario.
 - Se verificó el sitio y `/privacidad/` con HTTP 200. Los tres endpoints de disponibilidad respondieron 503 con los formularios deshabilitados.
-- La prueba local con el widget real no completó la carga de Turnstile. No hubo envíos reales de formularios ni filas de prueba que limpiar.
+- En una prueba manual local posterior, expresamente autorizada y con tres
+  direcciones propias, los tres formularios completaron el flujo real. Cada uno
+  mostró éxito y generó una única fila con sus datos y consentimiento; Sheets
+  registró `subscribed` y `accepted` sin errores. Resend confirmó los tres
+  contactos, sus segmentos y Topics autorizados con `opt_in`, y notificó
+  `delivered` para los tres correos. La recepción en los buzones no se confirmó
+  por separado. Tras comprobar los identificadores, se eliminaron solo las tres
+  filas y los tres contactos de prueba; se conservó el historial de correos.
+- Los intentos iniciales fallaron porque el runtime de Workers con la fecha de
+  compatibilidad configurada no admite `fetch` con `redirect: 'error'`. Las
+  llamadas a Siteverify, Google y Resend usan `redirect: 'manual'` y rechazan
+  respuestas no exitosas, sin seguir redirecciones. Los tests con mocks cubren
+  esa protección. Para servir la prueba local con Wrangler fue necesario
+  `--host localhost:8787` para preservar el origen local en el Worker.
 
 ### Pendiente de validación en producción
 
@@ -131,7 +144,13 @@ git check-ignore -q .dev.vars && (
 )
 ```
 
-No uses recursos productivos en `.dev.vars` para QA. `npm run build` genera los assets; `npm run dev:worker -- --ip 127.0.0.1` sirve esos assets y la API desde el mismo origen local. El modo local de Wrangler sí puede hacer llamadas salientes reales una vez habilitado; para mocks usa el flujo de pruebas de abajo.
+No uses recursos productivos en `.dev.vars` para QA automatizado. Una prueba
+manual controlada con Google Sheets y Resend de producción requiere autorización
+expresa del administrador y datos propios, sin afectar registros preexistentes.
+`npm run build` genera los assets; `npm run dev:worker -- --ip 127.0.0.1 --host localhost:8787`
+sirve esos assets y la API desde el mismo origen local. El modo local de Wrangler
+sí puede hacer llamadas salientes reales una vez habilitado; para mocks usa el
+flujo de pruebas de abajo.
 
 ### Cloudflare: preparar secretos sin activar producción
 
