@@ -6,10 +6,11 @@ El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El despliegue
 actual es manual: versión `4fd4fa22-5f88-48ca-83f2-67e9306f1560`, registrada
 como formularios deshabilitados. No se ha establecido su correspondencia con
 un commit. Workers Builds y previews privadas todavía no están configurados.
-No publicar automáticamente hasta reconciliar las variables remotas, proteger
-las previews y verificar el primer PR.
+No publicar automáticamente hasta reconciliar las variables remotas y
+verificar el primer PR. Access y las previews privadas están en standby y no
+bloquean la integración; no se crearán previews públicas.
 
-Flujo previsto: rama temporal → PR → GitHub Actions `quality` y preview privada
+Flujo previsto: rama temporal → PR → GitHub Actions `quality`
 → squash a `main` → Workers Builds → Worker y dominio existentes. No hay
 staging. GitHub Actions no despliega. `quality` ejecuta `npm run ci:check` con
 Node de `.nvmrc`; el comando incluye lint, formato, Astro, tipos del Worker,
@@ -27,6 +28,10 @@ administradas remotamente; verificar colisiones y valores efectivos antes del
 primer despliegue. Los secretos existentes se conservan en despliegues normales,
 pero comprobar nombres y configuración sin imprimir valores. No conectar con
 un trigger que despliegue el `main` antiguo.
+
+El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
+integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo no
+forma parte del build ni del sitemap.
 
 Workers Previews (`wrangler preview`, no Version URLs) requieren configuración
 `previews` aislada, build con flags públicos falsos, sin secretos ni recursos

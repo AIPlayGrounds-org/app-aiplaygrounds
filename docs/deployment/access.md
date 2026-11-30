@@ -1,6 +1,8 @@
 # Cloudflare Access
 
 Estado: Access no está habilitado en la cuenta y no hay aplicación configurada.
+Zero Trust, Access y las previews privadas están temporalmente en standby;
+no bloquean el PR ni el deployment de producción.
 La credencial MCP disponible no tiene el permiso `access-acct.write`. El
 catálogo solo se inyecta en `astro dev`; el build público actual lo excluye y
 `/design-system/` devuelve 404. Esto no equivale a una aplicación protegida.
