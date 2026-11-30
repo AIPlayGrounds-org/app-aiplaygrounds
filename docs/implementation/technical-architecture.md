@@ -25,7 +25,7 @@ Auditoría de solo lectura realizada antes de escribir estos dos entregables:
 
 | Comprobación | Evidencia observada |
 | --- | --- |
-| Repositorio y rama | `AIPlayGrounds-org/app-aiplaygrounds`, `feat/website-design-system`; HEAD inicial `bdd78cb` (`chore: install website development skills`) |
+| Repositorio y rama | El actual `AIPlayGrounds-org/website` se llamaba `app-aiplaygrounds` durante esta auditoría; rama histórica `feat/website-design-system`, HEAD inicial `bdd78cb` (`chore: install website development skills`) |
 | Estado inicial | `git status --short` vacío; sin cambios locales ajenos que preservar |
 | Aplicación | No hay `src/`, `public/`, `package.json` de aplicación, lockfile de aplicación, Astro/Tailwind/Starwind config, tests de aplicación ni workflows GitHub Actions versionados |
 | Cloudflare | No `wrangler.jsonc`, `wrangler.json`, `wrangler.toml` ni `cloudflare.config.ts`; no configuración previa que migrar o considerar desplegada |

@@ -1,5 +1,7 @@
 # AI PlayGrounds
 
+Repositorio: [AIPlayGrounds-org/website](https://github.com/AIPlayGrounds-org/website).
+
 Sitio web de AI PlayGrounds: Astro estático, TypeScript strict, Tailwind CSS 4, daisyUI 5 y Anime.js 4. Cloudflare Workers sirve los assets públicos y los endpoints de formularios.
 
 Requisitos: Node 24.22.2 (`.nvmrc`) y npm. Los formularios están deshabilitados por defecto; no se necesitan credenciales para desarrollar o ejecutar las pruebas.

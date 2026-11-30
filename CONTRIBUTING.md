@@ -3,6 +3,7 @@
 Usa Node 24.22.2 y npm. Instala con `npm ci` y consulta el README para iniciar
 Astro y el Worker. Copia los ejemplos locales sin sobrescribir archivos existentes;
 no compartas secretos ni uses integraciones productivas para pruebas.
+El repositorio es `https://github.com/AIPlayGrounds-org/website`.
 
 ```bash
 git switch main

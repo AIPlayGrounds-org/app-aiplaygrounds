@@ -3,7 +3,8 @@
 ## Estado real
 
 El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. Workers
-Builds está conectado al repositorio `AIPlayGrounds-org/app-aiplaygrounds`.
+El repositorio `AIPlayGrounds-org/website` fue renombrado desde
+`app-aiplaygrounds`; verifica la conexión en Workers Builds tras el cambio.
 La versión manual anterior `4fd4fa22-5f88-48ca-83f2-67e9306f1560` es una
 referencia de recuperación; no se ha establecido su correspondencia con un
 commit. Access y las previews privadas están en standby; no se crearán previews
