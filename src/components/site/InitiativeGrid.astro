@@ -1,0 +1,17 @@
+<div class="pathways" data-scene-group>
+  <slot />
+</div>
+
+<style>
+  .pathways {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: calc(var(--space-unit) * 8);
+  }
+  @media (min-width: 52rem) {
+    .pathways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 0;
+    }
+  }
+</style>

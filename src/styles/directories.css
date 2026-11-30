@@ -1,0 +1,19 @@
+.directory {
+  padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem);
+  overflow-wrap: anywhere;
+}
+
+.directory-section-title {
+  margin-block-end: var(--space-control);
+  font-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.7rem);
+}
+
+.directory-demo {
+  display: inline-block;
+  padding: var(--space-micro) var(--space-related);
+  border: var(--stroke-default) solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--home-card);
+  color: var(--secondary-text);
+  font-size: var(--type-label);
+}

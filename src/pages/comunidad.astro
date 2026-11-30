@@ -1,0 +1,40 @@
+---
+import CompactHero from '../components/site/CompactHero.astro';
+import InteriorLayout from '../layouts/InteriorLayout.astro';
+import ClosingCTA from '../components/site/ClosingCTA.astro';
+import CommunityCalendar from '../components/site/CommunityCalendar.astro';
+import CommunityEventSubscription from '../components/site/CommunityEventSubscription.astro';
+import EditorialMotion from '../components/site/EditorialMotion.astro';
+import { communityInvitation } from '../data/header-cta';
+
+const whatsapp =
+  communityInvitation(import.meta.env.PUBLIC_COMMUNITY_WHATSAPP_URL) ??
+  'https://chat.whatsapp.com/ET8AwrRVyg712LIrs6pz59?s=cl&p=a&iam=2';
+---
+
+<InteriorLayout
+  title="Comunidad de inteligencia artificial | AI PlayGrounds"
+  description="Conoce la comunidad de AI PlayGrounds, sus encuentros y talleres sobre inteligencia artificial y cómo participar."
+>
+  <CompactHero
+    id="C1"
+    variant="connection"
+    title="Conecta con personas que comparten tu interés por la IA."
+    description="Un espacio abierto para compartir experiencias, aprender de otras personas y participar en encuentros alrededor de la inteligencia artificial."
+  />
+  <CommunityCalendar />
+  <CommunityEventSubscription id="C5" />
+  <ClosingCTA
+    id="C6"
+    panoramic
+    title="Súmate al grupo de WhatsApp"
+    paragraphs={[
+      'El grupo es la vía de acceso a la comunidad general. Las actividades tienen sus propias condiciones, que se consultan junto a cada convocatoria.',
+      'Participar en la comunidad o en un encuentro es distinto de formar parte del equipo organizador.',
+    ]}
+    buttons={[
+      { label: 'Unirme a la comunidad', href: whatsapp, variant: 'primary' },
+    ]}
+  />
+  <EditorialMotion />
+</InteriorLayout>

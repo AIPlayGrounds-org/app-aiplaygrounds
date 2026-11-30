@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import headingFont from '../assets/fonts/space-grotesk-latin.woff2?url';
+import bodyFont from '../assets/fonts/inter-tight-latin.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  editorial?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, bodyClass, editorial, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={headingFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class={bodyClass} data-editorial={editorial || undefined}>
+    <a class="skip-link" href="#contenido">
+      Ir al contenido
+    </a>
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { trackLinks } from '../scripts/analytics';
+  trackLinks(document, location.pathname);
+</script>

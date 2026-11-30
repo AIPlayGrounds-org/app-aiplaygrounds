@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { separatorOrientations } from './options';
+
+interface Props extends HTMLAttributes<'div'> {
+  orientation?: (typeof separatorOrientations)[number];
+  decorative?: boolean;
+}
+const {
+  orientation = 'horizontal',
+  decorative,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  {...rest}
+  class:list={[
+    'ds-divider',
+    orientation === 'vertical' && 'ds-divider-horizontal',
+    className,
+  ]}
+  role={decorative ? undefined : 'separator'}
+  aria-hidden={decorative || undefined}
+  aria-orientation={decorative ? undefined : orientation}
+>
+  <slot />
+</div>

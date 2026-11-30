@@ -1,0 +1,24 @@
+---
+import type { DirectoryItem } from '../../data/directory';
+
+interface Props {
+  index: DirectoryItem;
+}
+const {
+  index: { id, name, publishedAt, updatedAt, text, values },
+} = Astro.props;
+---
+
+<li
+  data-entry={JSON.stringify({
+    id,
+    name,
+    publishedAt,
+    updatedAt,
+    text,
+    values,
+  })}
+  data-scene="catalog"
+>
+  <slot />
+</li>

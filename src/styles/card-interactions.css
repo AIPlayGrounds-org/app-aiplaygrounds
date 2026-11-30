@@ -1,0 +1,74 @@
+/* Share the edge state without making informational surfaces interactive. */
+:is([data-card-interactive], [data-card-outline]) {
+  --card-edge: var(--card-edge-rest, var(--line));
+}
+
+[data-card-interactive] {
+  transition: border-color var(--duration-card) var(--editorial-ease-out);
+}
+
+[data-card-outline] {
+  outline: var(--stroke-default) solid var(--card-edge);
+  outline-offset: 0;
+  transition: outline-color var(--duration-card) var(--editorial-ease-out);
+}
+
+[data-card-interactive]:is(:focus-visible, :has(:focus-visible)) {
+  --card-edge: var(--interaction-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-card-interactive], [data-card-outline]):hover {
+    --card-edge: var(--card-edge-active, var(--interaction-accent));
+  }
+}
+
+/* Opt in only when the surface has one destination and no other controls. */
+[data-card-hit-area] {
+  position: relative;
+}
+[data-card-hit-area] [data-card-link]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-hit-area);
+}
+[data-card-hit-area]:focus-within [data-card-link] {
+  text-decoration-thickness: 0.14em;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-card-hit-area]:hover [data-card-link] {
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-card-arrow='down'] {
+    --arrow-x: 0px;
+    --arrow-y: var(--motion-arrow-down);
+  }
+
+  :is([data-card-interactive], [data-surface-motion]) {
+    --surface-motion: 0;
+  }
+
+  :is([data-card-interactive], [data-surface-motion]):focus-within {
+    --surface-motion: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is([data-card-interactive], [data-surface-motion]):hover {
+      --surface-motion: 1;
+    }
+  }
+
+  [data-card-arrow] {
+    display: inline-block;
+    translate: calc(
+        var(--surface-motion, 0) * var(--arrow-x, var(--motion-arrow-x))
+      )
+      calc(var(--surface-motion, 0) * var(--arrow-y, var(--motion-arrow-y)));
+    transition: translate var(--arrow-duration, var(--editorial-response))
+      var(--editorial-ease-out);
+  }
+}

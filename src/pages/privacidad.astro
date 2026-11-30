@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { privacySections } from '../data/privacy';
+---
+
+<BaseLayout
+  title="Política de privacidad | AI PlayGrounds"
+  description="Conoce cómo AI PlayGrounds trata tus datos personales."
+  bodyClass="privacy-page"
+  editorial
+>
+  <SiteHeader />
+  <main id="contenido" tabindex="-1" class="site-container privacy">
+    <header class="privacy-heading">
+      <h1>Política de privacidad</h1>
+      <p class="version">Versión 1.0</p>
+      <p>
+        En AI PlayGrounds respetamos tu privacidad y tratamos tus datos
+        personales para gestionar nuestras actividades, responder consultas y
+        compartir información sobre nuestras iniciativas.
+      </p>
+    </header>
+    <div class="privacy-layout">
+      <nav aria-label="Índice de la política" class="privacy-index">
+        <h2>En esta página</h2>
+        <ol>
+          {privacySections.map(({ id, title }) => (
+            <li>
+              <a href={`#${id}`}>{title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <article class="privacy-content" aria-label="Contenido de la política">
+        <section id="datos" aria-labelledby="datos-title">
+          <h2 id="datos-title">1. Datos que recopilamos</h2>
+          <p>
+            Recopilamos los datos que proporcionas voluntariamente mediante
+            nuestros formularios, como nombre, correo electrónico, organización,
+            consultas e intereses formativos. También podemos tratar información
+            técnica necesaria para el funcionamiento y la seguridad del sitio.
+          </p>
+        </section>
+        <section id="uso" aria-labelledby="uso-title">
+          <h2 id="uso-title">2. Uso de tus datos</h2>
+          <p>Utilizamos tus datos para:</p>
+          <ul>
+            <li>Atender consultas institucionales y comerciales.</li>
+            <li>Gestionar registros e intereses en AI Academy.</li>
+            <li>Compartir información sobre eventos y actividades.</li>
+            <li>Enviar comunicaciones autorizadas.</li>
+            <li>Proteger nuestros formularios y servicios.</li>
+          </ul>
+        </section>
+        <section id="almacenamiento" aria-labelledby="almacenamiento-title">
+          <h2 id="almacenamiento-title">3. Almacenamiento y seguridad</h2>
+          <p>
+            Utilizamos Google Sheets, Resend y Cloudflare para almacenar
+            información, gestionar comunicaciones y proteger nuestros servicios.
+            Estos proveedores pueden tratar datos fuera del Perú.
+          </p>
+          <p>
+            Aplicamos medidas de seguridad para proteger la información y
+            conservamos los datos durante el tiempo necesario para cumplir las
+            finalidades indicadas.
+          </p>
+        </section>
+        <section id="derechos" aria-labelledby="derechos-title">
+          <h2 id="derechos-title">4. Consentimiento y derechos</h2>
+          <p>
+            Puedes solicitar el acceso, actualización, rectificación o
+            eliminación de tus datos personales, oponerte a su tratamiento y
+            revocar tu consentimiento, conforme a la Ley N.º 29733.
+          </p>
+          <p>
+            También puedes cancelar tu suscripción a nuestras comunicaciones.
+          </p>
+        </section>
+        <section id="contacto" aria-labelledby="contacto-title">
+          <h2 id="contacto-title">5. Contacto</h2>
+          <p>
+            Para consultas relacionadas con privacidad y tratamiento de datos
+            personales, escríbenos a{' '}
+            <a href="mailto:legal@aiplaygrounds.org">legal@aiplaygrounds.org</a>
+            .
+          </p>
+          <p>
+            Podremos actualizar esta política cuando cambien nuestros servicios
+            o las condiciones del tratamiento.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <SiteFooter animate={false} />
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: var(--space-section);
+  }
+  .privacy-heading {
+    max-width: var(--measure-reading);
+    margin-bottom: var(--layout-interior-section);
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--type-headline);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+  .version {
+    font-weight: var(--weight-heading);
+  }
+  .privacy-heading p {
+    margin-top: var(--space-stack);
+    color: var(--secondary-text);
+  }
+  .privacy-layout {
+    display: grid;
+    gap: var(--layout-interior-section);
+    align-items: start;
+  }
+  .privacy-index {
+    border-block: var(--stroke-default) solid var(--line);
+    padding-block: var(--space-card);
+  }
+  .privacy-index h2 {
+    font-size: var(--type-label);
+    font-weight: var(--weight-heading);
+    margin-bottom: var(--space-control);
+  }
+  .privacy-index ol {
+    display: grid;
+    gap: var(--space-related);
+    padding-left: var(--space-card);
+    color: var(--secondary-text);
+    font-size: var(--type-label);
+  }
+  .privacy-index a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .privacy-content {
+    max-width: var(--measure-reading);
+  }
+  .privacy-content section {
+    scroll-margin-top: var(--space-stack);
+  }
+  .privacy-content section + section {
+    margin-top: var(--layout-interior-section);
+  }
+  .privacy-content h2 {
+    font-family: var(--font-heading);
+    font-size: var(--type-title);
+    line-height: var(--leading-title);
+  }
+  .privacy-content p {
+    margin-top: var(--space-stack);
+    line-height: var(--leading-body);
+    color: var(--secondary-text);
+  }
+  .privacy-content ul {
+    list-style: disc;
+    padding-left: var(--space-card);
+    margin-top: var(--space-stack);
+    color: var(--secondary-text);
+  }
+  .privacy-content a {
+    text-decoration: underline;
+  }
+  @media (min-width: 64rem) {
+    .privacy-layout {
+      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+    }
+    .privacy-index {
+      position: sticky;
+      top: calc(var(--site-header-height) + var(--space-stack));
+      max-height: calc(
+        100vh - var(--site-header-height) - var(--space-stack) * 2
+      );
+      overflow-y: auto;
+    }
+  }
+</style>

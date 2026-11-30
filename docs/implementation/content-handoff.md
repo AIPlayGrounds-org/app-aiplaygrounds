@@ -12,7 +12,7 @@ Este documento traduce el contenido aprobado a unidades de implementación: ruta
 ### 1.1 Cómo usar el contrato
 
 1. Verificar versiones y aprobaciones de las fuentes; usar el registro de precedencia de §1.3, no la fecha aislada de un archivo.
-2. Preparar las ocho páginas y los dos tipos de ficha, conservando los IDs y orden de §3. Una sección condicional conserva su lugar en el modelo aunque no produzca HTML sin datos.
+2. Preparar las siete páginas y los dos tipos de ficha, conservando los IDs y orden vigentes de §3. Una sección condicional conserva su lugar en el modelo aunque no produzca HTML sin datos.
 3. Extraer de E2 únicamente copy público, metadatos, etiquetas y mensajes aplicables. No importar automáticamente el Markdown completo: también contiene instrucciones, modelos, pendientes y tablas documentales que no son contenido público.
 4. Trasladar datos repetibles a modelos validados. Preservar atribución, estado, fuentes y condiciones; comprobar visibilidad antes de generar listados, enlaces, rutas o datos estructurados.
 5. Implementar y probar con el stack de §1.4 solo después de autorización separada. Los criterios de este documento no certifican que exista infraestructura o funcionalidad.
@@ -57,7 +57,7 @@ APROBADO: E1 conserva arquitectura; E2 + EST §§14–15 + DEC E221-C contienen 
 | Antecedente que puede inducir a error | Fuente vigente / instrucción |
 |---|---|
 | E1 deja canal general, colaboración y WhatsApp por confirmar | E2 C1/C4/C6/C7, EST §14: comunidad abierta por WhatsApp, URL exacta pendiente; equipo interno cerrado; C7 solo continuidad a Labs |
-| E1 no decide un formulario; captura empresarial pendiente | E2 EM5/EM6 y DEC E221: uno solo, dos tipos, tres CTA. La recepción técnica y privacidad siguen pendientes |
+| E1 no decide un formulario; captura empresarial pendiente | E222-EM: uno solo, dos tipos, cuatro CTA. La recepción real y privacidad siguen pendientes |
 | E1 no confirma personalización, estado de Academy o trayectoria | E2 F4/F6/EM3/EM5: bootcamp histórico, sin programas públicos actuales, formación personalizada potencial sujeta a evaluación |
 | E1/EST anteriores dejan PR pendiente | E2 E3 y EST roster/§14: Public Relations (Relaciones Públicas), sin títulos adicionales |
 | EST §14 y notas antiguas dejan vacío sin corpus pendiente | EST §15, DEC E221-C y apertura E2: conservar explicación/modelo sin listados vacíos, filtros sin opciones, fichas ficticias o placeholders |
@@ -77,7 +77,7 @@ No se detectó una contradicción material sin resolución que obligue a cambiar
 
 ## 2. Mapa de navegación y rutas
 
-**APROBADO:** ocho páginas, marca → Inicio y accesos Formación · Empresas · Comunidad · AI Labs · Productos · Investigación · Equipo; ambas colecciones y Equipo accesibles directamente, sin pasar por Labs. Orden visual, agrupación y menú responsive: PROPUESTO por diseño/desarrollo. Sin selector Personas/Empresas ni páginas nuevas de verticales, Academy, eventos, programas, integrantes, iniciativas, países o filtros. Fuente: E1 §4.1/§5 y E2 «Navegación y destinos».
+**Decisión vigente:** siete páginas, marca → Inicio y accesos Formación · Empresas · Comunidad · AI Labs · Investigación · Equipo. AI Labs es el directorio de productos; Investigación conserva acceso independiente. Esta decisión sustituye las referencias históricas a Productos como página independiente en este handoff. Sin selector Personas/Empresas ni páginas nuevas de verticales, Academy, eventos, programas, integrantes, iniciativas, países o filtros.
 
 Las siguientes son **rutas propuestas editorialmente en E2**, no URLs publicadas ni slugs técnicos definitivamente aprobados. Validar convención de barras finales, resolución y canonical conjuntamente; no cambiar nombres públicos o destinos funcionales al ajustarlas. Todas las páginas están **sin implementar** al corte.
 
@@ -85,20 +85,19 @@ Las siguientes son **rutas propuestas editorialmente en E2**, no URLs publicadas
 |---|---|---|---|---|
 | Inicio | `/` | Identidad/orientación; personas y organizaciones nuevas | Ir a la comunidad; acceso contextual Labs, Equipo, Formación, Empresas | Comunidad; secundaria Empresas, sin formulario propio |
 | Formación | `/formacion/` | Comparar líneas/estado; personas interesadas en aprendizaje | Ir a la comunidad; Formación para mi equipo | Comunidad; Empresas EM5, no enlace circular a su propia raíz |
-| Empresas | `/empresas/` | Examinar campos/evidencia; instituciones y empresas | Proponer una alianza / Cuéntanos tu necesidad; formación EM5 | Mismo formulario EM6, condicionado a §9; Labs/Equipo/Formación como navegación informativa |
+| Empresas | `/empresas/` | Explorar colaboración; instituciones y empresas | Conversemos / Proponer una alianza / Plantear una necesidad / Consultar formación | Mismo formulario EM6, condicionado a §9; trayectoria I4, Labs e Investigación |
 | Comunidad | `/comunidad/` | Historia y participación general; personas interesadas en IA | Unirme a la comunidad; contexto Inicio y Labs | Grupo WhatsApp, URL PENDIENTE; no formulario de ingreso |
-| AI Labs | `/ai-labs/` | Visibilidad de trabajo temprano; visitantes de iniciativas | Ir a la comunidad; criterios de Productos/Investigación | Comunidad y colecciones; B3 solo con entradas reales |
-| Productos | `/productos/` | Evaluar recursos; visitantes y creadores | Abrir producto real si existe; Conocer AI PlayGrounds | Ficha existente; Inicio. Postulación inactiva sin proceso |
+| AI Labs | `/ai-labs/` | Directorio de productos y contexto de iniciativas | Ir a la comunidad; criterios de productos e Investigación | Comunidad e Investigación; B3 solo con entradas reales |
 | Investigación | `/investigacion/` | Descubrir originales; lectores y autores | Abrir trabajo real si existe; Conocer AI PlayGrounds | Ficha existente; Inicio. Postulación inactiva sin proceso |
 | Equipo | `/equipo/` | Personas/relaciones; visitantes y organizaciones | Ir a la comunidad; Explorar AI Labs | Comunidad y Labs; datos personales solo autorizados |
-| Ficha de producto | `/productos/{identificador-confirmado}/` | Evaluar un recurso concreto | Acceder al producto o Consultar la fuente original | URL verificada según acceso; volver a Productos e Inicio. Sin instancia hasta completar registro |
+| Ficha de producto | Ruta pendiente de definición | Evaluar un recurso concreto | Acceder al producto o Consultar la fuente original | URL verificada según acceso; volver a AI Labs e Inicio. Sin instancia hasta completar registro |
 | Ficha de investigación | `/investigacion/{identificador-confirmado}/` | Pregunta/método/alcance del trabajo | Consultar el original | Fuente primaria verificada; volver a Investigación e Inicio. Sin instancia ficticia |
 
 **Anclas locales PROPUESTAS:** usar identificadores estables derivados de IDs editoriales (por ejemplo, el ID de EM6 como ancla del formulario). No son rutas nuevas ni copy público. Resolver enlaces semánticos de E2 a Inicio/I3, Comunidad/C3, Formación/F4 y Empresas/EM5/EM6; aplicar la misma convención a enlaces desde otra página. No convertir las anclas documentales de E2 en slugs públicos automáticamente.
 
 **Enlaces externos:** conservar los cuatro Luma canónicos de §7; fuentes/accesos de futuros registros requieren verificación. No importar parámetros de invitación/seguimiento, reuniones privadas o tokens editoriales como URL. WhatsApp usará solo la invitación real que aporte el responsable. Abrir en misma pestaña es una recomendación sencilla; si desarrollo elige otra pestaña, comunicarlo accesiblemente y proteger la navegación externa. No es requisito abrir todo externo en pestaña nueva. Usar `<a>` para navegación y botones para acciones; no `href="#"`, URLs de ejemplo o manejadores vacíos para aparentar disponibilidad.
 
-## 3. Matriz de implementación de las 52 secciones
+## 3. Matriz de implementación de las 47 secciones
 
 **Regla de lectura:** el encabezado de cada tabla fija la página/tipo para todas sus filas. La columna «Fuente» lleva exactamente al bloque E2 que aporta copy, datos y notas; E1 §4.3 es la base de orden. Títulos H2/H1 presentes se conservan literalmente; los títulos de modelos C se preparan, pero no aparecen solos sin registros. «H1 página» remite al H1 de §4, no añade otro. Todos los patrones de presentación son **PROPUESTOS**, no wireframes ni una biblioteca nueva. Priorizar composición HTML/Astro y primitives de Starwind UI; no un componente por ID ni un motor universal de secciones.
 
@@ -125,16 +124,17 @@ Naturaleza: estático = copy; estructurado = atributos comparables; repetible = 
 | F6 | Orientar necesidad de equipo | H2 Formación a partir de lo que necesita tu equipo | [F6][e2-f6] | Estático | Posibilidad personalizada evaluable | Texto/enlace | Navegar | Empresas EM5 | No promete condiciones de programa | A; DEP-10 |
 | F5 | Siguiente paso fiel al estado | H2 Sigue aprendiendo en comunidad | [F5][e2-f5] | Estático | Estado sin convocatorias y CTA | Continuidad integrada | Navegar | Comunidad; Empresas EM5 | Sin espera/avisos o CTA a raíz Formación | A; DEP-08 si cambia oferta |
 
-### Empresas · 6 secciones
+### Empresas · 5 secciones
 
-| ID | Propósito | Título público / nivel | Fuente E2 | Naturaleza | Datos necesarios | Presentación sugerida | Interacción | Destinos | Visibilidad | Estado / dependencia |
-|---|---|---|---|---|---|---|---|---|---|---|
-| EM1 | Relevancia institucional | H1 página | [EM1][e2-em1] | Estático | Identidad/campos/trayectoria | Apertura | Navegar | Equipo | No proveedor exclusivo de capacitación | A; DEP-10 |
-| EM2 | Situar necesidad en cuatro campos | H2 Cuatro campos para situar las necesidades de tu organización | [EM2][e2-em2] | Estructurado | Cuatro ámbitos/límites | Cuatro descriptores | Lectura | No servicios o páginas nuevas | Cuatro campos en orden aprobado | A |
-| EM3 | Acreditar trayectoria | H2 Trayectoria que se construye reuniendo a las personas | [EM3][e2-em3] | Histórico/estructurado | Hitos H00–H04, papeles y cifras colectivas | Evidencia con atribución junto a cada dato | Navegar | Comunidad C3 | Sin claims de implementación empresarial | B; DEP-09 logos/materiales |
-| EM4 | Orientar a Labs | H2 AI Labs: una mirada al trabajo temprano | [EM4][e2-em4] | Estático | Explicación Labs | Texto/acción | Explorar AI Labs | AI Labs | Sin inventario duplicado | A; DEP-10 |
-| EM5 | Recibir interés en formación potencial | H2 Formación en IA para las necesidades de tu equipo | [EM5][e2-em5] | Estático + interacción condicional | Copy, líneas, selección comercial | Texto/CTA hacia EM6 | Preseleccionar comercial, editable | EM6; Formación contextual | Copy sí; CTA operativo solo con formulario habilitado | D; DEP-02/03 |
-| EM6 | Diferenciar relaciones y consultar | H2 Conversemos sobre lo que tienes en mente | [EM6][e2-em6] | Formulario/estructurado/condicional | Dos caminos; ocho campos y mensajes §9 | Dos opciones y un formulario | Preselección/manual, validación, envío/estados | Mismo formulario, canal aún pendiente | Caminos informativos; captación solo tras privacidad/recepción reales | D; DEP-02/03 |
+**E222-EM · 23/11/2026.** La [fuente editorial E2](../../content/entregables-cliente/02-contenido-web/contenido-web.md#página-empresas) sustituye el recorrido de seis bloques solo para esta página.
+
+| ID | Implementación | Destinos |
+|---|---|---|
+| [EM1][e2-em1] | Hero inmersivo, alineado a la izquierda | EM6 sin preselección, EM2 |
+| [EM2][e2-em2] | Dos cards ilustradas, no verticales | EM6 institucional o comercial |
+| [EM3][e2-em3] | Respaldo editorial, sin cifras duplicadas | `/#I4` |
+| [EM4][e2-em4] | Tres cards del patrón I5 | AI Labs, EM6 comercial desde la card EM5, Investigación |
+| [EM6][e2-em6] | Un formulario y cinco campos obligatorios | Envío retenido hasta validar la activación |
 
 ### Comunidad · 5 secciones
 
@@ -153,17 +153,8 @@ Naturaleza: estático = copy; estructurado = atributos comparables; repetible = 
 | B1 | Explicar Labs | H1 página | [B1][e2-b1] | Estático | Función/experimentación | Apertura | Sin salto a lista vacía | B3 solo si hay registros | Institucional aun sin iniciativas | A |
 | B2 | Relacionar campos e iniciativas | H2 La pregunta detrás de cada iniciativa | [B2][e2-b2] | Estático | Funciones y vínculos conceptuales | Contexto/enlace | Navegar | Inicio I3 | Sin objetos o relaciones inventadas | A |
 | B3 | Presentar iniciativas reales | H2 condicional Qué se está explorando y en qué estado | [B3][e2-b3] | Listado repetible | Modelo iniciativa §5 | Resumen con atributos/recurso | Abrir solo destino confirmado | Recurso/ficha existente; sin ficha Labs nueva | Cero HTML de listado/heading vacío sin registros publicables | C; DEP-05 |
-| B4 | Diferenciar colecciones | H2 Del recurso a su fuente | [B4][e2-b4] | Estático/estructurado | Dos descriptores/enlaces | Dos rutas informativas | Navegar | Productos; Investigación | Páginas institucionales aun sin corpus | A |
+| B4 | Diferenciar colecciones | H2 Del recurso a su fuente | [B4][e2-b4] | Estático/estructurado | Contexto de productos y enlace | Directorio AI Labs e Investigación | Navegar | Investigación | Información institucional aun sin corpus | A |
 | B5 | Conectar comunidad | H2 Conecta con la comunidad | [B5][e2-b5] | Estático | Copy/enlace | Continuidad | Navegar | Comunidad | No acceso a proyectos/vacantes | A |
-
-### Productos · 4 secciones
-
-| ID | Propósito | Título público / nivel | Fuente E2 | Naturaleza | Datos necesarios | Presentación sugerida | Interacción | Destinos | Visibilidad | Estado / dependencia |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DP1 | Definir cobertura/criterios | H1 página corregido | [DP1][e2-dp1] | Estático | IA integrada/construcción y procedencias | Apertura con criterios | Lectura | Contexto de colección | Visible sin entradas; no catálogo lleno implícito | A |
-| DP2 | Encontrar por criterios | H2 condicional Encuentra recursos según lo que necesitas | [DP2][e2-dp2] | Estructurado/interacción condicional | Corpus, atributos y soporte | Criterios; controles solo útiles y soportados | Filtrar solo tras decisión técnica | DP3, sin páginas por faceta | Sin filtros u opciones vacías; no instrucciones ficticias | C; DEP-06/11 |
-| DP3 | Elegir producto | H2 condicional Conoce cada producto antes de elegir | [DP3][e2-dp3] | Listado repetible | Resumen derivado de producto completo | Entradas comparables | Abrir ficha por nombre | Ficha de producto real | Solo registros publicables; ningún listado vacío | C; DEP-06 |
-| DP4 | Continuidad institucional | H2 La organización detrás de la colección | [DP4][e2-dp4] | Estático/condicional | Copy Inicio; postulación interna no activa | Enlace integrado | Navegar; no captación hoy | Inicio; postulación sin destino, no mostrar | Institucional sí; propuesta de producto oculta sin proceso | A; DEP-12 si se habilita |
 
 ### Investigación · 4 secciones
 
@@ -187,7 +178,7 @@ Naturaleza: estático = copy; estructurado = atributos comparables; repetible = 
 
 | ID | Propósito | Título público / nivel | Fuente E2 | Naturaleza | Datos necesarios | Presentación sugerida | Interacción | Destinos | Visibilidad | Estado / dependencia |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P1 | Identificar recurso | H1 nombre real | [P1][e2-p1] | Detalle de entidad | Nombre/resumen/fuente | Identificación/retorno | Volver | Productos | Ficha completa real, sin instancia hoy | C; DEP-06 |
+| P1 | Identificar recurso | H1 nombre real | [P1][e2-p1] | Detalle de entidad | Nombre/resumen/fuente | Identificación/retorno | Volver | AI Labs | Ficha completa real, sin instancia hoy | C; DEP-06 |
 | P2 | Evaluar utilidad/límites | H2 modelo Para qué sirve y qué conviene tener en cuenta | [P2][e2-p2] | Detalle narrativo | Necesidad/público/contexto/límites | Explicación proporcional | Lectura | Fuentes pertinentes | Datos requeridos según recurso | C; DEP-06 |
 | P3 | Explicar papel IA | H2 modelo Qué papel tiene la inteligencia artificial | [P3][e2-p3] | Atributos de entidad | Área/tipo/IA con fuente | Atributos y explicación | Lectura | Sin páginas de categoría | IA integrada/construcción diferenciadas | C; DEP-06 |
 | P5 | Atribuir creación/procedencia | H2 modelo Quién lo creó y cómo se relaciona con AI PlayGrounds | [P5][e2-p5] | Atributos/relaciones | Creador/original/relación; Labs separado | Atribución junto al objeto | Abrir referencia si existe | Fuente; vínculo acreditado | Nunca asumir propiedad o aval | C; DEP-06/04 |
@@ -220,10 +211,9 @@ La tabla siguiente especifica la primera versión implementable en entorno de de
 |---|---|---|---|---|
 | Inicio | Presentar/orientar a nuevos visitantes; `/` | H1 «Aprendemos, investigamos y construimos con IA. En comunidad.»; I1 → I2 → I3 → I4 → I5 → I8 | Cuatro verticales en orden; tres selecciones I4 ya redactadas; rutas de §2 | No duplicar roster ni inventario Labs; I4 preserva cifras/roles y original Claude; el cierre dirige a Comunidad y Empresas, no exclusivamente Academy |
 | Formación | Evaluar dos enfoques de aprendizaje; `/formacion/` | H1 «AI Academy: aprender a integrar IA y a desarrollar con ella»; F1 → F3 → F4 → F6 → F5 | Comparación por tarea; bootcamp 2025 y estado sin programas públicos vigentes; futuros registros en F4, cero actuales | No enlaces de matrícula/espera/aviso, no CTA a su propia raíz; F6/F5 llegan a Empresas EM5; requisitos/condiciones futuros no heredados del bootcamp |
-| Empresas | Contexto institucional/comercial para organizaciones; `/empresas/` | H1 «Conectemos tu organización con el trabajo en IA»; EM1 → EM2 → EM3 → EM4 → EM5 → EM6 | Cuatro campos; cuatro hitos; dos caminos y un formulario (§9) | Construir texto y contrato del formulario, no activar sin DEP-02/03; EM4 solo explicación + Labs; no servicios técnicos inferidos de eventos |
+| Empresas | Contexto institucional/comercial para organizaciones; `/empresas/` | H1 «Conecta tu organización con nuevas oportunidades en IA.»; EM1 → EM2 → EM3 → EM4 → EM6 | Dos caminos, respaldo enlazado, tres iniciativas y un formulario (§9) | No activar sin DEP-02/03; EM5 es un ancla de EM4; no inferir servicios de los eventos |
 | Comunidad | Participación general e historia; `/comunidad/` | H1 «La IA nos reúne. La comunidad está abierta.»; C1 → C3 → C4 → C6 → C7 | Cuatro Luma y otros hitos C3; WhatsApp reutilizado desde C1/C6; ningún futuro actual | Separar pasado/futuro sin encabezado futuro vacío; sin admisión general o reclutamiento; microcopy que presupone enlace activo solo cuando DEP-01 se resuelva |
 | AI Labs | Contextualizar iniciativas tempranas; `/ai-labs/` | H1 «AI Labs: las ideas en su etapa temprana»; B1 → B2 → B3 condicional → B4 → B5 | Modelo de iniciativas sin entradas; navegación Inicio I3, colecciones y Comunidad | B1/B2/B4/B5 permanecen; B3/heading/listado no se imprimen vacíos; nada de incubación, acceso a proyectos o fichas de iniciativas |
-| Productos | Explicar/evaluar recursos; `/productos/` | H1 final «Explora productos y herramientas de IA»; DP1 → DP2 condicional → DP3 condicional → DP4 | Criterios institucionales sí; productos/filtros cero; Inicio en DP4 | Sin fichas/listas/filtros vacíos o postulación no operativa; future cards y fichas reutilizan mismo registro; SEO title/meta description de E2 sin cambio |
 | Investigación | Explicar descubrimiento de originales; `/investigacion/` | H1 final «Investigaciones y trabajos relacionados con IA»; DI1 → DI2 condicional → DI3 condicional → DI4 | Explicación y enlace Inicio; cero originales/filtros actuales | No herramientas bibliográficas como trabajos, guía APA o revisión científica inferida; no postulación activa. Metadata de E2 sin cambio |
 | Equipo | Identificar estructura y personas; `/equipo/` | H1 «Las personas que impulsan AI PlayGrounds»; E1 → E2 → E3 condicionada por permisos → E4 | Roster lógico 15 con roles múltiples; datos autorizados progresivos | Preparar los 15 registros internos, publicar solo autorizados; no perfiles independientes, bios/fotos vacías o duplicación de Jhonatan; estructura colectiva no se omite por falta de fotos |
 
@@ -242,7 +232,7 @@ La tabla siguiente especifica la primera versión implementable en entorno de de
 
 **APROBADO:** campos/relaciones editoriales de E2 y EST §5/§14, contenido versionado en Git, Markdown/JSON y Content Collections (T0). **PROPUESTO:** siete modelos lógicos; páginas institucionales y cinco familias repetibles más personas. No se exige una colección por tabla pequeña: cuatro verticales y dos líneas pueden ser datos compartidos; hitos históricos pueden ser proyecciones/referencias a eventos o datos institucionales. El bootcamp se registra una sola vez como antecedente, sin duplicarlo como programa vigente.
 
-**Registro canónico compartido:** el Bootcamp Gen AI Fundamentals de 2025 debe tener un único registro canónico de contenido. Comunidad, Formación, Empresas e Inicio deben reutilizar sus datos mediante referencias o proyecciones de ese mismo registro; no generar registros independientes que dupliquen fechas, cifras, organizadores o información histórica. El modelo técnico concreto se decidirá durante desarrollo, pero debe garantizar una única fuente de verdad para los datos del bootcamp. Aplicar este principio también a otros eventos y entidades reutilizados en varias páginas.
+**Registro canónico compartido:** el Bootcamp Gen AI Fundamentals de 2025 debe tener un único registro canónico de contenido. Comunidad, Formación e Inicio deben reutilizar sus datos mediante referencias o proyecciones de ese mismo registro; no generar registros independientes que dupliquen fechas, cifras, organizadores o información histórica. El modelo técnico concreto se decidirá durante desarrollo, pero debe garantizar una única fuente de verdad para los datos del bootcamp. Aplicar este principio también a otros eventos y entidades reutilizados en varias páginas.
 
 | Modelo lógico | Representación PROPUESTA | Fuente editorial | Estado de inventario / rutas |
 |---|---|---|---|
@@ -278,13 +268,13 @@ Los nombres de claves y enums técnicos siguientes son **PROPUESTOS**; represent
 
 | Campo | Tipo | Condición / relación |
 |---|---|---|
-| `pageKey`, `route` | string / ruta local | R; una de las ocho páginas; ruta técnica validada según §2 |
+| `pageKey`, `route` | string / ruta local | R; una de las siete páginas; ruta técnica validada según §2 |
 | `seoTitle`, `metaDescription`, `h1` | strings | R; literales de cabecera E2; no generar desde keyword principal |
 | `sectionIds` | lista ordenada de IDs | R; exactamente los de la página en §3; preservar saltos, no renumerar |
 | Copy por sección | Markdown específico de página | R donde existe copy; separar encabezados/cuerpo/acciones de notas documentales |
 | Referencias a entidades | listas de IDs y relación de selección | C en I4, C3, EM3, listados, programas y equipo; evitar duplicar entidad al resumirla |
 | Acciones | etiqueta + destino semántico + condición | C; resolver destino desde rutas/estado, sin placeholders públicos |
-| Datos comunes | objetos/listas JSON | R para cuatro verticales y dos líneas; nombre canónico, descriptor contextual por página y orden. Mismo campo técnico no fuerza copy idéntico en Inicio/Empresas |
+| Datos comunes | objetos/listas JSON | R para cuatro verticales y dos líneas; nombre canónico, descriptor contextual por página y orden. Empresas no reproduce las verticales |
 | Canales/estado operativo | URL opcional + disponibilidad confirmada | C; WhatsApp ausente = no enlace; formulario no habilitado = no captación. No flags que inventen programas/eventos |
 
 Fuente: E2 cabeceras/I3/F3/EM2 y EST §§5–8. Markdown puede organizar bloques específicos sin convertir `sectionIds` en un renderizador genérico de cualquier página.
@@ -357,7 +347,7 @@ Presentación en B3, no página de iniciativa. Cero registros ahora. Fuente: E2 
 | `usageUrl`, `price`, restricciones | URL / objeto / texto | C según existencia y relevancia; precio material y destino verificados antes de anunciar acceso |
 | Metadata de ficha | SEO title/meta description/H1 | R para ruta publicable, según esquema E2; nombre real, no keyword automática |
 
-DP3 deriva nombre, utilidad/público, IA, creador/procedencia, estado/acceso y destino del mismo registro que P1–P9. Ningún objeto necesita duplicarse por vertical, pertenencia a Labs o alias. Fuente: E2 DP3, P1–P9 y condiciones del modelo P9.
+El directorio de AI Labs deriva nombre, utilidad/público, IA, creador/procedencia, estado/acceso y destino del mismo registro que P1–P9. Ningún objeto necesita duplicarse por vertical, pertenencia a Labs o alias. Fuente: E2 B3, P1–P9 y condiciones del modelo P9.
 
 ### 5.8 Investigaciones y trabajos originales
 
@@ -392,21 +382,23 @@ Fuente: E2 E3, EST roster. No exponer gobierno, remuneraciones o acuerdos intern
 
 **APROBADO · E2 apertura, notas por sección, cierre y EST §15:**
 
-- Ocho páginas institucionales conservan explicaciones y estructura. Listados, filtros, detalles y CTA dependientes de registros solo se muestran con datos suficientes, originales y permisos pertinentes. No renderizar su heading aislado o un contenedor vacío para conservar visualmente «52 secciones».
-- AI Labs: sin entradas elegibles, B1/B2/B4/B5 mantienen copy; B3 conserva modelo pero no produce listado vacío. Productos: DP1 y continuidad institucional DP4 permanecen; DP2/DP3 no producen controles/listado sin corpus. Investigación aplica la misma regla a DI1/DI4 frente a DI2/DI3. Conservar todas las funciones en la implementación/modelo, no eliminarlas de la arquitectura.
+- Siete páginas institucionales conservan explicaciones y estructura. Listados, filtros, detalles y CTA dependientes de registros solo se muestran con datos suficientes, originales y permisos pertinentes. No renderizar su heading aislado o un contenedor vacío.
+- AI Labs: sin entradas elegibles, B1/B2/B4/B5 mantienen copy; B3 conserva modelos de iniciativas y productos pero no produce listado vacío. Investigación aplica la misma regla a DI1/DI4 frente a DI2/DI3.
 - No mostrar «contenido pendiente», tokens, skeletons permanentes, registros demo, «próximamente» o placeholders editoriales. La ausencia deliberada de inventario no se soluciona inventándolo. Tampoco se promete una colección llena.
 - No crear fichas o enlaces de objetos no identificados. Si hay entradas retenidas o incompletas, no contarlas como publicadas ni incluirlas en sitemap, búsquedas, JSON cliente o datos estructurados. Retener la instancia, no bloquear las explicaciones institucionales del sitio.
 - No publicar eventos futuros sin confirmación; fechas pasadas/periodos históricos no son convocatorias actuales. No cursos actuales, matrícula, certificados, modalidad o listas de espera inferidos de 2025.
 - No atribuir producto/trabajo externo a AI PlayGrounds ni convertir un host, sede, enlace o logo en relación de organización/autoría/cliente. Conservar fuente y alcance cerca de la cifra o claim, incluso si un fragmento se lee aislado.
 - No transformar coorganización de hackathons en evidencia de software empresarial, implementación de IA, consultoría financiera, clientes o resultados económicos. Formación personalizada es una conversación evaluable de AI Academy, no oferta cerrada.
 - No duplicar personas; no publicar datos/materiales personales sin autorización pertinente. Material opcional ausente se omite, sin completar bios con IA ni buscar fotografías por iniciativa propia.
-- C7 no tiene captación interna; DP4/DI4 no tienen postulación activa. Aprobación editorial no activa procesos inexistentes ni significa permiso general de publicación.
+- C7 no tiene captación interna; las propuestas de productos y DI4 no tienen postulación activa. Aprobación editorial no activa procesos inexistentes ni significa permiso general de publicación.
 
 **PROPUESTO · filtro técnico de visibilidad:** obtener primero registros elegibles, luego proyectar resúmenes y, finalmente, calcular opciones de exploración útiles. La plantilla consume esa proyección, no todos los campos internos. Si el conjunto es cero, no renderizar listado/filtros/heading de resultados; mantener explicación/navegación institucional. No cambiar autoría, fechas o permisos desde la UI.
 
 Si después se implementan filtros con un corpus real, la elección de controles, combinación, orden y mensajes de resultados requiere decisión técnica/contenido (§12 DEP-11). No se ha aprobado un buscador, un comparador, un ranking, paginación o copy de «sin resultados». No introducir esos estados por la sola existencia de un esquema. Mantener los datos suficientes para incorporarlos sin reescribir entidades.
 
 ## 7. Comunidad y eventos
+
+> El [calendario sincronizado de Comunidad](community-events.md) sustituye los cuatro registros manuales y la distribución de esta sección histórica. Para el copy y las anclas vigentes, usar la matriz E2 actualizada. Se mantiene la distinción entre participar en el grupo y formar parte del equipo.
 
 ### 7.1 Acceso general y equipo interno
 
@@ -448,78 +440,13 @@ Actualmente no hay cursos/programas públicos vigentes ni convocatorias activas.
 
 Preparar `programs` y su presentación dentro de F4, sin crear páginas de programa ni lista vacía. Un futuro programa requiere campos de §5.5 y aprobación de estado; antes de una nueva inscripción revisar F4/F5/metadatos que afirman ausencia de convocatorias. No añadir waitlist, avisos o próximas fechas. No completar catálogo ahora.
 
-La formación personalizada para organizaciones se explora desde perfiles, necesidades y objetivos del equipo. F6/F5 apuntan a Empresas EM5; **«Consultar formación para mi equipo»** allí conduce al único formulario EM6 con **Oportunidad comercial**. No formulario adicional de Academy ni formación bajo AI Labs. Temarios, docentes, disponibilidad, precios, certificados, resultados, modalidades y plazos se evalúan por propuesta; no prometerlos desde el frontend.
+La formación personalizada para organizaciones se explora desde perfiles, necesidades y objetivos del equipo. F6/F5 apuntan a Empresas EM5; **«Consultar formación»** en la card EM5 conduce al único formulario EM6 con **Oportunidad comercial**. No formulario adicional de Academy ni formación bajo AI Labs. Temarios, docentes, disponibilidad, precios, certificados, resultados, modalidades y plazos se evalúan por propuesta; no prometerlos desde el frontend.
 
 ## 9. Empresas y formulario único
 
-### 9.1 Alcance y navegación
+La revisión E222-EM mantiene un destino `#EM6`: Conversemos no modifica el tipo; Proponer una alianza selecciona institucional; Plantear una necesidad y Consultar formación seleccionan comercial. Enlaces nativos con mejora progresiva; no se borra ningún dato al cambiar de CTA. `#EM5` se conserva como ancla de la card de AI Academy, incluida en EM4.
 
-**APROBADO · E2 EM1–EM6:** seis secciones de §3; organización → cuatro ámbitos → experiencia → Labs → Academy para equipos → conversación. EM3 acredita organización/coorganización de actividades y formación, no ejecución técnica empresarial. EM4 debe usar **«Explorar AI Labs»** hacia Labs, sin clonar su inventario.
-
-En EM6 distinguir visual y semánticamente los caminos siguientes, sin decidir un layout preciso:
-
-| Camino / origen | CTA literal | Tipo inicial en el mismo formulario |
-|---|---|---|
-| Alianzas institucionales (EM6) | Proponer una alianza | Alianza institucional |
-| Oportunidades comerciales (EM6) | Cuéntanos tu necesidad | Oportunidad comercial |
-| Formación personalizada AI Academy (EM5) | Consultar formación para mi equipo | Oportunidad comercial |
-
-El primer camino incluye universidades, instituciones, comunidades/organizaciones para actividades, encuentros e iniciativas compartidas. El segundo incluye necesidades de IA y posibles colaboraciones comerciales, proyectos o formación evaluables. Usar el copy de E2 EM6; no presentar la consulta como aceptación, contratación, cotización automática o compromiso de ejecución. No prometer tiempo de respuesta, agenda o reunión.
-
-**Comportamiento aprobado:** tres CTA, un solo formulario en Empresas; selección visible y siempre modificable. Preseleccionar según origen cuando sea posible. Si no se soporta preselección, dejar selección manual obligatoria; no suponer comercial sin elección del visitante. Cambio posterior prevalece al enviar. Llegada directa al formulario debe permitir elegir tipo; no depender de una URL de campaña. No crear páginas, formularios o sistemas separados para alianzas/comercial/formación.
-
-**PROPUESTO:** ancla de EM6 y mejora progresiva mínima para actualizar el control desde los CTA; foco perceptible al llegar sin perder contexto. Evitar query params como sustituto de la verdad del campo. No se exige React: solo considerar una isla si la interacción real lo justifica dentro del stack. Probar teclado y navegador sin mejora JavaScript: al menos navegación/elección manual deben funcionar; nunca enviar por el mero clic de un CTA de navegación.
-
-### 9.2 Contenido exacto y campos
-
-Fuente normativa para todas las etiquetas/ayudas/mensajes: [E2 EM6][e2-em6]. Se reproduce el microcopy mínimo aquí porque determina el contrato funcional, no para crear otra versión editable.
-
-- **Título:** Cuéntanos tu propuesta o necesidad
-- **Descripción:** Comparte el contexto de tu organización y lo que te gustaría conversar con AI PlayGrounds. No necesitas preparar un brief técnico.
-- **Instrucción:** Los campos marcados con * son obligatorios.
-- **Botón:** Enviar consulta
-
-| Etiqueta aprobada | Tipo de entrada | Obligación | Ayuda / validación |
-|---|---|---|---|
-| Tipo de consulta * | Selección única | Sí | Opciones exactas Alianza institucional / Oportunidad comercial; estado inicial sin valor: Selecciona el tipo de consulta |
-| Nombre y apellido * | Texto | Sí | No restringir a ASCII ni imponer cantidad fija de palabras |
-| Organización o empresa * | Texto | Sí | Sin placeholder obligatorio o identificador fiscal |
-| Cargo o función (opcional) | Texto | No | Vacío válido; no bloquea envío |
-| Correo electrónico * | Email | Sí | Ejemplo de formato nombre@organizacion.com; no exigir dominio corporativo |
-| País (opcional) | Selector o texto estructurado | No | Si selector: Selecciona un país; sin país preasignado. Modo de control técnico por decidir |
-| Cuéntanos qué tienes en mente * | Área de texto | Sí | Ayuda persistente: Puedes contarnos tu propuesta, una necesidad de tu equipo o el contexto que quieres evaluar. Sin mínimo arbitrario o brief técnico |
-| Consentimiento de privacidad | Casilla | Solo cuando legalmente necesaria | Texto/obligatoriedad condicionados a revisión legal y política aplicable; no casilla premarcada |
-
-No añadir presupuesto, teléfono, tamaño, RUC, empleados, adjuntos o agenda como requisitos. Validar vacío y formato por separado; controles opcionales no generan error por ausencia. Límites técnicos de tamaño y protección se decidirán después de documentar la necesidad; no imponer requisitos editoriales nuevos por conveniencia.
-
-### 9.3 Estados, mensajes y criterios funcionales
-
-| Estado | Mensaje literal E2 | Criterio de implementación |
-|---|---|---|
-| Tipo ausente | Selecciona el tipo de consulta. | Error junto al control, elección corregible |
-| Nombre vacío | Escribe tu nombre y apellido. | No deducir nombre incompleto por una sola palabra |
-| Organización vacía | Indica tu organización o empresa. | Corregir campo, no pedir RUC |
-| Correo vacío | Escribe tu correo electrónico. | Distinto de formato inválido |
-| Correo inválido | Revisa el formato de tu correo electrónico. | Permitir corrección sin borrar otros campos |
-| Contexto vacío | Cuéntanos brevemente qué tienes en mente. | No exigir un brief o extensión arbitraria |
-| Consentimiento requerido ausente | Para enviar, acepta el tratamiento de datos indicado en la política de privacidad. | Solo si obligación/texto legal/destino están validados |
-| Resumen de errores | Revisa los campos señalados para enviar tu consulta. | Identificar controles, enlaces/foco a errores y ayudas asociadas |
-| Recepción confirmada | Hemos recibido tu consulta. Gracias por compartir el contexto de tu organización. | Solo tras confirmación real de recepción del canal; no por clic, temporizador, validación cliente o respuesta técnica no concluyente |
-| Error recuperable o recepción incierta | No pudimos confirmar la recepción de tu consulta. Inténtalo de nuevo. | Permitir reintento; no afirmar que se guardaron datos o que nadie recibió nada si no puede saberse |
-
-**Criterios aprobados:** éxito no equivale a contratación; error no inventa almacenamiento; no plazos. **PROPUESTO técnico:** estado de envío en curso perceptible y prevención de envíos accidentales repetidos; texto adicional de progreso, estrategia de reintento/idempotencia y criterios de respuesta del canal por resolver en desarrollo sin cambiar mensajes de E2. No mostrar éxito de prueba en producción. No escoger un backend, endpoint, proveedor de email o protocolo de recepción en este handoff.
-
-Validación accesible: etiquetas persistentes, relación ayuda/error con control, obligatoriedad expuesta, resumen de errores anunciado y enfocable, señal de error no solo color, estado final anunciado sin ocultar el formulario prematuramente. Usar componentes Starwind pertinentes cuando existan y HTML nativo; no se presupone nombre/API de componente o integración aún no instalada.
-
-### 9.4 Privacidad, activación y límite del canal
-
-PENDIENTE: política aplicable, responsable/tratamiento real y URL válida; cuándo es legalmente necesaria la casilla; revisión del texto condicionado de E2; mecanismo de envío/recepción y pruebas. **No inventar ruta `/privacidad/`, página legal, servicio, jurisdicción, duración de conservación o automatizaciones.** La ubicación legal se decidirá, sin ampliar silenciosamente las ocho páginas editoriales.
-
-Texto condicionado E2: «Antes de enviar, revisa la política de privacidad». Casilla condicionada: «He leído la política de privacidad y acepto el tratamiento de mis datos en los términos que allí se indican». Vincular «política de privacidad» al documento real cuando exista, no al token `POLITICA_PRIVACIDAD_PENDIENTE`. No afirmar tratamiento implementado antes de resolverlo.
-
-Se pueden construir y probar estructura/mensajes en entorno privado posteriormente autorizado. Sin privacidad/canal verificados, no activar envío ni publicar aceptación legal o un CTA que aparente captación operativa. **PROPUESTO:** mantener los dos caminos como información y omitir controles de captación en una eventual versión pública incompleta; requiere validar el lanzamiento, no borrar EM6 del contrato. No sustituir con correo, WhatsApp empresarial, booking o formulario de terceros no aprobados.
-
-No CRM, distribución interna, notificaciones, almacenamiento de consultas en Git o base de datos inferida del stack. El proceso de desarrollo deberá resolver seguridad/abuso/validación del canal con la decisión legal y operativa pertinente; WAF/Workers no prueban por sí solos recepción, protección suficiente o autorización de tratamientos. §12 DEP-02/03 bloquea solo captación, no todo el contenido institucional.
+El formulario solicita tipo, nombre completo, organización, correo y descripción. Cualquier aviso o consentimiento legal depende de la validación pendiente. La interfaz no confirma recepciones sin respuesta aceptada y conserva los datos ante error. Véase [arquitectura técnica §10](technical-architecture.md#10-integraciones-y-flujos-de-datos) para configuración, analítica y verificación del buzón.
 
 ## 10. Equipo y autorizaciones
 
@@ -560,7 +487,7 @@ Fuentes: E1 §4.2, E2 cabeceras/notas transversales, EST §§8.1–8.10/14/15, R
 | Inicio / Equipo | N01; Inicio contextualiza N05/N06/N08/N10 | Identidad y campos, no guía genérica de IA o captación de empleos |
 | Comunidad | N02 | Actividad real y acceso claro, no volumen de proyectos como demanda de incorporación |
 | Formación | N11 y facetas N06/N07 | Diferenciar integración/asistencia, estado actual y condiciones; no carrera universitaria |
-| Empresas | N12, contexto de cuatro campos | Relación institucional/comercial y evidencia, no catálogo de implementación inventado |
+| Empresas | N12, contexto de colaboración | Relación institucional/comercial y evidencia, no catálogo de implementación inventado |
 | AI Labs | N03, faceta institucional | Iniciativas/estado; no tutorial de gestión ni laboratorio físico inferido |
 | Productos / ficha | N04; N09 y campos según objeto | Utilidad/procedencia/acceso; herramienta para investigar no trabajo científico |
 | Investigación / ficha | N13; N08 según original | Pregunta/enfoque/autor/límites/fuente; no guía APA o autoría propia automática |
@@ -602,13 +529,13 @@ Los responsables siguientes son **roles de resolución**, no asignaciones person
 | DEP-03 | Bloquea funcionalidad / decisión técnica | Canal/envío/recepción del formulario PENDIENTES | Un formulario, selección, validaciones, estados preparados sin envío real | Envío/éxito hasta canal autorizado, recepción comprobada y errores/reintentos probados; sin backend supuesto | Desarrollo + responsable operativo, durante desarrollo autorizado |
 | DEP-04 | Bloquea dato/entrada personal | Autorizaciones de nombre/rol/material PENDIENTES cuando correspondan | Roster interno 15, estructura y modelo | Solo unidad/campo no autorizado en E3 o atribuciones; no la página institucional completa | Coordinación + persona, antes de publicar dato |
 | DEP-05 | Dato aún no aportado | Inventario Labs no confirmado | B1/B2/B4/B5 y modelo B3 | B3/recursos de iniciativas hasta registro real completo, vínculo/estado/permisos | Responsable de iniciativa/curación, por ingreso |
-| DEP-06 | Dato aún no aportado / entrada específica | Productos/originales/licencias/acceso sin registros | DP1/DP4 y modelos de listado/ficha | DP3/ficha/acción por producto hasta campos R y fuente/permiso; no llenar con herramientas de Luma automáticamente | Curación/creador, por ingreso |
+| DEP-06 | Dato aún no aportado / entrada específica | Productos/originales/licencias/acceso sin registros | AI Labs y modelos de listado/ficha | Ficha/acción por producto hasta campos R y fuente/permiso; no llenar con herramientas de Luma automáticamente | Curación/creador, por ingreso |
 | DEP-07 | Dato aún no aportado / entrada específica | Investigaciones/originales sin registros | DI1/DI4 y modelos | DI3/ficha por trabajo hasta original, autoría, método/situación de resultados y permisos | Curación/autores, por ingreso |
 | DEP-08 | Datos deliberadamente inexistentes hoy | Sin próximos eventos ni programas públicos vigentes | Historia C3/F4 y modelos futuros | Solo convocatorias nuevas hasta confirmación/condiciones/destino; no bloqueo de salida institucional | Comunidad/Academy, al decidir nueva actividad/oferta |
 | DEP-09 | Materiales opcionales | Fotos/bios/enlaces/portadas/logos/recursos gráficos no aportados/autorizados | Texto/atributos autorizados sin campos visuales vacíos | Material particular, no sección por simetría; permiso, procedencia y alt antes de incorporarlo | Fuente del material + contenido, por incorporación |
 | DEP-10 | Decisión técnica | Rutas finales/origen canónico/configuración Astro/Workers/CI/seguridad sin especificación detallada | Mapa editorial, schemas/plantillas y navegación de destino | Despliegue público, canonical absoluto y verificaciones de infraestructura hasta valores/configuración aprobados | Desarrollo + propietario/SEO, antes de lanzamiento |
 | DEP-11 | Decisión técnica dependiente de corpus | Filtros/valores/soporte no definidos | Campos comparables, sin controles vacíos | Interacciones de exploración hasta datos útiles/soporte/copy de estados pertinentes; no nueva página por filtro | Desarrollo + curación, con corpus real |
-| DEP-12 | Funcionalidad no habilitada | Proponer productos/trabajos sin proceso/canal confirmado | Continuidad institucional DP4/DI4 | Captación de propuestas, no listados ni navegación; requiere nueva confirmación operativa | Propietario/curación, si se habilita |
+| DEP-12 | Funcionalidad no habilitada | Proponer productos/trabajos sin proceso/canal confirmado | AI Labs y continuidad institucional DI4 | Captación de propuestas, no listados ni navegación; requiere nueva confirmación operativa | Propietario/curación, si se habilita |
 | DEP-13 | Estado de publicación | Aprobación editorial sí; autorización de publicación no | Desarrollo privado solo cuando se autorice aparte; QA de contenido | Lanzamiento público hasta autorización y revisión de funciones/datos aún retenidos | Responsable del proyecto, antes de publicar |
 
 **Resuelto, no pedir de nuevo:** tratamiento de colecciones sin entradas (EST §15/E221-C), dos H1 finales, cuatro verticales, 15 identidades y PR, comunidad abierta/equipo cerrado, formulario único/dos tipos y formación personalizada potencial. No reabrir Research/SEO/B2/E1 para completar inventarios o elegir colores/componentes.
@@ -620,7 +547,7 @@ Este checklist es para el futuro agente y la revisión humana. Las casillas no e
 ### 13.1 En desarrollo local/entorno privado autorizado
 
 - [ ] Ocho páginas base y dos plantillas de ficha, con las rutas editoriales de §2 o equivalencia técnica registrada. Cero páginas extra de eventos, verticales, programas, integrantes o iniciativas.
-- [ ] Registro de los 52 IDs y su orden por página coincide con §3/E1/E2. Las secciones condicionales no renderizadas sin datos están cubiertas en modelo/pruebas, no eliminadas o contadas como contenido público terminado.
+- [ ] Registro de las 47 secciones y su orden por página coincide con §3/E2 vigente. EM5 se conserva como ancla de card; las secciones condicionales sin datos no se cuentan como contenido público terminado.
 - [ ] Copy de E2, H1 y metadatos fieles; últimas correcciones de Productos/Investigación presentes. Diferenciar notas internas y texto visible, sin tokens, estados A–E o referencias de trabajo como copy público.
 - [ ] Navegación global, enlaces contextuales a I3/C3/F4/EM5/EM6, retornos de fichas y destinos externos resuelven correctamente; no autolink vacío a Formación o enlace a ficha inexistente.
 - [ ] Las cuatro verticales mantienen su orden/nombres y no se convierten en cursos/servicios; Academy/Labs/comunidad conservan funciones distintas.
@@ -630,11 +557,11 @@ Este checklist es para el futuro agente y la revisión humana. Las casillas no e
 - [ ] Colecciones sin entradas conservan explicación, sin listados/filtros/heading de resultados vacíos, cards demo, placeholders, fichas o sitemap de objetos inventados.
 - [ ] Con un registro real aprobado disponible, el resumen y detalle proceden de una sola entidad; relaciones opcionales ausentes se omiten, no se infieren. No se debe inventar un registro para esta entrega o para publicación de pruebas.
 - [ ] Acción WhatsApp definida con etiqueta exacta, sin formulario general o fake href; ausencia de URL bloquea activación y copy dependiente, no todo el contenido comunitario.
-- [ ] EM6 tiene exactamente un formulario para ambos caminos y formación; los tres CTA usan tipo correcto y modificable. Llegada directa/fallback manual permiten elegir. Cambiar tipo no crea otro formulario.
+- [ ] EM6 tiene exactamente un formulario y cuatro entradas; los CTA con preselección asignan el tipo previsto y «Conversemos» mantiene el valor existente. Llegada directa/fallback manual permiten elegir.
 - [ ] Cinco campos siempre obligatorios (tipo, nombre, organización, correo, contexto); cargo/país opcionales; consentimiento solo bajo condición legal. No campos adicionales exigidos.
 - [ ] Validaciones distinguen vacío/formato, preservan contexto al corregir y usan mensajes E2; éxito/error no se disparan por clic o timer. Hasta existir canal, no se confunde prueba privada de UI con recepción real.
 - [ ] Equipo lógico de 15 personas con PER02 una sola vez y dos responsabilidades; Appu Public Relations, Edhú Nuñez/Kevin Huaman exactos; sin datos/materiales no autorizados o bios inventadas.
-- [ ] Ninguna captación de equipo interno; DP4/DI4 no muestran postulaciones sin proceso.
+- [ ] Ninguna captación de equipo interno; AI Labs y DI4 no muestran postulaciones sin proceso.
 - [ ] Contenido/navegación/formulario operables por teclado y lector de pantalla, foco visible, ayudas/errores asociados, encabezados coherentes, imágenes con alt pertinente. Verificaciones manuales y automáticas disponibles registradas, no certificación por usar componentes.
 - [ ] Responsive en móvil/escritorio y zoom/reflow; no texto, comparación o acción esencial recortados. Lucide no sustituye labels; no interacción dependiente solo de hover/color.
 - [ ] Astro + TypeScript strict + Tailwind CSS 4 + Starwind UI + Lucide; React Islands solo con necesidad documentada. No motor universal, CMS, base de datos o servicios añadidos sin aprobación.
@@ -666,8 +593,7 @@ src/
     empresas.astro
     comunidad.astro
     ai-labs.astro
-    productos/index.astro
-    productos/[slug].astro                 # Solo genera instancias reales elegibles
+    # Ficha de producto: ruta pendiente de definición; solo instancias reales elegibles
     investigacion/index.astro
     investigacion/[slug].astro             # Solo genera instancias reales elegibles
     equipo.astro
@@ -749,12 +675,11 @@ No se ejecutaron build, pruebas de frontend o despliegue porque solo se ha cread
 [e2-f4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#f4--oferta-y-condiciones-actuales
 [e2-f6]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#f6--formación-para-equipos
 [e2-f5]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#f5--estado-y-siguiente-paso
-[e2-em1]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em1--ai-playgrounds-para-organizaciones
-[e2-em2]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em2--cuatro-verticales-y-ámbitos-de-aplicación
-[e2-em3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em3--capacidades-y-experiencia-acreditadas
-[e2-em4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em4--productos-iniciativas-y-oportunidades
-[e2-em5]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em5--ai-academy-para-equipos
-[e2-em6]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em6--conversemos-sobre-tu-contexto
+[e2-em1]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em1--hero-inmersivo
+[e2-em2]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em2--oportunidades-de-colaboración
+[e2-em3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em3--respaldo-institucional
+[e2-em4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em4--iniciativas
+[e2-em6]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#em6--contacto
 [e2-c1]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#c1--propósito-y-participación
 [e2-c3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#c3--actividades-y-encuentros
 [e2-c4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#c4--vías-y-condiciones-de-participación
@@ -765,10 +690,6 @@ No se ejecutaron build, pruebas de frontend o despliegue porque solo se ha cread
 [e2-b3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#b3--iniciativas-y-productos-tempranos
 [e2-b4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#b4--productos-e-investigación
 [e2-b5]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#b5--participación-y-continuidad
-[e2-dp1]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#dp1--universo-y-criterios
-[e2-dp2]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#dp2--exploración
-[e2-dp3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#dp3--productos-de-la-colección
-[e2-dp4]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#dp4--conoce-ai-playgrounds-y-aporta-un-producto
 [e2-di1]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#di1--universo-y-tipos
 [e2-di2]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#di2--exploración
 [e2-di3]: ../../content/entregables-cliente/02-contenido-web/contenido-web.md#di3--trabajos-de-la-colección

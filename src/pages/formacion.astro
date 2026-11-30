@@ -1,0 +1,292 @@
+---
+import { ArrowDown } from '@lucide/astro';
+import { academyImages } from '../assets/academy';
+import AcademyMotif from '../components/site/AcademyMotif.astro';
+import ClosingCTA from '../components/site/ClosingCTA.astro';
+import EditorialMotion from '../components/site/EditorialMotion.astro';
+import FormCTA from '../components/site/FormCTA.astro';
+import AcademyWaitlistForm from '../components/site/AcademyWaitlistForm.astro';
+import RollingValue from '../components/site/RollingValue.astro';
+import ImmersiveCard from '../components/site/ImmersiveCard.astro';
+import ImmersiveHero from '../components/site/ImmersiveHero.astro';
+import InformationalCard from '../components/site/InformationalCard.astro';
+import Section from '../components/site/Section.astro';
+import SectionHeading from '../components/site/SectionHeading.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import TextLink from '../components/site/TextLink.astro';
+import Button from '../components/ui/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formats, lines, pillars } from '../data/academy';
+
+const metrics = [
+  ['300+', 'inscritos'],
+  ['16', 'speakers'],
+  ['6', 'semanas'],
+];
+---
+
+<BaseLayout
+  title="AI Academy: formación en IA para desarrollar software | AI PlayGrounds"
+  description="Conoce Software with AI y AI Engineering, las dos líneas formativas de AI Academy. No hay convocatorias abiertas."
+  bodyClass="academy"
+  editorial
+>
+  <SiteHeader immersive />
+  <main id="contenido" tabindex="-1">
+    <ImmersiveHero
+      id="F1"
+      image={academyImages.hero}
+      composition="open-sky"
+      position="center"
+      imageSizes="(max-width: 40rem) 1024px, (max-width: 74rem) 1200px, 100vw"
+      title="Amplía lo que eres capaz de construir con IA."
+      description="Desarrolla capacidades para crear software con IA e integrarla en tus aplicaciones con criterio y autonomía."
+    >
+      <Button
+        href="#F3"
+        variant="primary"
+        iconMotion="down"
+        data-surface-motion
+      >
+        Explorar enfoques <ArrowDown aria-hidden="true" />
+      </Button>
+    </ImmersiveHero>
+
+    <Section id="F2" class="academy-section" aria-labelledby="approach-title">
+      <div class="section-intro" data-reveal="ink">
+        <SectionHeading id="approach-title">
+          Construye con IA. Entiende lo que construyes.
+        </SectionHeading>
+        <p>
+          Aprender con IA va más allá de utilizar herramientas. Buscamos que
+          desarrolles capacidades que puedas aplicar a distintos proyectos,
+          problemas y tecnologías.
+        </p>
+      </div>
+      <ul class="info-grid" role="list" data-scene-group>
+        {pillars.map(({ title, description, icon }) => (
+          <li>
+            <InformationalCard {title} {description}>
+              <AcademyMotif slot="icon" name={icon} />
+            </InformationalCard>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section
+      id="F3"
+      class="academy-section lines"
+      tabindex="-1"
+      aria-labelledby="lines-title"
+    >
+      <div class="section-intro" data-reveal="ink">
+        <SectionHeading id="lines-title">
+          Dos formas de construir con IA
+        </SectionHeading>
+        <p>
+          Explora nuestras dos líneas de aprendizaje según lo que quieras
+          desarrollar y las capacidades que quieras adquirir.
+        </p>
+      </div>
+      <ul class="line-grid" role="list" data-scene-group>
+        {lines.map((line) => (
+          <li>
+            <ImmersiveCard {...line} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section
+      id="F4"
+      class="academy-section formats"
+      aria-labelledby="formats-title"
+    >
+      <div class="section-intro" data-reveal="ink">
+        <SectionHeading id="formats-title">
+          Diferentes maneras de aprender y construir
+        </SectionHeading>
+        <p>
+          Experiencias de aprendizaje adaptadas a distintos objetivos y niveles
+          de profundidad.
+        </p>
+      </div>
+      <ul class="info-grid" role="list" data-scene-group>
+        {formats.map(({ title, description, icon, tone }) => (
+          <li>
+            <InformationalCard {title} {description} {tone} layout="inline">
+              <AcademyMotif slot="icon" name={icon} />
+            </InformationalCard>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section
+      id="F5"
+      class="academy-section history"
+      aria-labelledby="history-title"
+    >
+      <div class="section-intro" data-reveal="ink">
+        <SectionHeading id="history-title">
+          Aprendemos construyendo en comunidad
+        </SectionHeading>
+        <p>
+          Nuestra experiencia creando espacios de aprendizaje práctico es el
+          punto de partida de AI Academy.
+        </p>
+      </div>
+      <article class="bootcamp">
+        <div class="bootcamp-copy">
+          <p class="edition">Edición finalizada</p>
+          <h3>Bootcamp Gen AI Fundamentals</h3>
+          <p>
+            Una experiencia de formación práctica con especialistas de Perú,
+            Colombia y Estados Unidos.
+          </p>
+          <TextLink href="/comunidad/#C3">Conoce nuestra trayectoria</TextLink>
+        </div>
+        <ul class="metrics" role="list" data-scene="metrics">
+          {metrics.map(([value, label]) => (
+            <li data-motion-rule>
+              <strong>
+                <RollingValue {value} density="display" />
+              </strong>{' '}
+              {label}
+            </li>
+          ))}
+        </ul>
+      </article>
+    </Section>
+
+    <ClosingCTA
+      id="F6"
+      title="Desarrolla las capacidades de tu equipo en IA"
+      paragraphs={[
+        'Exploremos una propuesta de formación adaptada a los perfiles, necesidades y desafíos de tu organización.',
+      ]}
+      illustration={academyImages.team}
+      buttons={[
+        {
+          label: 'Explorar formación para equipos',
+          href: '/empresas/#EM5',
+          variant: 'primary',
+        },
+      ]}
+    />
+
+    <FormCTA
+      id="F7"
+      headingId="waitlist-title"
+      title="Lo próximo que construyas empieza aquí."
+      description="Registra tu interés en AI Academy y recibe información sobre futuras convocatorias en nuestras líneas formativas."
+      illustration={academyImages.waitlist}
+    >
+      <AcademyWaitlistForm />
+    </FormCTA>
+  </main>
+  <SiteFooter />
+  <EditorialMotion />
+</BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(body.academy)) {
+      scroll-behavior: smooth;
+    }
+  }
+  #F3 {
+    scroll-margin-top: 0.5rem;
+  }
+  .academy-section {
+    padding-block: clamp(2.75rem, 5.25vw, 5.25rem);
+  }
+  .section-intro p {
+    max-width: 63ch;
+    margin-top: var(--space-control);
+    color: var(--secondary-text);
+  }
+  .info-grid,
+  .line-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.45vw, 1.25rem);
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+  }
+  .line-grid > li {
+    display: grid;
+    min-width: 0;
+  }
+  .lines {
+    padding-top: 0;
+  }
+  .lines .section-intro {
+    text-align: center;
+  }
+  .lines .section-intro p {
+    margin-inline: auto;
+  }
+  .formats {
+    padding-top: 0;
+  }
+  .history {
+    padding-top: 0;
+  }
+  .bootcamp {
+    display: grid;
+    gap: clamp(1.35rem, 4vw, 3rem);
+    align-items: center;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .bootcamp h3 {
+    margin-block: var(--space-related);
+  }
+  .bootcamp-copy p {
+    max-width: 46ch;
+    color: var(--secondary-text);
+  }
+  .bootcamp-copy .edition {
+    font-size: var(--type-label);
+    font-weight: var(--weight-heading);
+    color: var(--editorial-sand-ink);
+  }
+  .bootcamp-copy :global(.text-link) {
+    margin-top: var(--space-related);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    color: var(--secondary-text);
+  }
+  .metrics li {
+    display: grid;
+    align-content: start;
+    padding-inline: clamp(0.3rem, 2vw, 1.35rem);
+    border-inline-start: var(--stroke-default) solid var(--line);
+    text-align: center;
+  }
+  .metrics li:last-child {
+    border-inline-end: var(--stroke-default) solid var(--line);
+  }
+  .metrics strong {
+    color: var(--foreground);
+    font: var(--weight-heading)
+      clamp(1.6rem, 0.95rem + 4vw, 4.25rem)/var(--leading-display)
+      var(--font-heading);
+    letter-spacing: -0.04em; /* design-exception: Ajuste óptico del título en la composición de la Academia. */
+  }
+  @media (min-width: 48rem) {
+    .line-grid,
+    .bootcamp {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 44rem) {
+    .info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

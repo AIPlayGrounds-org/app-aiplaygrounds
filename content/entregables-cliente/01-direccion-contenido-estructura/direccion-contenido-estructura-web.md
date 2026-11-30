@@ -1,7 +1,9 @@
 # Dirección de Contenido y Estructura Web — Versión revisada
 
 **Proyecto / mercado / idioma:** AI PlayGrounds · Latinoamérica · español inicial.
-**Alcance contratado:** sitio multipágina, ocho páginas base y dos tipos de ficha. Se conservan nombres y accesos aprobados.
+**Actualización posterior de arquitectura:** por decisión del usuario, el sitio tiene siete páginas principales. AI Labs es el directorio de productos y Productos deja de ser una página independiente; Investigación y los dos tipos de ficha se conservan. Esta decisión sustituye las referencias del snapshot siguiente a ocho páginas y a Productos como acceso independiente. La ruta de una futura ficha de producto está pendiente.
+
+**Alcance histórico del snapshot:** sitio multipágina, ocho páginas base y dos tipos de ficha.
 **Versión / fecha / estado:** v2.2 · 05/11/2026 · **APROBADO por autorización humana Prompt4/4 (E122)**. Aprobación de dirección,52 secciones,recorridos y condiciones; no confirma inventarios,ofertas,canales,materiales o permisos pendientes. Snapshot vinculante para E2,no contenido listo para publicar.
 
 ## 1. Qué entendimos
@@ -162,6 +164,8 @@ Las dos acciones finales quedan condicionadas a canales, reglas y atención real
 Modalidad, convocatoria, docentes, precios y certificados no se recuperan como actuales desde v1. Las dudas se responden en los bloques pertinentes, sin una FAQ obligatoria.
 
 #### Empresas
+
+> **Nota de vigencia · E222-EM · 23/11/2026:** este apartado conserva la estructura del corte E1 v2.2 para trazabilidad. El responsable autorizó posteriormente las cinco secciones y el recorrido de colaboración de [E2 · Empresas](../02-contenido-web/contenido-web.md#página-empresas). Las referencias a los seis bloques en este corte no son instrucciones de implementación.
 
 **Función:** ayudar a las organizaciones a comprender dónde concentra su trabajo AI PlayGrounds, examinar evidencia y evaluar una posible relación institucional o comercial. La formación es una posibilidad, no el marco exclusivo.
 

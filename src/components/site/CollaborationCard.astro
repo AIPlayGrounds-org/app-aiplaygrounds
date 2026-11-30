@@ -1,0 +1,126 @@
+---
+import Card from '../ui/Card.astro';
+import GeoEditorialArt from './GeoEditorialArt.astro';
+import TextLink from './TextLink.astro';
+import SceneMotion from './SceneMotion.astro';
+
+interface Props {
+  id?: string;
+  title: string;
+  description: string;
+  tone: 'grove' | 'sand';
+  href: string;
+  label: string;
+  ctaId: string;
+  inquiryType: 'institutional' | 'commercial';
+}
+const { id, title, description, tone, href, label, ctaId, inquiryType } =
+  Astro.props;
+---
+
+<div {id} data-scene="lift" class="collaboration-scene">
+  <Card
+    as="article"
+    surface="inherit"
+    density="none"
+    edge="none"
+    interaction="single-link"
+    class:list={['collaboration', tone]}
+    data-scene-card
+  >
+    <GeoEditorialArt
+      variant={inquiryType === 'institutional' ? 'bridge' : 'development'}
+      id={ctaId}
+      class="art"
+    />
+    <div class="copy">
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <TextLink
+        {href}
+        data-cta={ctaId}
+        data-inquiry-type={inquiryType}
+        data-card-link
+      >
+        {label}
+      </TextLink>
+    </div>
+  </Card>
+</div>
+<SceneMotion />
+
+<style>
+  .collaboration {
+    container-type: inline-size;
+    height: 100%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: var(--stroke-default) solid var(--card-edge);
+    border-radius: var(--radius-large);
+    min-block-size: 19rem;
+    padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: clamp(var(--space-card), 2.5vw, calc(var(--space-unit) * 8));
+    background: var(--editorial-surface);
+  }
+  .grove {
+    background: color-mix(
+      in srgb,
+      var(--editorial-grove) 42%,
+      var(--editorial-card)
+    );
+  }
+  .sand {
+    background: var(--editorial-surface);
+  }
+  .art {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 78%;
+    height: 65%;
+    pointer-events: none;
+    transform-origin: bottom right;
+  }
+  .copy {
+    isolation: isolate;
+    max-width: min(61%, 28ch);
+  }
+  h3 {
+    font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem);
+    text-wrap: pretty;
+  }
+  p {
+    color: var(--secondary-text);
+    margin-block: var(--space-related) var(--space-control);
+  }
+  @container (min-width: 30rem) {
+    .art {
+      /* Taller art clears the text once the card has enough room beside it. */
+      height: 80%;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 59.99rem) {
+    .art {
+      width: min(78%, 34rem);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .collaboration {
+      min-block-size: 0;
+      padding-block-end: clamp(6.5rem, 28vw, 11rem);
+    }
+    .copy {
+      max-width: 35ch;
+    }
+    .art {
+      width: min(96%, 30rem);
+      height: 57%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art {
+      scale: calc(1 + var(--surface-motion, 0) * var(--motion-media-zoom));
+      transition: scale var(--duration-media) var(--editorial-ease-out);
+    }
+  }
+</style>

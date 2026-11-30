@@ -1,0 +1,11 @@
+<script>
+  import { allowMotion } from '../../motion/preferences';
+
+  if (allowMotion()) {
+    void import('../../motion/reveal')
+      .then(({ observeReveals }) => observeReveals(document))
+      .catch(() => {
+        /* The editorial content is already visible. */
+      });
+  }
+</script>

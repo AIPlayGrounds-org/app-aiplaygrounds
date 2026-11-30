@@ -1,0 +1,109 @@
+.motion-feedback-card {
+  align-items: start;
+  gap: var(--space-control);
+}
+.motion-reduce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-related);
+  margin-block-start: var(--space-control);
+}
+.motion-preview {
+  min-height: 8rem;
+  overflow: clip;
+}
+.motion-tiles,
+[data-motion-scroll-target] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control);
+}
+.motion-tiles[data-grid] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(4rem, 100%), 1fr));
+}
+.motion-tile {
+  display: grid;
+  min-height: 3.5rem;
+  min-width: 3.5rem;
+  place-items: center;
+  background: var(--surface-contrast);
+  color: var(--foreground);
+  border: var(--stroke-default) solid var(--line);
+  border-radius: var(--radius-small);
+  font-family: var(--font-mono);
+}
+.motion-track {
+  display: flex;
+  align-items: center;
+  min-height: 6rem;
+  border-block-end: var(--stroke-default) solid var(--line);
+}
+.motion-track .motion-tile {
+  touch-action: pan-y;
+}
+.motion-scroll {
+  max-height: 12rem;
+  overflow: auto;
+  padding: var(--space-control);
+  border: var(--stroke-default) solid var(--line);
+}
+.motion-scroll > p {
+  min-height: 8rem;
+}
+.motion-scroll > p:last-child {
+  padding-block-start: calc(var(--space-unit) * 8);
+}
+[data-motion-scroll-target] {
+  min-height: 9rem;
+}
+.motion-scroll[data-horizontal] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack);
+}
+.motion-scroll[data-horizontal] > p,
+.motion-scroll[data-horizontal] > [data-motion-scroll-target] {
+  min-width: 85%;
+  flex: none;
+}
+[data-motion-scroll-progress] {
+  width: 100%;
+  margin-block-start: var(--space-related);
+}
+[data-svg-mode] {
+  min-height: 5rem;
+}
+[data-svg-mode] > svg {
+  max-height: 15rem;
+}
+.motion-controls input:not([type='checkbox']),
+.motion-controls select {
+  display: block;
+  width: 8rem;
+  max-width: 100%;
+  min-height: 2.25rem;
+  border: var(--stroke-default) solid var(--input);
+  border-radius: var(--radius-small);
+  padding-inline: var(--space-related);
+  background: var(--background);
+}
+.motion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-related);
+}
+.motion-controls label[hidden] {
+  display: none;
+}
+.motion-controls [data-motion-status]:empty {
+  display: none;
+}
+[data-motion-playground][data-simulate-reduce] *,
+[data-motion-playground][data-simulate-reduce] *::before,
+[data-motion-playground][data-simulate-reduce] *::after {
+  animation: none !important;
+  transition: none !important;
+  translate: none !important;
+  scale: none !important;
+}

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { controlSizes } from './options';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'size'> {
+  size?: (typeof controlSizes)[number];
+  native?: boolean;
+}
+const sizes = {
+  sm: 'ds-checkbox-sm',
+  md: 'ds-checkbox-md',
+  lg: 'ds-checkbox-lg',
+};
+const { size = 'md', native, class: className, ...rest } = Astro.props;
+---
+
+<input
+  {...rest}
+  type="checkbox"
+  class:list={[
+    !native && ['ds-checkbox', 'ui-checkbox', sizes[size]],
+    className,
+  ]}
+/>
+
+<style>
+  @layer utilities {
+    .ui-checkbox:not(:checked, :indeterminate, :disabled) {
+      border-color: var(--input);
+    }
+  }
+</style>

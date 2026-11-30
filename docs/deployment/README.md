@@ -1,0 +1,65 @@
+# Deployment y recuperación
+
+## Estado real
+
+El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El despliegue
+actual es manual: versión `4fd4fa22-5f88-48ca-83f2-67e9306f1560`, registrada
+como formularios deshabilitados. No se ha establecido su correspondencia con
+un commit. Workers Builds y previews privadas todavía no están configurados.
+No publicar automáticamente hasta reconciliar las variables remotas y
+verificar el primer PR. Access y las previews privadas están en standby y no
+bloquean la integración; no se crearán previews públicas.
+
+Flujo previsto: rama temporal → PR → GitHub Actions `quality`
+→ squash a `main` → Workers Builds → Worker y dominio existentes. No hay
+staging. GitHub Actions no despliega. `quality` ejecuta `npm run ci:check` con
+Node de `.nvmrc`; el comando incluye lint, formato, Astro, tipos del Worker,
+contenido, Design System, tests con mocks, build, dry-run y auditoría de salida.
+El dry-run no verifica configuración remota.
+
+## Configuración pendiente de Workers Builds
+
+Conectar el repositorio y el Worker existentes, raíz `/`, rama de producción
+`main`, Node 24.22.2 y dependencias reproducibles. Configurar el build para
+ejecutar las validaciones obligatorias antes de desplegar; `ci:check` ya incluye
+`npm run build`. Usar Wrangler local y reconciliar primero rutas, bindings,
+límites y variables remotas. `wrangler deploy --keep-vars` conserva variables
+administradas remotamente; verificar colisiones y valores efectivos antes del
+primer despliegue. Los secretos existentes se conservan en despliegues normales,
+pero comprobar nombres y configuración sin imprimir valores. No conectar con
+un trigger que despliegue el `main` antiguo.
+
+El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
+integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo no
+forma parte del build ni del sitemap.
+
+Workers Previews (`wrangler preview`, no Version URLs) requieren configuración
+`previews` aislada, build con flags públicos falsos, sin secretos ni recursos
+productivos y protección Access antes de publicar. No activar previews públicas
+provisionalmente. Ver [Access](access.md) y [variables](variables.md).
+
+## Recuperación
+
+1. Identifica cuenta y Worker: `npx wrangler whoami` y
+   `npx wrangler deployments list`. Guarda la versión estable identificada.
+2. Revisa `npx wrangler rollback --help` y ejecuta el rollback de esa versión
+   únicamente ante un incidente. Puede restaurar configuración anterior;
+   comprueba flags, secretos, rutas y protección Access después del cambio.
+3. Revierte el cambio en Git mediante un PR (`git revert <commit>`); no uses
+   force push. Detén o corrige el trigger de Builds antes de que vuelva a
+   publicar el commit defectuoso.
+4. Verifica dominio, privacidad, assets, endpoints de disponibilidad y Access.
+   Para una emergencia de formularios desactiva los tres flags runtime en
+   Cloudflare y verifica respuestas 503; después fija los tres flags públicos y
+   runtime en `false` en la configuración fuente y despliega por PR. Un cambio
+   remoto de variables puede crear un deployment; comprueba siempre la versión.
+
+## Versiones
+
+Mantén `CHANGELOG.md`; elige MAJOR para incompatibilidades, MINOR para funciones
+y PATCH para correcciones. Tras validar el commit y deployment, crea un tag
+anotado (`git tag -a vX.Y.Z -m "vX.Y.Z"`), súbelo (`git push origin vX.Y.Z`)
+y publica `gh release create vX.Y.Z --notes-file <notas>`. Registra commit y
+versión de Cloudflare en las notas. Si procede una candidata, usa
+`v1.0.0-rc.1` y `--prerelease`; no declares `v1.0.0` mientras falten los
+requisitos legales y validación real de formularios.

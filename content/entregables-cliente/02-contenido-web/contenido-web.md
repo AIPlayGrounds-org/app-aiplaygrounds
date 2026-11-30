@@ -1,12 +1,14 @@
 # Contenido Web — Versión Final
 
 **Proyecto:** AI PlayGrounds · sitio multipágina · Latinoamérica · español.
-**Versión / fecha / estado:** v2.1 · 05/11/2026 · **APROBADO EDITORIALMENTE. No completamente publicable.** Aprobación humana mediante «Cierre editorial de E2 v2.1», después de aplicar los dos H1 y la decisión de colecciones sin entradas. No autoriza publicación o desarrollo ni completa los inventarios ausentes.
-**Base aprobada:** E1 v2.2, aprobado mediante Prompt4/4 el 05/11/2026: ocho páginas, dos tipos de ficha y 52 secciones. Las nuevas precisiones operativas fueron aprobadas en el feedback de esta revisión; no modifican el snapshot anterior ni aprueban automáticamente el copy.
+**Revisión localizada de heroes de acceso:** 25/11/2026 · H1 y descripciones aprobados para E1, B1, DI1 y C1; metadescripciones sincronizadas y C1 sin acciones. No cambia el estado de publicación. Se aplican los [criterios editoriales para heroes de acceso](../../internal/03-estrategia/estrategia-contenido.md#criterios-editoriales-para-heroes-de-acceso).
+**Revisión localizada E222-EM:** v2.2 · 23/11/2026 · Empresas autorizada por el responsable; sin autorización de publicación. En ese corte, las demás páginas conservaron su copy aprobado en v2.1.
+**Versión / fecha / estado de la base:** v2.1 · 05/11/2026 · **APROBADO EDITORIALMENTE. No completamente publicable.** Aprobación humana mediante «Cierre editorial de E2 v2.1», después de aplicar los dos H1 y la decisión de colecciones sin entradas. No autoriza publicación o desarrollo ni completa los inventarios ausentes.
+**Base histórica:** E1 v2.2 aprobado el 05/11/2026. La decisión posterior del usuario sustituye su arquitectura de ocho páginas: AI Labs es el directorio de productos y el sitio tiene siete páginas principales y dos tipos de ficha.
 
 ## Vista de conjunto
 
-La organización y su comunidad abren el recorrido. Las cuatro verticales explican los campos de trabajo; AI Academy presenta la formación y AI Labs, la experimentación e iniciativas tempranas. Productos e Investigación conservan funciones y procedencias diferentes. El tono es cercano y participativo, con explicaciones técnicas en español y condiciones junto a cada acción.
+La organización y su comunidad abren el recorrido. Las cuatro verticales explican los campos de trabajo; AI Academy presenta la formación y AI Labs es el directorio de productos. Investigación conserva su función y procedencias diferenciadas. El tono es cercano y participativo, con explicaciones técnicas en español y condiciones junto a cada acción.
 
 ### Cómo leer la revisión
 
@@ -20,17 +22,19 @@ La aprobación editorial comprende el contenido y los modelos preparados. Las ca
 
 Los rótulos de sección, estados, instrucciones, alternativas y tablas bajo **no publicable** pertenecen a este documento de trabajo. No se copian al website. Los párrafos bajo **Copy propuesto** son los textos a revisar; las condiciones necesarias para el visitante permanecen dentro de ellos cuando corresponde.
 
-Se conservan las 52 secciones aprobadas. Los identificadores permiten comprobar correspondencia, no son títulos públicos. Los subtítulos dentro de una sección no añaden secciones a la arquitectura. Las tablas representan contenido, no componentes visuales.
+Se conservan los identificadores editoriales; hay 47 secciones tras integrar EM5 en EM4. EM5 sigue disponible como ancla de la card AI Academy. Los identificadores permiten comprobar correspondencia, no son títulos públicos. Los subtítulos dentro de una sección no añaden secciones a la arquitectura. Las tablas representan contenido, no componentes visuales.
 
 ### Navegación y destinos
 
-**Textos de navegación:** Formación · Empresas · Comunidad · AI Labs · Productos · Investigación · Equipo. La marca AI PlayGrounds lleva a Inicio. No se fija aquí el orden visual del menú.
+**Textos de navegación:** Formación · Empresas · Comunidad · AI Labs · Investigación · Equipo. La marca AI PlayGrounds lleva a Inicio. No se fija aquí el orden visual del menú.
 
-Los destinos internos se nombran por página; las rutas son propuestas editoriales, no URLs implementadas. Luma conserva sus originales públicos canónicos. WhatsApp es el canal general confirmado, con enlace exacto pendiente. Empresas incluye un único formulario especificado para desarrollo, no implementado. Ningún placeholder debe convertirse en enlace público.
+**Pie de página global:** debajo de la descripción institucional, en todas las páginas: «© 2026 Fundación AI PlayGrounds. Todos los derechos reservados.»
+
+Los destinos internos se nombran por página; las rutas son propuestas editoriales, no URLs implementadas. Luma conserva sus originales públicos canónicos. WhatsApp es el canal general confirmado, con enlace exacto pendiente. Empresas incluye un único formulario implementado con envío deshabilitado hasta validar su activación. Ningún placeholder debe convertirse en enlace público.
 
 **Fuentes de esta revisión:** E1 v2.2 e internos vigentes; datos de la presentación institucional de octubre de 2026 proporcionados y confirmados por el responsable (no se encontró ni inspeccionó su HTML); cuatro páginas Luma consultadas el 05/11/2026 y contrastadas con sus fechas estructuradas. Las condiciones actuales de comunidad, formación y contacto proceden de la decisión humana de esta revisión.
 
-**Decisión editorial aprobada para colecciones sin entradas:** AI Labs, Productos e Investigación conservarán sus explicaciones institucionales y estructuras aprobadas. Mientras no existan entradas reales, no mostrar listados vacíos, filtros sin opciones, fichas ficticias o placeholders editoriales al visitante; no inventar productos, iniciativas ni investigaciones. Los modelos quedan preparados para contenido futuro. No modifica E1 ni autoriza implementación o publicación.
+**Decisión editorial para colecciones sin entradas:** AI Labs e Investigación conservarán sus explicaciones y modelos. Mientras no existan entradas reales, no mostrar listados vacíos, filtros sin opciones, fichas ficticias o placeholders editoriales al visitante; no inventar productos, iniciativas ni investigaciones.
 
 ## Página: Inicio
 
@@ -38,8 +42,8 @@ Los destinos internos se nombran por página; las rutas son propuestas editorial
 **Estado de página:** copy institucional e histórico para revisión. **Correspondencia E1:** 6/6 secciones. **UI:** no aportada; extensión y tratamiento visual se ajustarán después sin perder información.
 
 **SEO title:** AI PlayGrounds | Inteligencia artificial en comunidad
-**Meta description:** Desde Lima, conectamos personas y conocimiento en inteligencia artificial. Encuentros, formación y cuatro campos para aprender, investigar y construir.
-**H1:** Aprendemos, investigamos y construimos con IA. En comunidad.
+**Meta description:** AI PlayGrounds es una organización enfocada en inteligencia artificial e impulsada por su comunidad. Conoce sus verticales de trabajo, actividades e iniciativas.
+**H1:** Aprendemos, investigamos, experimentamos y construimos con IA.
 
 ### I1 · Presentación institucional
 
@@ -47,9 +51,7 @@ Los destinos internos se nombran por página; las rutas son propuestas editorial
 
 **Copy propuesto:**
 
-AI PlayGrounds es una organización enfocada en inteligencia artificial e impulsada por su comunidad. Nacimos en Lima en enero de 2025 para conectar personas y conocimiento alrededor de la IA.
-
-Compartimos lo que aprendemos y abrimos espacio para investigar, experimentar y construir.
+AI PlayGrounds es una organización enfocada en inteligencia artificial, impulsada por su comunidad.
 
 **CTA principal:** Ir a la comunidad → Comunidad.
 **Enlace secundario:** Explorar AI Labs → AI Labs. Navegación informativa, sin acceso a un proyecto implícito.
@@ -57,24 +59,22 @@ Compartimos lo que aprendemos y abrimos espacio para investigar, experimentar y 
 ### I2 · Propósito y comunidad
 
 **Estado:** A
-**H2:** Aprender también es encontrarnos
+**H2:** El conocimiento crece cuando se comparte
 
 **Copy propuesto:**
 
-Una pregunta sobre un modelo, una herramienta nueva o una idea que merece ponerse a prueba: la IA nos da motivos para reunirnos y compartir conocimiento.
-
-Los encuentros, workshops y experiencias formativas son parte de ese trabajo colectivo. La comunidad conecta a las personas; el equipo sostiene la organización y sus cuatro campos de trabajo.
+La comunidad comparte conocimiento, hace preguntas y participa en las actividades que impulsan nuestro trabajo. El equipo sostiene la organización y sus cuatro verticales de trabajo.
 
 **Enlaces contextuales:** Actividades de la comunidad → Comunidad, Actividades y encuentros; Nuestro equipo → Equipo.
 
 ### I3 · Cuatro verticales
 
 **Estado:** A
-**H2:** Cuatro campos, preguntas diferentes
+**H2:** Cuatro verticales, preguntas diferentes
 
 **Copy propuesto:**
 
-Nuestros campos de trabajo van de los modelos y sus métodos a las aplicaciones en software, ciencia y finanzas.
+Nuestros verticales de trabajo van de los modelos y sus métodos a las aplicaciones en software, ciencia y finanzas.
 
 #### AI Foundations
 
@@ -82,7 +82,7 @@ Cómo funcionan los modelos y métodos de inteligencia artificial, cómo evaluar
 
 #### AI for Software
 
-Inteligencia artificial aplicada al diseño, la construcción, las pruebas y la mejora del software. El proceso de desarrollo y el criterio para trabajar con IA están en el centro.
+IA aplicada al diseño, la construcción, las pruebas y la mejora del software. El proceso de desarrollo y el criterio para trabajar con IA están en el centro.
 
 #### AI for Science
 
@@ -103,13 +103,27 @@ Aplicaciones de inteligencia artificial a problemas y procesos financieros: su u
 
 Desde 2025 hemos organizado más de 30 eventos de comunidad. Esa trayectoria incluye workshops de desarrollo asistido por IA, un bootcamp y la coorganización de encuentros y hackathons.
 
-| Experiencia anterior | Qué hicimos | Continuidad |
-|---|---|---|
-| Workshop Práctico de Claude Code · abril de 2026 | Actividad presentada por AI PlayGrounds, facilitada por Jhonatan Morgan, sobre agentes de código, integraciones y revisión humana | Ver el workshop en Luma → https://luma.com/gjk5qy7b |
-| hack@latam · mayo de 2026 | Coorganizamos el evento, que reunió 56 equipos durante 36 horas | Nuestra trayectoria de encuentros → Comunidad, Actividades y encuentros |
-| Bootcamp Gen AI Fundamentals · 2025 | Organizamos una edición práctica de seis semanas, con más de 300 inscritos | El antecedente del bootcamp → Formación, Oferta y condiciones actuales |
+**Eventos organizados desde 2025:** +30 eventos de comunidad.
 
-**Nota editorial — no publicable:** H00/H01/H04 confirmados por responsable; L03 consultado. Selección histórica, no agenda vigente. Los 56 equipos corresponden al evento coorganizado. Productos y trabajos podrán incorporarse aquí solo con inventario, autoría, estado, fuente y destino reales; no se crean ejemplos para ocupar ese lugar.
+#### hack@latam
+
+Coorganizado · 1,200+ postulantes · 56 equipos · 36 h.
+
+From Hack to Pilot: Perú Demo Day. UTEC.
+
+#### IA Hackathon
+
+Coorganizado · 800+ postulantes · 22 equipos y proyectos.
+
+The Hackathon Company · Crafter Station · kebo.
+
+#### The Real AI
+
+Coorganizado · +150 participantes · 7 speakers.
+
+looper.ai · UTEC.
+
+**Nota editorial — no publicable:** La referencia visual no muestra fechas individuales para estos eventos.
 
 ### I5 · Iniciativas y oportunidades
 
@@ -120,13 +134,13 @@ Desde 2025 hemos organizado más de 30 eventos de comunidad. Esa trayectoria inc
 
 #### AI Labs · experimentación e iniciativas tempranas
 
-AI Labs da visibilidad a iniciativas y productos tempranos relacionados con nuestro trabajo: qué idea abordan, quiénes la impulsan y en qué etapa están.
+Conoce nuestros experimentos y prototipos, quiénes los impulsan y en qué etapa están.
 
 **Enlace:** Explorar AI Labs → AI Labs.
 
 #### AI Academy · aprendizaje con dos enfoques
 
-AI Academy reúne nuestras dos líneas formativas: integrar IA en aplicaciones y sistemas con AI Engineering, y desarrollar software con su apoyo en Software with AI.
+Amplía lo que puedes construir: usa IA para desarrollar software (Software with AI) o incorpórala en tus aplicaciones y comprueba cómo funciona (AI Engineering).
 
 **Enlace:** Ver las líneas de AI Academy → Formación.
 
@@ -154,62 +168,108 @@ Si la IA también te mueve a aprender y compartir, nuestra comunidad está abier
 
 ## Página: Formación
 
-**URL propuesta:** `/formacion/`. **Objetivo:** comprender AI Academy, distinguir sus líneas y decidir un siguiente paso fiel al estado real. **Audiencia:** personas interesadas en aprender con IA; ruta secundaria para organizaciones.
-**Estado de página:** líneas, antecedente y estado actual redactados; modelo de futuros programas sin entradas. **Correspondencia E1:** 5/5 secciones. **UI:** no aportada.
+**URL:** `/formacion/`. **Objetivo:** comprender AI Academy, distinguir sus líneas y decidir un siguiente paso fiel al estado real. **Audiencia:** personas que desarrollan software y quieren usar IA en su trabajo o sus proyectos; ruta secundaria para organizaciones.
+**Estado de página:** siete secciones; no hay convocatorias abiertas y el registro todavía no está habilitado.
 
-**SEO title:** AI Academy: formación en IA | AI PlayGrounds
-**Meta description:** AI Engineering y Software with AI: dos líneas de AI Academy, con el antecedente del bootcamp de 2025. Sin convocatorias públicas activas actualmente.
-**H1:** AI Academy: aprender a integrar IA y a desarrollar con ella
+**SEO title:** AI Academy: formación en IA para desarrollar software | AI PlayGrounds
+**Meta description:** Conoce Software with AI y AI Engineering, las dos líneas formativas de AI Academy. No hay convocatorias abiertas.
 
-### F1 · AI Academy y punto de partida
+### F1 · Hero inmersivo
 
-**Estado:** A
+**H1:** Amplía lo que eres capaz de construir con IA.
 
-**Copy propuesto:**
+Desarrolla capacidades para crear software con IA e integrarla en tus aplicaciones con criterio y autonomía.
 
-AI Academy es la iniciativa formativa de AI PlayGrounds. Sus dos líneas parten de tareas distintas: construir aplicaciones que integran inteligencia artificial y desarrollar software con ayuda de IA.
+**CTA:** Explorar enfoques → `#F3`.
 
-La diferencia está en el papel de la IA: dentro de lo que construyes o como apoyo para construirlo.
+### F2 · Diferencial formativo
 
-**Nota editorial — no publicable:** sin cursos o programas públicos vigentes, confirmado por responsable; no añadir inscripción o botón circular a Formación.
+**H2:** Construye con IA. Entiende lo que construyes.
 
-### F3 · Líneas de aprendizaje
+Aprender con IA va más allá de utilizar herramientas. Buscamos que desarrolles capacidades que puedas aplicar a distintos proyectos, problemas y tecnologías.
 
-**Estado:** A
-**H2:** ¿Integrar IA o desarrollar con su apoyo?
+- **Aplicación práctica:** Construye soluciones para problemas reales de tu trabajo o de tus propios proyectos.
+- **Criterio técnico:** Comprende cómo funcionan tus soluciones, evalúa sus resultados y decide qué mejorar.
+- **Autonomía:** Aplica lo aprendido a nuevos desafíos, aunque cambien las herramientas.
 
-**Copy propuesto:**
+### F3 · Líneas formativas
 
-#### AI Engineering
+**H2:** Dos formas de construir con IA
 
-Construir aplicaciones y sistemas que integran modelos o APIs de inteligencia artificial. El foco está en cómo conectar esa capacidad con una necesidad y evaluar su funcionamiento dentro de la aplicación.
+Explora nuestras dos líneas de aprendizaje según lo que quieras desarrollar y las capacidades que quieras adquirir.
 
-#### Software with AI
+**IA durante el desarrollo · Software with AI**
 
-Diseñar, construir, probar y mejorar software con apoyo de inteligencia artificial. El foco está en el proceso de desarrollo: qué tareas puede asistir la IA y qué debe revisar la persona que trabaja con ella.
+Aprende a utilizar IA para mejorar cómo desarrollas, pruebas y mantienes software, conservando el control sobre tus decisiones técnicas.
 
-| Criterio de comparación | AI Engineering | Software with AI |
-|---|---|---|
-| Tarea central | Integrar IA en aplicaciones o sistemas | Desarrollar software con apoyo de IA |
-| Papel de la IA | Forma parte de la capacidad de la aplicación | Asiste el trabajo de desarrollo |
-| Criterio humano | Definir el uso y evaluar su funcionamiento y límites | Revisar el código, probarlo y comprender las decisiones antes de incorporarlo |
+**IA dentro de la aplicación · AI Engineering**
 
-La asistencia de IA no sustituye la revisión del código ni las pruebas. Elegir una línea ayuda a situar tu interés; no supone un itinerario obligatorio entre ambas.
+Aprende a integrar capacidades de inteligencia artificial en aplicaciones y sistemas, comprendiendo su funcionamiento, evaluación y límites.
 
-**Nota editorial — no publicable:** descriptores de líneas aprobadas, no temarios de cursos disponibles, título profesional o garantía de resultado. El punto de partida técnico depende del programa: no inventar niveles universales.
+### F4 · Formatos de aprendizaje
 
-### F4 · Oferta y condiciones actuales
+**H2:** Diferentes maneras de aprender y construir
 
-**Estado:** B
-**H2:** Una experiencia formativa que empezó en 2025
+Experiencias de aprendizaje adaptadas a distintos objetivos y niveles de profundidad.
 
-**Copy propuesto:**
+- **Workshop:** Sesiones prácticas enfocadas en una tarea o desafío concreto.
+- **Full Day:** Una jornada intensiva de aprendizaje y construcción.
+- **Cursos:** Varias sesiones para desarrollar capacidades y construir soluciones por etapas.
 
-En 2025 organizamos el **Bootcamp Gen AI Fundamentals**: una edición gratuita y práctica de seis semanas, con más de 300 inscritos y 16 speakers de Perú, Colombia y Estados Unidos.
+### F5 · Trayectoria formativa
 
-Es un antecedente de nuestra trayectoria formativa. Actualmente AI Academy no tiene cursos ni programas públicos vigentes, ni convocatorias activas.
+**H2:** Aprendemos construyendo en comunidad
 
-**Modelo de futuros programas — no publicable; sin registros actuales (C):** R = requerido antes de anunciar oferta abierta; C = condicional; O = opcional autorizado. Cada programa tendrá resumen breve y detalle dentro de esta sección, sin nueva página.
+Nuestra experiencia creando espacios de aprendizaje práctico es el punto de partida de AI Academy.
+
+**Etiqueta:** Edición finalizada
+
+**H3:** Bootcamp Gen AI Fundamentals
+
+Una experiencia de formación práctica con especialistas de Perú, Colombia y Estados Unidos.
+
+**Métricas:** 300+ inscritos · 16 speakers · 6 semanas.
+
+**CTA:** Conoce nuestra trayectoria → `/comunidad/#C3`.
+
+**Nota editorial — no publicable:** H04 es fuente humana confirmada, sin URL original aportada. Inscritos no equivale a graduados o asistentes. No asignar retroactivamente el bootcamp a una línea actual ni trasladar las condiciones de esa edición a programas futuros.
+
+### F6 · Formación para equipos
+
+**H2:** Desarrolla las capacidades de tu equipo en IA
+
+Exploremos una propuesta de formación adaptada a los perfiles, necesidades y desafíos de tu organización.
+
+**CTA:** Explorar formación para equipos → `/empresas/#EM5`. Esa tarjeta lleva al formulario existente (`#EM6`) y selecciona el motivo comercial cuando el formulario está habilitado.
+
+### F7 · Lista de espera
+
+**H2:** Lo próximo que construyas empieza aquí.
+
+Registra tu interés en AI Academy y recibe información sobre futuras convocatorias en nuestras líneas formativas.
+
+| Campo | Placeholder u opciones |
+|---|---|
+| Nombre | Tu nombre |
+| Correo electrónico | Tu correo electrónico |
+| ¿Qué línea te interesa? | Software with AI; AI Engineering |
+
+**Botón:** Avisarme de próximas convocatorias (deshabilitado).
+
+**Estado visible:** No hay convocatorias abiertas y la lista de espera aún no está habilitada.
+
+### Implementación y recursos — no publicable
+
+- **F1:** `ImmersiveHero`, variante `open-sky`, con la misma altura que Inicio y Empresas. H1, descripción y CTA centrados en el cielo bajo la navegación. Usa `referencias/Academy/academy-hero-v2.png` sin modificar el original. El header global permanece visible al desplazar la página: transparente al inicio de los tres heroes y con fondo sólido al hacer scroll.
+- **F2 y F4:** cards informativas de nivel 3, con seis motivos lineales propios. Tres columnas con espacio suficiente; una en móvil. F2 apila icono y texto; F4 los alinea.
+- **F3:** cards protagonistas de nivel 1C (`ImmersiveCard`). Ilustración a sangre y panel crema inferior superpuesto. Dos columnas desde 48 rem y una por debajo; la proporción cuadrada puede ceder si el texto necesita altura. `academy-software-with-ai.webp` deriva de `Espacio de trabajo con asistente IA-1.png`; `academy-ai-engineering.webp`, de `Espacio de trabajo con diagrama de IA-2.png`. El nivel 2 sigue reservado a navegación e iniciativas; F3 no enlaza a cursos.
+- **F5:** composición editorial y métricas con separadores verticales, sin líneas horizontales alrededor del bloque ni foto hasta contar con una imagen verificable y autorizada del bootcamp. No se presenta como convocatoria.
+- **F6:** `ClosingCTA` de Inicio con la mesa compartida y pizarra, desde la esquina inferior derecha. `academy-team-training.webp` deriva de `Espacio de trabajo rústico con flores.png`.
+- **F7:** `FormCTA` de Empresas con el escritorio individual en la esquina inferior izquierda. `academy-waitlist-cta.webp` deriva de `Espacio de trabajo andino al aire libre.png`. El bloque se apila en móvil y lleva el arte al final; ambos CTA conservan el canal alfa. Los originales permanecen en `referencias/Academy/`.
+- **Movimiento:** entrada del hero y ajuste sutil de escala; reveal y stagger con las utilidades existentes; microdesplazamiento de iconos y zoom de la escena sin mover el panel; scroll suave hacia F3. Todo respeta `prefers-reduced-motion`; el contenido se muestra sin JavaScript.
+- **Activación de F7:** campos y envío deshabilitados, sin widget ni confirmación simulada. Se conservan `POST /api/academy-waitlist` y el contrato de datos. Ver las [condiciones de activación](../../../docs/implementation/academy-review.md).
+
+**Modelo de futuros programas — no publicable; sin registros actuales (C):** R = requerido antes de anunciar oferta abierta; C = condicional; O = opcional autorizado. No se incorpora un catálogo ni se crean nuevas rutas en esta revisión.
 
 | Campo | Condición | Contenido requerido |
 |---|---|---|
@@ -227,205 +287,130 @@ Es un antecedente de nuestra trayectoria formativa. Actualmente AI Academy no ti
 | Evaluación/certificado | C | Solo si existen y con alcance confirmado |
 | Imagen/material | O | Recurso disponible y autorizado |
 
-**Notas editoriales — no publicable:** H04 es fuente humana confirmada, sin URL original aportada. Inscritos no equivale a graduados o asistentes. No asignar retroactivamente el bootcamp a una línea actual sin fuente. No trasladar gratuidad, duración, docentes o enfoque de esa edición a programas futuros. Publicar solo el antecedente/estado actual; no catálogo vacío, waitlist o avisos.
-
-### F6 · Formación para equipos
-
-**Estado:** A
-**H2:** Formación a partir de lo que necesita tu equipo
-
-**Copy propuesto — parte institucional sustentada:**
-
-Podemos explorar una propuesta de formación personalizada mediante AI Academy. Los perfiles, las necesidades y los objetivos de tu equipo son el punto de partida para evaluar qué podría tener sentido.
-
-**Enlace:** Formación para mi equipo → Empresas, AI Academy para equipos.
-
-**Nota editorial — no publicable:** posibilidad confirmada, propuesta sujeta a evaluación, no catálogo corporativo fijo. Condiciones de cada propuesta por definir; no prometer docentes, temarios, fechas, precios, modalidades, certificados, resultados o plazos. AI Academy, nunca AI Labs.
-
-### F5 · Estado y siguiente paso
-
-**Estado:** A
-**H2:** Sigue aprendiendo en comunidad
-
-**Copy propuesto — continuidad segura con los datos actuales:**
-
-Mientras no hay convocatorias públicas activas, puedes acercarte a la comunidad de AI PlayGrounds y recorrer sus actividades anteriores.
-
-**CTA principal:** Ir a la comunidad → Comunidad.
-**CTA secundario:** Formación para mi equipo → Empresas, AI Academy para equipos.
-
-**Nota editorial — no publicable:** escenario C confirmado por responsable al corte 05/11/2026. No listas de espera, avisos, fechas o promesa de convocatorias próximas. Una futura oferta requiere completar F4 y su mecanismo antes de sustituir este estado. No CTA a la propia raíz Formación.
-
 ## Página: Empresas
 
-**URL propuesta:** `/empresas/`. **Objetivo:** comprender relevancia institucional y evaluar una posible relación con respaldo. **Audiencia:** organizaciones y equipos.
-**Estado de página:** seis secciones redactadas; formulario especificado editorialmente, pendiente de implementación y privacidad aplicable. **Correspondencia E1:** 6/6 secciones. No catálogo técnico de servicios. **UI:** no aportada.
+**URL:** `/empresas/`. **Objetivo:** presentar formas de colaboración, aportar respaldo institucional y facilitar una consulta sobre las necesidades de una organización. **Audiencia:** empresas, equipos, universidades, comunidades e instituciones.
+**Estado de página:** cinco secciones autorizadas por el responsable el 23/11/2026. Captación real pendiente de privacidad y validación operativa.
 
-**SEO title:** IA para empresas e instituciones | AI PlayGrounds
-**Meta description:** Cuatro campos de IA, trayectoria en encuentros y formación, alianzas institucionales y oportunidades comerciales. Cuéntanos el contexto de tu organización.
-**H1:** Conectemos tu organización con el trabajo en IA
+**SEO title:** Alianzas y oportunidades de IA para organizaciones | AI PlayGrounds
+**Meta description:** Explora alianzas institucionales, proyectos de IA y formación para equipos. Conversemos sobre las necesidades de tu organización.
 
-### EM1 · AI PlayGrounds para organizaciones
+### EM1 · Hero inmersivo
+
+**Estado:** A
+
+**H1:** Conecta tu organización con nuevas oportunidades en IA.
+
+Explora alianzas, proyectos y oportunidades de colaboración en inteligencia artificial a partir de las necesidades de tu organización.
+
+**CTA principal:** Conversemos → `#EM6`, sin preselección.
+**CTA secundario:** Explorar oportunidades → `#EM2`.
+
+### EM2 · Oportunidades de colaboración
 
 **Estado:** A
 
-**Copy propuesto:**
+**H2:** Exploremos qué podemos hacer juntos
 
-AI PlayGrounds reúne personas y conocimiento alrededor de la inteligencia artificial. Trabajamos desde cuatro campos: los fundamentos de la IA y sus aplicaciones en software, ciencia y finanzas.
+Cada organización llega con necesidades diferentes. Estas son dos maneras de iniciar una colaboración con AI PlayGrounds.
 
-Nuestra trayectoria en encuentros, hackathons y formación es un punto de partida para conversar con empresas, universidades, instituciones y comunidades sobre posibles iniciativas conjuntas.
+**H3:** Alianzas institucionales
 
-**Enlace contextual:** Las personas detrás de AI PlayGrounds → Equipo.
+Actividades conjuntas, colaboración entre comunidades, universidades e instituciones e iniciativas vinculadas con IA.
 
-### EM2 · Cuatro verticales y ámbitos de aplicación
+**CTA:** Proponer una alianza → `#EM6`, preselecciona Alianza institucional.
 
-**Estado:** A
-**H2:** Cuatro campos para situar las necesidades de tu organización
+**H3:** Oportunidades comerciales
 
-**Copy propuesto:**
+Necesidades de IA, proyectos e iniciativas que requieran explorar capacidades técnicas o formación para equipos.
 
-#### AI Foundations · modelos, métodos y evaluación
+**CTA:** Plantear una necesidad → `#EM6`, preselecciona Oportunidad comercial.
 
-El funcionamiento de los modelos, los métodos y su evaluación. Un ámbito para preguntas sobre qué puede hacer un modelo, cómo comprobarlo y qué límites tiene su desempeño.
-
-#### AI for Software · IA en el proceso de desarrollo
-
-El diseño, la construcción, las pruebas y la mejora del software con IA. Abarca preguntas sobre el flujo de desarrollo y el criterio para delegar tareas y revisar sus resultados.
-
-#### AI for Science · preguntas y procesos científicos
-
-La relación entre inteligencia artificial, datos y método científico. El contexto de una investigación permite plantear qué tareas podría apoyar la IA y cómo validar lo que produce.
-
-#### AI for Finance · problemas y procesos financieros
-
-Los problemas y procesos financieros en los que puede intervenir la IA. Importan la calidad de los datos, los errores posibles y las decisiones que deben seguir bajo responsabilidad humana.
-
-Estos campos orientan nuestro trabajo y las conversaciones que podemos abrir. El alcance de una colaboración se evalúa en cada contexto.
-
-**Nota editorial — no publicable:** ámbitos y posibles contextos, no cuatro servicios disponibles. No asesoría financiera, rentabilidad o implementación prometidas. EM3 acredita actividades realizadas, no capacidad técnica por analogía.
-
-### EM3 · Capacidades y experiencia acreditadas
+### EM3 · Respaldo institucional
 
 **Estado:** B
-**H2:** Trayectoria que se construye reuniendo a las personas
 
-**Copy propuesto:**
+**H2:** Una trayectoria construida en colaboración
 
-Desde nuestra fundación en Lima en enero de 2025, hemos organizado más de 30 eventos de comunidad. También hemos coorganizado encuentros y hackathons y desarrollado una experiencia formativa de seis semanas.
+Hemos coorganizado hackathons y encuentros junto a organizaciones del ecosistema tecnológico, además de impulsar experiencias formativas que reúnen a personas alrededor de la IA.
 
-| Experiencia | Papel de AI PlayGrounds | Datos del evento o programa |
-|---|---|---|
-| hack@latam · mayo de 2026 | Coorganizador | Más de 1.200 postulantes, 56 equipos y 36 horas de hackathon |
-| IA Hackathon · noviembre de 2025 | Coorganizador, en colaboración con The Hackathon Company, Crafter Station y kebo | Más de 800 postulantes; 22 equipos y proyectos |
-| The Real AI · julio de 2025 | Coorganizador, en colaboración con looper.ai y UTEC | Más de 150 participantes y 7 speakers |
-| Bootcamp Gen AI Fundamentals · 2025 | Organizador | Más de 300 inscritos, seis semanas y 16 speakers de Perú, Colombia y Estados Unidos; edición gratuita y práctica |
+**Enlace:** Conoce nuestra trayectoria → Inicio, «De los encuentros a la práctica» (`/#I4`).
 
-Las cifras de los eventos coorganizados corresponden al encuentro completo y al trabajo conjunto de sus organizaciones. Esta trayectoria refleja experiencia en articular comunidades, organizar actividades tecnológicas y desarrollar espacios de aprendizaje.
-
-**Enlace contextual:** Más actividades y sus fuentes → Comunidad, Actividades y encuentros.
-
-**Notas editoriales — no publicable:** H00–H04 confirmados por responsable a partir del deck; no inspección original ni URLs públicas de esos cuatro hitos aportadas. No usar logos sin permiso. Esta evidencia no prueba desarrollo empresarial, sistemas implementados, consultoría financiera, clientes o resultados económicos. Cualquier futura capacidad técnica requiere tarea/contexto/evidencia/fuente/fecha/permiso y límites propios, además de disponibilidad comercial confirmada por separado.
-
-### EM4 · Productos, iniciativas y oportunidades
+### EM4 · Iniciativas
 
 **Estado:** A
-**H2:** AI Labs: una mirada al trabajo temprano
 
-**Copy propuesto:**
+**H2:** Conoce nuestras iniciativas
 
-AI Labs es el espacio de visibilidad de iniciativas y productos tempranos relacionados con AI PlayGrounds. Cada iniciativa se presenta desde la necesidad que aborda, quiénes la impulsan y su estado de desarrollo.
+**H3:** AI Labs
 
-**CTA principal:** Explorar AI Labs → AI Labs.
+Iniciativas y productos tempranos que exploran ideas y aplicaciones de inteligencia artificial.
 
-**Nota editorial — no publicable:** presentación institucional, no catálogo de productos existentes. El inventario se incorpora en AI Labs cuando esté confirmado, sin duplicarlo aquí. No Producto A/B/C, casos hipotéticos o proyectos del Demo Day como propios. Una oportunidad potencial no equivale a una oferta disponible.
+**CTA:** Explorar AI Labs → `/ai-labs/`.
 
-### EM5 · AI Academy para equipos
+**H3:** AI Academy
 
-**Estado:** D
-**H2:** Formación en IA para las necesidades de tu equipo
+Aprendizaje en IA y posibilidad de explorar propuestas formativas para equipos.
 
-**Copy propuesto — parte institucional sustentada:**
+**CTA:** Consultar formación → `#EM6`, preselecciona Oportunidad comercial.
 
-Los perfiles, las necesidades y los objetivos de tu equipo son el punto de partida para evaluar una propuesta de formación personalizada con AI Academy.
+**H3:** Investigación
 
-Podemos conversar sobre lo que tu organización busca aprender y explorar una propuesta adaptada a ese contexto. AI Engineering y Software with AI ofrecen dos referencias: integrar IA en aplicaciones y desarrollar software con su apoyo.
+Preguntas, líneas y trabajos de investigación relacionados con inteligencia artificial y sus aplicaciones.
 
-**CTA principal:** Consultar formación para mi equipo → mismo formulario de EM6, tipo Oportunidad comercial.
-**Enlace contextual:** Las dos líneas de AI Academy → Formación.
+**CTA:** Explorar investigación → `/investigacion/`.
 
-**Notas para implementación — no publicable:** preselección comercial revisable si se soporta, elección manual en caso contrario. No formulario aparte ni parámetros/rutas ficticias. Posibilidad aprobada sujeta a conversación y evaluación; no catálogo fijo, temarios, docentes, certificados, fechas, precios, modalidad, resultados o plazos prometidos. Activación depende de implementación y privacidad EM6.
+**Nota de navegación — no publicable:** la card de AI Academy conserva `#EM5` como destino contextual de Formación; no es una sección autónoma.
 
-### EM6 · Conversemos sobre tu contexto
+### EM6 · Contacto
 
-**Estado:** D
-**H2:** Conversemos sobre lo que tienes en mente
+**Estado:** D · interfaz implementada; envío deshabilitado hasta validar la activación.
 
-**Copy propuesto:**
+**H2:** Conversemos sobre tu organización
 
-#### Alianzas institucionales
+Cuéntanos qué tienes en mente. No necesitas tener un proyecto completamente definido para iniciar una conversación.
 
-Para universidades, instituciones, comunidades y organizaciones interesadas en actividades conjuntas, encuentros o iniciativas compartidas relacionadas con nuestros campos de trabajo.
-
-**CTA:** Proponer una alianza → formulario de esta sección, tipo Alianza institucional.
-
-#### Oportunidades comerciales
-
-Para empresas y equipos que quieren plantear una necesidad de IA, consultar formación personalizada o evaluar una posible colaboración comercial, proyecto o iniciativa conjunta.
-
-**CTA:** Cuéntanos tu necesidad → mismo formulario, tipo Oportunidad comercial.
-
-Una consulta abre la conversación. No implica aceptación de la propuesta, contratación ni compromiso de ejecución.
-
-#### Formulario único · contenido preparado para desarrollo
-
-**Título:** Cuéntanos tu propuesta o necesidad
-**Descripción:** Comparte el contexto de tu organización y lo que te gustaría conversar con AI PlayGrounds. No necesitas preparar un brief técnico.
-**Instrucción:** Los campos marcados con * son obligatorios.
-
-| Etiqueta | Control / condición | Ayuda o placeholder, solo si aporta |
+| Etiqueta | Control | Estado inicial o placeholder |
 |---|---|---|
-| Tipo de consulta * | Selección única obligatoria: Alianza institucional / Oportunidad comercial | Estado sin selección: Selecciona el tipo de consulta |
-| Nombre y apellido * | Texto obligatorio | Sin placeholder; no restringir nombres a caracteres ASCII |
+| Tipo de consulta * | Selección obligatoria: Alianza institucional / Oportunidad comercial | Selecciona el tipo de consulta |
+| Nombre completo * | Texto obligatorio | Sin placeholder |
 | Organización o empresa * | Texto obligatorio | Sin placeholder |
-| Cargo o función (opcional) | Texto opcional | Sin placeholder |
-| Correo electrónico * | Email obligatorio | Ejemplo de formato: nombre@organizacion.com; no exigir correo corporativo |
-| País (opcional) | Selector o texto estructurado | Si selector: Selecciona un país; sin país preasignado |
-| Cuéntanos qué tienes en mente * | Área de texto obligatoria | Ayuda persistente: Puedes contarnos tu propuesta, una necesidad de tu equipo o el contexto que quieres evaluar. |
-| Consentimiento de privacidad | Casilla solo cuando sea legalmente necesaria | Texto condicionado: He leído la política de privacidad y acepto el tratamiento de mis datos en los términos que allí se indican. |
+| Correo electrónico * | Email obligatorio | Sin placeholder |
+| ¿Qué te gustaría conversar? * | Área de texto obligatoria | Cuéntanos brevemente tu propuesta o necesidad. |
 
-**Botón de envío:** Enviar consulta.
-**Privacidad mínima, texto condicionado:** Antes de enviar, revisa la política de privacidad.
+**Botón:** Enviar consulta
 
-**Comportamiento esperado — no publicable como instrucciones al visitante:**
+\* Campos obligatorios.
 
-- Los tres CTA de alianzas, necesidades y formación llegan al mismo formulario dentro de Empresas, no a páginas o formularios separados.
-- Preseleccionar Alianza institucional para «Proponer una alianza» y Oportunidad comercial para los otros dos cuando sea posible. El visitante siempre puede revisar/modificar el valor; sin soporte, selección manual obligatoria, nunca tipo oculto o irreversible.
-- Un solo contenido/formulario. No se requieren dos endpoints o dos sistemas de captación; esta entrega no define ninguno, ni almacenamiento, asignaciones, notificaciones, CRM o gestión interna.
-- Validación distingue vacío de formato inválido. No exigir presupuesto, teléfono, RUC, tamaño de empresa, empleados, adjuntos o agenda. País/cargo opcionales nunca bloquean envío.
+| Estado | Mensaje |
+|---|---|
+| Envío no habilitado | El formulario no está disponible por ahora. |
+| Tipo vacío | Selecciona el tipo de consulta. |
+| Nombre vacío | Escribe tu nombre completo. |
+| Organización vacía | Indica tu organización o empresa. |
+| Correo vacío | Escribe tu correo electrónico. |
+| Correo inválido | Revisa el formato de tu correo electrónico. |
+| Mensaje vacío | Cuéntanos brevemente qué tienes en mente. |
+| Envío en curso | Enviando… |
+| Recepción confirmada | Hemos recibido tu consulta. Gracias por compartir el contexto de tu organización. |
+| Error recuperable | No pudimos confirmar la recepción de tu consulta. Inténtalo de nuevo. |
 
-| Estado | Mensaje preparado | Condición y recuperación |
-|---|---|---|
-| Tipo sin seleccionar | Selecciona el tipo de consulta. | Junto al campo; permitir elegir una opción |
-| Nombre vacío | Escribe tu nombre y apellido. | No imponer número fijo de palabras |
-| Organización vacía | Indica tu organización o empresa. | Junto al campo |
-| Correo vacío | Escribe tu correo electrónico. | Junto al campo |
-| Correo con formato inválido | Revisa el formato de tu correo electrónico. | Permitir corregirlo sin borrar otros campos |
-| Contexto vacío | Cuéntanos brevemente qué tienes en mente. | No exigir extensión o detalle técnico arbitrarios |
-| Consentimiento requerido sin marcar | Para enviar, acepta el tratamiento de datos indicado en la política de privacidad. | Solo si obligación y texto legal están validados |
-| Resumen de validación | Revisa los campos señalados para enviar tu consulta. | Asociar errores a campos y ofrecer recorrido por ellos |
-| Recepción confirmada | Hemos recibido tu consulta. Gracias por compartir el contexto de tu organización. | Mostrar solo cuando el sistema confirme recepción; no por clic, validación local o inicio de envío |
-| Error recuperable | No pudimos confirmar la recepción de tu consulta. Inténtalo de nuevo. | Permitir reintentar cuando sea posible; no afirmar que se recibió o se guardaron datos |
+**Comportamiento — no publicable:** cuatro CTA llegan al único `#EM6`. La selección permanece visible, obligatoria y editable. «Conversemos» nunca cambia el tipo; los otros tres CTA actualizan solo el tipo, no los demás datos. Llegada directa sin selección; enlace nativo como fallback. No se piden teléfono, país, cargo, presupuesto, RUC, tamaño de empresa, adjuntos o disponibilidad. Preservar datos ante error, anunciar estados y confirmar solo tras la aceptación del sistema.
 
-**Pendientes de activación — no publicable:** política aplicable y destino real `POLITICA_PRIVACIDAD_PENDIENTE`, determinación legal de consentimiento y validación de ambos textos condicionados; implementación y prueba de recepción/error/preselección/manual. No inventar política, URL legal ni afirmar tratamiento no implementado. Sin esos requisitos no activar envío ni publicar aceptación legal. Solicitar solo datos autorizados; no prometer respuesta, reuniones, diagnóstico o plazos. Ayudas/errores deben ser legibles y asociados a campos, sin depender solo del color; la prueba de accesibilidad queda para el formulario real.
+**Privacidad — no publicable sin validación:** solo con política aplicable, aprobada y accesible se puede mostrar «Antes de enviar, revisa la política de privacidad.». Si requiere consentimiento expreso, no habilitar el envío hasta implementar y aprobar el control y su texto. No hay URL legal provisional. Verificar entrega en el buzón institucional antes de habilitar.
+
+**Trazabilidad de la revisión E222-EM — no publicable:** EM1 conserva la apertura; EM2 deja de duplicar verticales y recibe los dos caminos antes ubicados en EM6; EM3 conserva el respaldo, remitiendo a I4 en lugar de repetir hitos; EM4 agrupa AI Labs, el antiguo EM5 (AI Academy) e Investigación; EM6 conserva el formulario, sin repetir las dos oportunidades. La navegación global «Ver opciones» lleva a `#EM2`.
+
+**Refinamiento visual E222-EM — no publicable:** EM1 usa la variante seleccionada `empresa-hero-v5.png`; EM2 conserva las ilustraciones v2; EM3 se separa con espacio, sin líneas; EM6 reúne el texto, la ilustración del patio y el mismo formulario en una sola superficie. Véase la [implementación visual](../../../docs/implementation/empresas.md). No cambian el copy, las secciones, los destinos ni las condiciones de envío.
 
 ## Página: Comunidad
 
-**URL propuesta:** `/comunidad/`. **Objetivo:** comprender el propósito comunitario y distinguir formas de acercarse. **Audiencia:** personas interesadas en IA, intercambio y colaboración.
-**Estado de página:** comunidad abierta, historia documentada y modelo futuro preparado; CTA WhatsApp pendiente de URL exacta. Sin incorporación al equipo interno. **Correspondencia E1:** 5/5 secciones; C7 conserva su slot interno sin reclutamiento público. **UI:** no aportada.
+**URL:** `/comunidad/`. **Objetivo:** explorar los encuentros de AI PlayGrounds y encontrar cómo participar en la comunidad general.
+**Estructura:** hero de acceso → Nuestros encuentros → encuentro destacado → historial → CTA de WhatsApp → footer global.
 
 **SEO title:** Comunidad de inteligencia artificial | AI PlayGrounds
-**Meta description:** La comunidad de AI PlayGrounds está abierta. Recorre nuestros encuentros y workshops anteriores y únete al grupo de WhatsApp para conectar alrededor de la IA.
-**H1:** La IA nos reúne. La comunidad está abierta.
+**Meta description:** Conoce la comunidad de AI PlayGrounds, sus encuentros y talleres sobre inteligencia artificial y cómo participar.
+**H1:** Conecta con personas que comparten tu interés por la IA.
 
 ### C1 · Propósito y participación
 
@@ -433,148 +418,43 @@ Una consulta abre la conversación. No implica aceptación de la propuesta, cont
 
 **Copy propuesto:**
 
-Nos reúne el interés por aprender, investigar, experimentar y construir con inteligencia artificial. Los encuentros y workshops forman parte de esa historia compartida.
+Un espacio abierto para compartir experiencias, aprender de otras personas y participar en encuentros alrededor de la inteligencia artificial.
 
-Puedes sumarte a la comunidad general a través de nuestro grupo de WhatsApp. Es un espacio para conectar con personas interesadas en IA y compartir conocimiento.
+**Acciones del hero:** ninguna. Se conserva el hero aprobado sin cambios.
 
-**Acción principal de la página:** Unirme a la comunidad → grupo WhatsApp; destino pendiente especificado en C6. Puede aparecer aquí reutilizando la misma acción, sin segundo flujo.
-**Enlace contextual:** Nuestros cuatro campos de trabajo → Inicio, Cuatro verticales.
+### C3 · Nuestros encuentros
 
-### C3 · Actividades y encuentros
+**H2:** Nuestros encuentros
 
-**Estado:** B
-**H2:** Encuentros que forman parte de nuestra historia
+**Encuentro destacado:** Workshop Práctico de Claude Code, fijado por decisión editorial. Si deja de estar disponible, se destaca el último evento propio realizado, excluidos los cancelados. La ficha muestra nombre, fecha y hora en la zona del evento, modalidad, ciudad cuando corresponda, anfitriones públicos, extracto fiel, portada autorizada y «Ver evento en Luma». Por ahora no se muestra un selector de período.
 
-**Copy propuesto:**
+### C4 · Encuentros anteriores
 
-Desde 2025 organizamos encuentros y workshops alrededor de la inteligencia artificial y coorganizamos actividades con otras organizaciones. Aquí reunimos una selección de experiencias anteriores.
+Filas del evento más reciente al más antiguo: mes y día, miniatura cuadrada si está autorizada, nombre, fecha y hora, modalidad, ciudad cuando corresponda, anfitriones públicos y «Ver evento en Luma».
 
-#### From Hack to Pilot: Perú Demo Day
+**Controles:** «Buscar encuentros...» busca por nombre, descripción, anfitriones, ciudad y modalidad, sin distinguir tildes ni mayúsculas. Se combina con «Todos los años» y «Todas las modalidades»; las opciones provienen de los registros. El destacado no se repite en la vista inicial, pero aparece si coincide con la búsqueda o los filtros.
 
-Un Demo Day de AI PlayGrounds y hack@latam dedicado a los proyectos de equipos peruanos que participaron en la hackathon. La convocatoria se centró en transparencia, riesgo climático y defensa, y en conectar proyectos con posibles usuarios y pilotos.
+**Acciones y estados:** «Ver más encuentros», «Limpiar filtros» y «No encontramos encuentros que coincidan con tu búsqueda.»
 
-- **Tipo:** Demo Day. **Estado:** pasado.
-- **Fecha y hora anunciadas:** 5 de junio de 2026, 19:00–21:00, hora de Perú (UTC−05:00).
-- **Modalidad y lugar:** presencial, UTEC Ventures, en University of Engineering and Technology, Jr. Medrano Silva 165, Barranco, Lima.
-- **Responsables según la publicación:** AI PlayGrounds y hack@latam; anfitrión en Luma: AI PlayGrounds Community.
-- **Enlace:** Ver From Hack to Pilot: Perú Demo Day en Luma → https://luma.com/yzjagyu0
-
-#### Workshop Práctico de Claude Code
-
-Un workshop sobre el uso de Claude Code en el flujo de desarrollo: contexto del repositorio, modo agente, comandos e integraciones mediante MCP, con una demostración orientada a delegar tareas y mantener la revisión humana.
-
-- **Tipo:** workshop. **Estado:** pasado.
-- **Fecha y hora anunciadas:** 29 de abril de 2026, 19:00–21:00, hora de Perú (UTC−05:00).
-- **Modalidad y plataforma:** virtual, Google Meet.
-- **Presentado por:** AI PlayGrounds. **Anfitriones en Luma:** AI PlayGrounds Community, Soledad Ñahui Sullca y Jhonatan Morgan.
-- **Facilitador:** Jhonatan Morgan.
-- **Enlace:** Ver Workshop Práctico de Claude Code en Luma → https://luma.com/gjk5qy7b
-
-#### Workshop Práctico de Cursor
-
-Una sesión práctica sobre capacidades de Cursor, tareas que conviene delegar y resultados que requieren validación. La propuesta incluyó una demo guiada y criterios para su adopción individual y en equipo, manteniendo el control del código.
-
-- **Tipo:** workshop. **Estado:** pasado.
-- **Fecha y hora anunciadas:** 22 de abril de 2026, 19:00–21:00, hora de Perú (UTC−05:00).
-- **Modalidad y plataforma:** virtual, Google Meet; edición anunciada gratuita.
-- **Presentado por:** AI PlayGrounds. **Anfitrión en Luma:** AI PlayGrounds Community.
-- **Facilitador:** Kevin Huaman.
-- **Enlace:** Ver Workshop Práctico de Cursor en Luma → https://luma.com/0bg0xu7s
-
-#### El mapa completo de asistentes de código con IA
-
-Una revisión del panorama de modelos, benchmarks, IDEs nativos de IA y agentes de terminal. La sesión planteó criterios de elección por perfil y riesgos de privacidad, dependencia y lock-in.
-
-- **Tipo:** encuentro técnico. **Estado:** pasado.
-- **Fecha y hora anunciadas:** 15 de abril de 2026, 19:00–21:00, hora de Perú (UTC−05:00).
-- **Modalidad y plataforma:** virtual, Google Meet.
-- **Presentado por:** AI PlayGrounds. **Anfitriones en Luma:** AI PlayGrounds Community, Soledad Ñahui Sullca y Jhonatan Morgan.
-- **Facilitador:** Jhonatan Morgan.
-- **Enlace:** Ver El mapa completo de asistentes de código con IA en Luma → https://luma.com/0ott2q9m
-
-#### Otros hitos de la trayectoria
-
-| Actividad anterior | Fecha | Participación de AI PlayGrounds y contexto |
-|---|---|---|
-| hack@latam | Mayo de 2026 | Coorganizador. El evento recibió más de 1.200 postulantes y reunió 56 equipos durante 36 horas |
-| IA Hackathon | Noviembre de 2025 | Coorganizador, en colaboración con The Hackathon Company, Crafter Station y kebo. El evento registró más de 800 postulantes y 22 equipos y proyectos |
-| The Real AI | Julio de 2025 | Coorganizador, en colaboración con looper.ai y UTEC. El encuentro reunió más de 150 participantes y 7 speakers |
-| Bootcamp Gen AI Fundamentals | 2025 | Organizador. Edición práctica y gratuita de seis semanas, con más de 300 inscritos y 16 speakers de Perú, Colombia y Estados Unidos |
-
-Los datos de los eventos coorganizados corresponden al evento completo. El bootcamp es un antecedente formativo, sin inscripción vigente.
-
-**Enlace contextual:** La trayectoria formativa del bootcamp → Formación, Oferta y condiciones actuales.
-
-**Notas editoriales — no publicable:** L01–L04 originales consultados; H01–H04 datos confirmados por responsable, sin originales públicos aportados. No duplicar estos hitos como ocho fichas nuevas: son registros de esta sección. Los temas sintetizan la convocatoria; no verifican resultados de proyectos. Went (108/55/138/45 según página) se conserva solo en evidencia interna, nunca como asistencia efectiva. El botón Register del Demo Day y sus datos estructurados no autorizan inscripción actual. No descargar/reutilizar portadas sin permiso. No hay grabaciones, slides o repositorios identificados; no enlaces de recurso ficticios. Ponentes del Demo Day y datos no recibidos de los hitos del deck quedan pendientes, omitidos del público.
-
-**Modelo repetible de actividades — no publicable; preparado también para futuras entradas (C):**
-
-| Campo | Condición editorial | Presentación |
-|---|---|---|
-| Nombre | R | Denominación oficial; sin título ficticio |
-| Descripción | R | Propósito, público y temas con respaldo; pasado en pasado |
-| Tipo de actividad | R | Encuentro, workshop, hackathon u otro tipo acreditado |
-| Fecha y hora | R fecha; hora/zona R en convocatoria | Distinguir fecha anunciada y estado; hora histórica solo si se conoce |
-| Modalidad | R para convocatoria | Presencial, virtual o híbrida, solo confirmada |
-| Lugar o plataforma | R según modalidad | Sede/plataforma confirmada; no URL privada de reunión |
-| Organizadores y papel de AI PlayGrounds | R responsabilidad atribuida | Organizado, coorganizado o participación según fuente; hosts separados cuando corresponda |
-| Ponentes o facilitadores | C según actividad | Nombres/relaciones acreditados, sin bios inferidas |
-| Estado | R | Pasado, futuro u otro estado verificado y fecha de revisión |
-| Enlace original | R cuando existe | URL pública canónica, etiqueta descriptiva y destino externo |
-| Inscripción | C | Solo si existe y está vigente, con destino/condiciones reales |
-| Imagen | O | Disponible y autorizada; alt por función real |
-| Recursos | O | Grabación, material o código solo verificados y autorizados |
-
-**Próximos eventos — estado interno:** no hay eventos próximos o vigentes que anunciar al 05/11/2026, confirmado por responsable. La colección futura queda sin entradas; no mostrar un encabezado vacío, tarjetas, fechas o «próximamente». Conservar estructura para incorporar entradas reales y separarlas del pasado. No nueva página por evento. Falta de datos opcionales históricos no obliga a inventarlos ni impide usar el registro sustentado.
-
-### C4 · Vías y condiciones de participación
-
-**Estado:** A
-**H2:** Un espacio abierto para conectar alrededor de la IA
-
-**Copy propuesto — explicación sustentada:**
-
-El grupo es la vía de acceso a la comunidad general. Las actividades tienen sus propias condiciones, que se consultan junto a cada convocatoria.
-
-Participar en la comunidad o en un encuentro es distinto de formar parte del equipo organizador.
-
-**Nota editorial — no publicable:** no formulario de acceso, evaluación, entrevista o nivel avanzado universal. No inventar normas, moderadores, frecuencia, compromisos, privacidad o seguridad del grupo; incorporar reglas propias cuando se aporten. Esos datos no se convierten en un proceso de admisión. Aportes a iniciativas solo con oportunidad y condiciones confirmadas, sin anunciar convocatoria ahora.
+**Fuente:** [calendario oficial de AI PlayGrounds en Luma](https://luma.com/calendar/cal-87ZACs1cXmaGKLg). Los registros provienen de la colección Astro `communityEvents`, sincronizada con Luma. No se mantiene un segundo historial en esta matriz ni se agregan hitos como si fueran fichas del calendario. Los antecedentes institucionales y formativos siguen en sus páginas respectivas. No se infiere asistencia a partir del número de inscritos. Ver [procedimiento y límites](../../../docs/implementation/community-events.md).
 
 ### C6 · Acceso a comunidad general
 
-**Estado:** D
 **H2:** Súmate al grupo de WhatsApp
 
-**Copy propuesto:**
+El grupo es la vía de acceso a la comunidad general. Las actividades tienen sus propias condiciones, que se consultan junto a cada convocatoria.
 
-La comunidad general está abierta. El enlace te lleva a la invitación de nuestro grupo de WhatsApp.
-
-**CTA principal:** Unirme a la comunidad → `WHATSAPP_INVITACION_PENDIENTE`.
-**Microcopy:** Abrirás WhatsApp para unirte al grupo.
-
-**Pendiente de destino — no publicable:** responsable debe proporcionar el enlace exacto de invitación vigente. El token anterior no es URL ni texto público, no crear href de ejemplo. Desarrollo comprobará destino antes de activar el CTA. No formulario web, solicitud de evaluación, confirmación propia o alta en el equipo interno. Recorrido esperado: visitante → CTA → grupo de WhatsApp.
-
-### C7 · Interés en colaborar
-
-**Estado:** A
-**H2 público:** Acércate también al trabajo de AI Labs
-
-**Copy propuesto:**
-
-Si tu interés está en las ideas que se experimentan y construyen, AI Labs presenta el contexto de nuestras iniciativas tempranas.
-
-**Enlace informativo:** Explorar AI Labs → AI Labs.
-
-**Estructura interna inactiva — no publicable:** incorporación al equipo CERRADA, no buscando integrantes. Se conserva el ID y su continuidad institucional; ninguna convocatoria, solicitud, entrevista, aplicación a vertical o CTA de incorporación se expone. Futuro modelo solo si hay nueva decisión: oportunidad real, alcance, requisitos, responsable, destino y continuidad. No activar por existir este slot ni confundir el grupo de WhatsApp con el equipo. Su presentación pública actual solo es informativa, no reclutamiento.
+**Sin enlace configurado:** La invitación al grupo de WhatsApp aún no está disponible.
+**Con invitación vigente verificada:** «Unirme a la comunidad» enlaza al grupo. Participar en la comunidad o en un encuentro es distinto de formar parte del equipo organizador. No hay formulario, evaluación ni alta en el equipo interno.
 
 ## Página: AI Labs
 
-**URL propuesta:** `/ai-labs/`. **Objetivo:** comprender el espacio de experimentación y explorar iniciativas con contexto. **Audiencia:** personas interesadas en trabajo temprano y su relación con la organización.
+**URL propuesta:** `/ai-labs/`. **Objetivo:** presentar el directorio de productos y su contexto. **Audiencia:** personas interesadas en productos, iniciativas y su relación con la organización.
 **Estado de página:** función redactada; iniciativas concretas pendientes. **Correspondencia E1:**5/5 secciones. **UI:** no aportada.
 
-**SEO title:** AI Labs: experimentación con IA | AI PlayGrounds
-**Meta description:** Conoce AI Labs, el espacio de AI PlayGrounds que da visibilidad a iniciativas y productos tempranos relacionados con el trabajo de la organización.
-**H1:** AI Labs: las ideas en su etapa temprana
+**SEO title:** AI Labs: directorio de productos | AI PlayGrounds
+**Meta description:** Conoce AI Labs, donde AI PlayGrounds experimenta con nuevas tecnologías y desarrolla iniciativas y productos con inteligencia artificial.
+**H1:** Transformamos ideas en soluciones con IA.
 
 ### B1 · AI Labs
 
@@ -582,29 +462,16 @@ Si tu interés está en las ideas que se experimentan y construyen, AI Labs pres
 
 **Copy propuesto:**
 
-Antes de que una idea se convierta en un producto, hay preguntas que resolver y decisiones que poner a prueba. AI Labs da visibilidad a iniciativas y productos tempranos relacionados con el trabajo de AI PlayGrounds.
-
-El contexto importa: qué necesidad aborda la iniciativa, quiénes la impulsan y en qué etapa se encuentra.
+Explora las iniciativas y productos que estamos desarrollando para experimentar con nuevas tecnologías y responder a problemas reales.
 
 **Nota editorial — no publicable:** no se promete incubación, aceleración, infraestructura física o acceso directo a un proyecto. Un enlace a iniciativas se habilitará solo cuando B3 tenga registros reales; no botón a una lista vacía.
-
-### B2 · Qué se explora y cómo se relaciona
-
-**Estado:** A
-**H2:** La pregunta detrás de cada iniciativa
-
-**Copy propuesto:**
-
-En AI Labs, una iniciativa se describe por lo que intenta explorar o construir. Su relación con AI Foundations, AI for Software, AI for Science o AI for Finance se explica cuando está documentada, junto con sus responsables y estado.
-
-El detalle de un producto o un trabajo original pertenece a su colección: Productos o Investigación. AI Academy reúne la formación; la comunidad conecta a las personas.
-
-**Enlace contextual:** Conocer las cuatro verticales → Inicio, Cuatro verticales.
 
 ### B3 · Iniciativas y productos tempranos
 
 **Estado:** C
-**H2 propuesto:** Qué se está explorando y en qué estado
+**H2:** Directorio de productos
+
+**Estado sin entradas para revisión local:** Aún no hay productos en el directorio.
 
 **Modelo editorial preparado — no publicable; sin registros confirmados:** cada entrada será un resumen de la necesidad, enfoque, responsables, vínculo y estado, con acceso al recurso o ficha existente cuando corresponda. No nueva ficha de iniciativa, tutorial o producto ilustrativo. R = requerido por entrada; C = condicional acreditado; O = opcional autorizado.
 
@@ -620,28 +487,9 @@ El detalle de un producto o un trabajo original pertenece a su colección: Produ
 | Aporte posible · C | Solo con oportunidad, requisitos, canal y responsable reales; hoy no anunciarlo |
 | Imagen · O | Material disponible y autorizado; alt según función |
 
-**Datos pendientes — no publicable:** inventario, fuentes, estado y permisos por iniciativa. Modelo listo; ninguna entrada pública creada. Conservar fuente/fecha de comprobación por campo material. Si un objeto ya tiene ficha, enlazarla sin duplicar su detalle. Tratamiento sin inventario aprobado: conservar explicación/estructura/modelo, sin listas vacías, filtros sin opciones, fichas ficticias o placeholders públicos.
+**Datos pendientes — no publicable:** inventario, fuentes, estado y permisos por iniciativa. Modelo listo; ninguna entrada pública creada. Conservar fuente/fecha de comprobación por campo material. Si un objeto ya tiene ficha, enlazarla sin duplicar su detalle. Para revisión local, mostrar el estado sin entradas; no crear filtros sin opciones ni fichas ficticias.
 
-### B4 · Productos e Investigación
-
-**Estado:** A
-**H2:** Del recurso a su fuente
-
-**Copy propuesto:**
-
-#### Productos
-
-Utilidad, relación con IA, creación y condiciones de acceso: el contexto para evaluar un recurso.
-
-**Enlace:** Criterios de la colección de productos → Productos.
-
-#### Investigación
-
-Pregunta, método, autoría y límites: el contexto para consultar un trabajo original.
-
-**Enlace:** Criterios de la colección de investigación → Investigación.
-
-Las colecciones pueden reunir objetos con distintas procedencias. Estar incluido no significa haber nacido en AI Labs ni ser propiedad de AI PlayGrounds.
+**Modelo de producto del directorio — no publicable sin registros:** cada producto requiere nombre, utilidad y público, creador y fuente, relación con IA e institución, estado, acceso y permisos. El detalle conserva el modelo de ficha de producto; su ruta se definirá al existir entradas reales. Mostrar el estado sin entradas para revisión local.
 
 ### B5 · Participación y continuidad
 
@@ -656,85 +504,14 @@ La comunidad de AI PlayGrounds está abierta. Puedes acercarte a su historia de 
 
 **Nota editorial — no publicable:** es continuidad informativa, no acceso a un proyecto. Solo añadir una solicitud vinculada a una iniciativa cuando su oportunidad y operación estén confirmadas.
 
-## Página: Productos
-
-**URL propuesta:** `/productos/`. **Objetivo:** descubrir recursos y evaluar qué ficha consultar. **Audiencia:** visitantes de productos y posibles creadores/remitentes.
-**Estado de página:** cobertura editorial redactada; corpus, filtros y postulación pendientes. **Correspondencia E1:**4/4 secciones. **UI:** no aportada; no se declara buscador o filtrado operativo.
-
-**SEO title:** Productos y herramientas de IA | AI PlayGrounds
-**Meta description:** Productos y herramientas relacionados con IA: criterios para evaluar su utilidad, procedencia, papel de la inteligencia artificial y condiciones de acceso.
-**H1:** Explora productos y herramientas de IA
-
-### DP1 · Universo y criterios
-
-**Estado:** A
-
-**Copy propuesto:**
-
-Un producto puede integrar IA en sus funciones, haberse construido con su apoyo o combinar ambas relaciones. Ese es el alcance de esta colección, que contempla recursos propios, de integrantes, vinculados y externos con su procedencia explícita.
-
-Para evaluar una herramienta, empieza por la tarea que necesitas resolver. Su utilidad, público, límites y condiciones de acceso deben ayudarte a decidir si merece una consulta más detallada. La fuente y la autoría permiten saber de quién es el trabajo.
-
-**Nota editorial — no publicable:** descripción de cobertura y modelo aprobados, no afirmación de que ya exista inventario completo, revisión de seguridad, ranking de mejores o evaluación de neutralidad.
-
-### DP2 · Exploración
-
-**Estado:** C
-**H2 propuesto:** Encuentra recursos según lo que necesitas
-
-**Modelo editorial preparado — no publicable; sin opciones actuales:** cada criterio tendrá nombre, significado, valor por producto y fuente. Definir los valores desde el corpus real y validar soporte antes de mostrar controles/instrucciones. No requiere inventar una taxonomía ahora.
-
-| Criterio editorial candidato | Información necesaria antes de usarlo |
-|---|---|
-| Necesidad o tarea | Descripción comparable de lo que permite hacer cada producto |
-| Área, tipo y categoría | Valores útiles sustentados por entradas reales, no etiquetas vacías |
-| Relación con IA | Integrada, usada en construcción o ambas, con fuente |
-| Procedencia, estado y acceso | Datos acreditados y significado consistente por producto |
-| Herramientas para programar o investigar | Solo si el corpus incluye recursos pertinentes; límites y comprobación según tarea |
-
-**Datos pendientes — no publicable:** inventario, valores de taxonomía y soporte. Criterios listos, opciones y comportamiento aún no. No categorías vacías, conteos, «sin resultados» o páginas por filtro. No ranking universal. Sin corpus, no instrucciones de buscador/filtrado ni colección llena implícita.
-
-### DP3 · Productos de la colección
-
-**Estado:** C
-**H2 propuesto:** Conoce cada producto antes de elegir
-
-**Modelo editorial preparado — no publicable; sin entradas:** el resumen reutiliza campos de una ficha validada, sin repetir su detalle. Requeridos por registro (R):
-
-- Nombre confirmado y descripción de utilidad/público.
-- Relación con IA y creador, con fuente.
-- Relación con AI PlayGrounds: propio, de integrante, vinculado o externo, solo acreditada.
-- Estado/fecha y situación de acceso.
-- Destino a una ficha de producto existente.
-
-**Acción por entrada, condicionada a instancia real:** Conocer el producto → ficha correspondiente. El nombre del enlace debe identificar el recurso al poblar el inventario, no repetir enlaces indistinguibles.
-
-**Datos pendientes — no publicable:** corpus, atributos, permisos y destinos. Imagen opcional autorizada (O); relaciones adicionales condicionales (C). Cada resumen tiene identidad/utilidad, creador y procedencia, relación IA, estado/acceso y enlace descriptivo. Destacar propio/vinculado solo con evidencia. No fijar cantidad para llenar diseño o mostrar tarjetas vacías.
-
-### DP4 · Conoce AI PlayGrounds y aporta un producto
-
-**Estado:** A
-**H2:** La organización detrás de la colección
-
-**Copy propuesto — continuidad institucional sustentada:**
-
-Desde Lima, AI PlayGrounds conecta personas y conocimiento en IA. Sus cuatro campos de trabajo dan contexto a esta colección y a su comunidad.
-
-**Enlace:** Conocer AI PlayGrounds → Inicio. Integrado en el cierre; no reemplaza abrir las fichas del listado.
-
-**Texto condicionado — no publicable hasta confirmar postulación y revisión:** «¿Tienes un producto para proponer? Revisa los criterios y comparte su fuente original, quién lo creó y qué relación tiene con la IA. Enviar una propuesta no confirma su publicación».
-
-**CTA condicionado:** Proponer un producto → canal por confirmar.
-**Esquema operativo — no publicable:** criterios, datos del objeto/original/autoría/relación IA, permisos, remitente separado de creador, canal, responsable y revisión/continuidad. No formulario ni plazo de respuesta asumidos.
-
 ## Página: Investigación
 
 **URL propuesta:** `/investigacion/`. **Objetivo:** descubrir trabajos originales con contexto para decidir qué consultar. **Audiencia:** personas interesadas en ciencia/trabajos y autores/remitentes.
 **Estado de página:** función redactada; corpus, filtros y postulación pendientes. **Correspondencia E1:**4/4 secciones. **UI:** no aportada.
 
 **SEO title:** Investigación en IA y trabajos originales | AI PlayGrounds
-**Meta description:** Trabajos originales sobre IA o realizados con su apoyo: criterios de autoría, método, resultados y límites para seguir cada pregunta hasta su fuente.
-**H1:** Investigaciones y trabajos relacionados con IA
+**Meta description:** Conoce la investigación de AI PlayGrounds y su colección de trabajos originales sobre inteligencia artificial o realizados con su apoyo.
+**H1:** Exploramos nuevas preguntas con inteligencia artificial.
 
 ### DI1 · Universo y tipos
 
@@ -742,20 +519,20 @@ Desde Lima, AI PlayGrounds conecta personas y conocimiento en IA. Sus cuatro cam
 
 **Copy propuesto:**
 
-Esta colección está dedicada a trabajos originales sobre inteligencia artificial o realizados con su apoyo. Su punto de partida es la pregunta: qué intenta responder el trabajo, cómo la aborda y qué sostiene su fuente.
-
-Autoría, tipo, fecha, método y límites ayudan a leer cada aporte en su contexto. La relación con AI PlayGrounds se indica por separado, tanto en trabajos propios o vinculados como en externos. La revisión por pares solo se señala cuando está documentada.
+Desarrollamos y compartimos trabajos de investigación para comprender la IA, explorar sus aplicaciones y generar conocimiento.
 
 **Nota editorial — no publicable:** tipos y entradas concretas pendientes de corpus. No dar por propio todo el trabajo ni añadir una guía de citación de IA o de evaluación de artículos.
 
 ### DI2 · Exploración
 
 **Estado:** C
-**H2 propuesto:** Busca una pregunta que quieras comprender
+**H2:** Directorio de investigaciones
+
+**Estado sin entradas para revisión local:** Aún no hay investigaciones en el directorio.
 
 **Modelo editorial preparado — no publicable; sin opciones actuales:** por criterio, registrar nombre, significado, valor por trabajo, fuente y fecha de revisión. Tema/pregunta permite buscar pertinencia; tipo distingue la naturaleza del original; fecha/estado sitúan su versión; relación institucional aclara procedencia. Valores y soporte de filtros dependen del corpus, sin nuevas páginas.
 
-Por criterio se requiere significado, entradas que lo sustenten y responsable de mantenerlo. No inventar una clasificación de publicaciones, conteos, buscador o estados interactivos. Las herramientas bibliográficas, si se incluyen, corresponden a Productos, no a una entrada de investigación por ese uso.
+Por criterio se requiere significado, entradas que lo sustenten y responsable de mantenerlo. No inventar una clasificación de publicaciones, conteos, buscador o estados interactivos. Las herramientas bibliográficas, si se incluyen, corresponden a AI Labs, no a una entrada de investigación por ese uso.
 
 ### DI3 · Trabajos de la colección
 
@@ -792,8 +569,8 @@ AI Foundations, AI for Science, AI for Software y AI for Finance abren preguntas
 **Estado de página:** estructura y nombres confirmados; presentación personal provisional por permisos/materiales. **Correspondencia E1:**4/4 secciones. **UI:** no aportada; no perfiles individuales nuevos.
 
 **SEO title:** Equipo y organización | AI PlayGrounds
-**Meta description:** Las 15 personas de AI PlayGrounds: Leadership Team, cuatro verticales y funciones transversales. Nombres y responsabilidades dentro de la organización.
-**H1:** Las personas que impulsan AI PlayGrounds
+**Meta description:** Conoce al equipo de AI PlayGrounds y a las personas que aprenden, investigan, experimentan y construyen con inteligencia artificial.
+**H1:** Las personas que impulsan AI PlayGrounds.
 
 ### E1 · Quiénes sostienen AI PlayGrounds
 
@@ -801,24 +578,7 @@ AI Foundations, AI for Science, AI for Software y AI for Finance abren preguntas
 
 **Copy propuesto:**
 
-AI PlayGrounds reúne a 15 personas en su equipo. Sus responsabilidades se articulan entre el Leadership Team, las cuatro verticales y las funciones transversales.
-
-### E2 · Cómo nos organizamos para trabajar
-
-**Estado:** A
-**H2:** Campos de trabajo y responsabilidades
-
-**Copy propuesto:**
-
-El Leadership Team reúne las funciones de Strategy, AI y Product. Cada vertical cuenta con un liderazgo confirmado; las funciones transversales incluyen Relaciones Públicas y Product Specialist.
-
-| Parte de la estructura | Composición confirmada |
-|---|---|
-| Leadership Team | Head of Strategy, Head of AI y Head of Product |
-| Cuatro verticales | AI Foundations, AI for Software, AI for Science y AI for Finance |
-| Funciones transversales | Public Relations (Relaciones Públicas) y Product Specialist |
-
-**Nota editorial — no publicable:** no añadir responsabilidades detalladas, procesos de gobierno o acuerdos confidenciales. Los nombres se reúnen una sola vez por persona en la sección siguiente; una función adicional no crea otro registro personal.
+Somos un equipo que reúne distintas experiencias y conocimientos para aprender, investigar, experimentar y construir con inteligencia artificial.
 
 ### E3 · Personas y aportes
 
@@ -865,7 +625,7 @@ La comunidad general está abierta para conectar con personas interesadas en IA.
 
 ## Tipo de ficha: Ficha de producto
 
-**URL propuesta — patrón no publicable:** `/productos/{identificador-confirmado}/`, sujeto a inventario y validación de rutas. No es una instancia creada.
+**URL de ficha — pendiente de definición:** sujeta a inventario y validación de rutas. No es una instancia creada.
 **Objetivo:** evaluar un producto, atribuirlo correctamente y llegar a su destino real. **Audiencia:** personas que consultan un recurso específico.
 **Estado de plantilla:** 7/7 secciones con modelo preparado (C); cero instancias por ausencia de inventario. No se cuentan como copy público completo. R = requerido por registro; C = condicional acreditado; O = opcional autorizado. **UI:** no aportada.
 
@@ -883,7 +643,7 @@ La comunidad general está abierta para conectar con personas interesadas en IA.
 
 **Esquema por completar — no publicable:** nombre y descripción breve fiel al recurso, fuente que lo identifica y fecha de comprobación. H1 depende de ese nombre. No inventar marca, producto o número de usuarios.
 
-**Navegación común preparada, condicionada a ficha real:** Volver a Productos → Productos. No crear una URL de producto hasta tener registro y contenido suficientes.
+**Navegación común preparada, condicionada a ficha real:** Volver a AI Labs → AI Labs. No crear una URL de producto hasta tener registro y contenido suficientes.
 
 ### P2 · Problema, público y límites
 
@@ -961,7 +721,7 @@ La comunidad general está abierta para conectar con personas interesadas en IA.
 
 **Esquema por completar — no publicable:** relación documentada con una investigación, iniciativa o persona; tipo de vínculo, fuente y destino real. Omitir relaciones no acreditadas y evitar resúmenes repetidos; no borrar esta sección del modelo por falta de registros.
 
-**Acciones comunes preparadas para ficha real:** Conocer AI PlayGrounds → Inicio; Volver a Productos → Productos. La continuidad institucional no implica que AI PlayGrounds haya creado o implemente el recurso.
+**Acciones comunes preparadas para ficha real:** Conocer AI PlayGrounds → Inicio; Volver a AI Labs → AI Labs. La continuidad institucional no implica que AI PlayGrounds haya creado o implemente el recurso.
 
 **Condiciones del modelo — no publicable:** P1 nombre/descripción/fuente R; P2 necesidad, público, utilidad y límites pertinentes R; P3 descripción de área/tipo y relación IA con evidencia R, valores de filtros C; P5 creador/original/procedencia institucional R, vínculo Labs y remitente C; P6 estado/fecha R, uso documentado C; P7 situación de acceso/licencia/fuente R, destino de uso y precio C según existencia/relevancia; P9 navegación institucional R al crear la ficha, relaciones adicionales C. Imagen O autorizada. Un dato R ausente impide esa instancia, no significa que falte dirección del modelo. Presentar identificación/resumen, atributos y contexto según estas siete secciones; ninguna ficha o URL de ejemplo se crea sin objeto real.
 
@@ -1053,12 +813,13 @@ Los estados actuales de eventos, programas y acceso sí están confirmados por e
 |---|---|---|
 | Actividad histórica | Originales públicos H01–H04 si existen y materiales autorizados; responsable de organización | No bloquea el copy sustentado en declaración confirmada; sí agregar enlaces/imágenes no recibidos. Ponentes del Demo Day no identificados se omiten |
 | Iniciativas de Labs | Pregunta, enfoque, responsables, relación, estado, recursos y permisos; responsables de iniciativas | B3 y selecciones relacionadas; no afirmar iniciativas activas sin fuente |
-| Programas futuros | Todos los campos del modelo F4 por oferta; responsable Academy | Hoy sin programas públicos vigentes, no faltante a rellenar artificialmente. Necesario antes de anunciar una nueva oferta |
+| Programas futuros | Todos los campos del modelo de Formación por oferta; responsable Academy | Hoy sin programas públicos vigentes. Necesario antes de anunciar una nueva oferta |
+| Lista de espera de Academy | Configuración real de Turnstile, Google Sheets y Resend, privacidad, responsables y pruebas de extremo a extremo | Activar F7; mientras tanto no se reciben datos |
 | Nuevas capacidades técnicas | Evidencia propia, contexto, fuente/permiso y disponibilidad si se ofrece; responsable institucional | No impide EM3 histórico o consulta potencial; sí claims de implementación, desarrollo por encargo o consultoría no acreditados |
 | WhatsApp | Enlace exacto de invitación vigente; responsable comunitario | Activar «Unirme a la comunidad». Plataforma/acceso abierto definidos, URL aún no |
-| Formulario Empresas | Privacidad/política y destino legal, consentimiento si corresponde, implementación/recepción/error; propietario y desarrollo | Activar un único formulario, sus tres CTA y textos legales condicionados. Especificación editorial lista, no gestión interna definida |
+| Formulario Empresas | Privacidad/política y destino legal, consentimiento si corresponde, implementación/recepción/error; propietario y desarrollo | Activar la recepción del único formulario y los textos legales condicionados. Los cuatro CTA internos ya apuntan a EM6 |
 | Reglas y postulaciones | Normas propias si se incorporan; procesos/canales de propuesta de productos/trabajos aún no confirmados | No inventar reglas ni publicar acciones de postulación. Equipo interno cerrado: ninguna captación |
-| Productos | Identificación, utilidad, fuentes, creador, relación IA/institucional, estado, acceso/licencia y permisos; curación/creadores | DP2/DP3 y fichas reales; antes de poblar, enlazar o anunciar funciones de exploración |
+| Productos | Identificación, utilidad, fuentes, creador, relación IA/institucional, estado, acceso/licencia y permisos; curación/creadores | Directorio AI Labs y fichas reales; antes de poblar, enlazar o anunciar funciones de exploración |
 | Trabajos | Original, autores, tipo/fecha/estado, método/resultados/límites, vínculos y permisos; curación/autores | DI2/DI3 y fichas reales; no publicar originales ficticios o atribución automática |
 | Equipo | Autorizaciones por persona/dato; bio/aportes detallados, fotos y enlaces si se incluyen | E3 afectado; PR resuelto. La falta de materiales opcionales no exige inventarlos |
 | Colecciones sin entradas | Decisión editorial resuelta: conservar explicaciones/estructuras/modelos sin listados vacíos, filtros sin opciones, fichas ficticias, placeholders o entradas inventadas | No completa inventarios ni autoriza publicación. Las dependencias esenciales de los demás registros siguen vigentes |
@@ -1066,7 +827,7 @@ Los estados actuales de eventos, programas y acceso sí están confirmados por e
 
 ## Notas transversales para implementación posterior
 
-No se ha diseñado UI ni implementado el website. Las rutas internas son propuestas; Luma conserva originales externos verificables. WhatsApp espera URL exacta y el formulario, privacidad/ejecución. No copiar rótulos, modelos o tokens al website. Ajustar longitud al componente real, preservando datos/condiciones/voz; las tablas documentales no prescriben UI.
+Las notas y conteos siguientes corresponden al corte editorial original. Para la implementación vigente de Comunidad, consultar C1–C6 y su documentación técnica. Luma conserva los originales externos verificables. WhatsApp espera URL exacta y el formulario, privacidad/ejecución. No copiar rótulos, modelos o tokens al website. Ajustar longitud al componente real, preservando datos/condiciones/voz; las tablas documentales no prescriben UI.
 
 | Requisito pertinente | Afecta a / qué comprobar | Responsable propuesto / momento |
 |---|---|---|
@@ -1077,44 +838,45 @@ No se ha diseñado UI ni implementado el website. Las rutas internas son propues
 | Política de acceso automatizado | Propietario decide finalidades/proveedores; desarrollo verifica controles vigentes para búsqueda/recuperación y entrenamiento cuando se distingan | Propietario + desarrollo, antes del lanzamiento; no configuración ni permiso/bloqueo automático en esta entrega |
 | Verificación posterior de utilidad | Consultas/páginas en Search Console si hay acceso; apertura de ficha/salida al original o acción pertinente como señales indirectas, no prueba de uso o calidad. Referidos de IA no miden todas las citas | SEO/analítica/operaciones, después de publicación estable y con periodos comparables; acceso/configuración pendientes, sin garantías o tracking contratado |
 
-Notas locales: sin enlaces a unidades no identificadas, personas/materiales sin permiso o fichas sin original. Verificar destinos WhatsApp y recepción real del formulario, selección modificable y fallback manual. No imprimir futuras entradas vacías ni estados «contenido pendiente». En AI Labs, Productos e Investigación sin entradas se conservarán explicaciones y estructuras/modelos, sin listados vacíos, filtros sin opciones, fichas ficticias o placeholders públicos, según decisión editorial aprobada. Pruebas técnicas y de accesibilidad pendientes sobre implementación real.
+Notas locales: sin enlaces a unidades no identificadas, personas/materiales sin permiso o fichas sin original. Verificar destinos WhatsApp y recepción real del formulario, selección modificable y fallback manual. No imprimir futuras entradas vacías ni estados «contenido pendiente». En AI Labs e Investigación sin entradas se conservarán explicaciones y estructuras/modelos, sin listados vacíos, filtros sin opciones, fichas ficticias o placeholders públicos. Pruebas técnicas y de accesibilidad pendientes sobre implementación real.
 
 ## QA y estado de la entrega
 
-Se conservan ocho páginas, dos tipos de ficha y las 52 secciones con nombres/orden de E1. No se agregan páginas de eventos, programas, personas o formularios. El formulario vive en EM6 y sus subdivisiones no son secciones nuevas.
+La arquitectura vigente comprende siete páginas principales, dos tipos de ficha y 49 secciones. La página independiente Productos se elimina y su directorio pasa a AI Labs. El formulario de Empresas vive en EM6; el de Academy en F7, inactivo.
 
-### Estados recalculados de las 52 secciones
+### Estados de las 49 secciones tras E222-EM y la revisión de Formación
 
 | Página o tipo | A · institucional | B · histórico | C · modelo sin entradas | D · acción pendiente | E · dato esencial | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | Inicio | 5 | 1 | 0 | 0 | 0 | 6 |
-| Formación | 4 | 1 | 0 | 0 | 0 | 5 |
-| Empresas | 3 | 1 | 0 | 2 | 0 | 6 |
+| Formación | 5 | 1 | 0 | 1 | 0 | 7 |
+| Empresas | 3 | 1 | 0 | 1 | 0 | 5 |
 | Comunidad | 3 | 1 | 0 | 1 | 0 | 5 |
 | AI Labs | 4 | 0 | 1 | 0 | 0 | 5 |
-| Productos | 2 | 0 | 2 | 0 | 0 | 4 |
 | Investigación | 2 | 0 | 2 | 0 | 0 | 4 |
 | Equipo | 3 | 0 | 0 | 0 | 1 | 4 |
 | Ficha de producto | 0 | 0 | 7 | 0 | 0 | 7 |
 | Ficha de investigación | 0 | 0 | 6 | 0 | 0 | 6 |
-| **Total** | **26** | **4** | **18** | **3** | **1** | **52** |
+| **Total** | **25** | **4** | **16** | **3** | **1** | **49** |
 
-Son categorías principales, no porcentajes de publicación: 30 secciones de copy institucional/histórico para revisar; 18 modelos sin registros públicos; tres acciones preparadas editorialmente y una sección con autorización personal esencial pendiente. F4 y C3 incluyen además submodelos C para futuros programas/eventos sin entradas. E3 no depende de inventar bios o fotos; su E corresponde a permisos. C7 es A por su continuidad informativa, con estructura de incorporación solo interna e inactiva. DP4/DI4 tienen copy institucional A y propuesta de entradas inactiva, no captación confirmada.
+Son categorías principales, no porcentajes de publicación: 29 secciones de copy institucional/histórico; 16 modelos sin registros públicos; tres acciones pendientes y una sección con autorización personal esencial pendiente. Formación y C3 incluyen además submodelos C para futuros programas/eventos sin entradas. E3 no depende de inventar bios o fotos; su E corresponde a permisos. C7 es A por su continuidad informativa, con estructura de incorporación solo interna e inactiva. DI4 conserva una propuesta de entradas inactiva, no captación confirmada.
 
-### Resumen de la revisión v2.1
+### Resumen histórico de la revisión v2.1
+
+El punto 6 quedó actualizado en la sección Formación de este documento; los puntos 7–8 describen el corte histórico y quedaron sustituidos para Empresas por E222-EM.
 
 1. **Copy:** titulares más específicos, menos definiciones repetidas y CTA por tarea; páginas diferenciadas por identidad, participación, aprendizaje, relación institucional y evaluación de objetos.
 2. **Deck:** origen enero de 2025 en Lima, más de 30 eventos, tres coorganizaciones y bootcamp. Datos confirmados por responsable, sin afirmar inspección del HTML original. Cifras colectivas e inscritos conservan su unidad/alcance.
 3. **Luma:** recuperados los cuatro eventos, con fechas de abril/junio de 2026, modalidad, responsables, facilitadores disponibles, temática y originales canónicos. Went no se publica como asistencia ni se reabre el Demo Day por su botón de registro residual.
 4. **Inicio:** nuevo title/H1/propuesta, propósito más breve, cuatro verticales protagonistas, selección real de actividad, iniciativas con funciones distintas y cierre Comunidad/Empresas sin sesgo exclusivo a formación.
-5. **Comunidad:** acceso general abierto por WhatsApp, CTA «Unirme a la comunidad» con URL exacta pendiente. Historia separada de futuros; sin eventos próximos ni reclutamiento interno público.
+5. **Comunidad:** historial sincronizado con Luma, con el Workshop Práctico de Claude Code como destacado editorial. La vista de próximos queda fuera de la página por ahora. El CTA «Unirme a la comunidad» espera la URL de WhatsApp. No hay reclutamiento interno público.
 6. **Formación:** AI Engineering y Software with AI mantienen tareas distintas. Bootcamp 2025 histórico; no cursos o convocatorias públicas vigentes, waitlists o próximas ediciones inventadas. Modelo futuro completo.
 7. **Empresas:** las seis secciones cubren organización, cuatro ámbitos, trayectoria, AI Labs, formación personalizada y conversación institucional/comercial. Los hitos no se convierten en casos de implementación.
 8. **Formulario:** uno solo, ocho campos incluyendo privacidad condicional; tres CTA con tipo revisable/preseleccionable, ayudas, validación, recepción confirmada y error recuperable. Listo como especificación editorial, pendiente de privacidad y ejecución; sin gestión interna definida.
 9. **Equipo:** 15 registros únicos, Jhonatan con dos funciones, grafías conservadas y Appu Dávila en Public Relations (Relaciones Públicas). Sin bios, experiencia o fotos inventadas; permisos pendientes.
-10. **Colecciones:** AI Labs, Productos, Investigación y ambos tipos de ficha tienen modelos, atributos, condiciones y navegación preparados, sin objetos ficticios o catálogo lleno implícito.
+10. **Colecciones:** AI Labs, Investigación y ambos tipos de ficha tienen modelos, atributos, condiciones y navegación preparados, sin objetos ficticios o catálogo lleno implícito.
 11. **Estados:** 26 A / 4 B / 18 C / 3 D / 1 E. Modelo listo no equivale a contenido público completo; las dependencias permanecen junto a las secciones.
-12. **Pendientes:** WhatsApp exacto; privacidad/implementación del formulario; autorizaciones personales/materiales; inventarios futuros de iniciativas, productos e investigaciones. La presentación sin entradas de las tres colecciones queda resuelta por la decisión editorial aprobada, sin inventar registros.
+12. **Pendientes:** WhatsApp exacto; privacidad/implementación del formulario; autorizaciones personales/materiales; inventarios futuros de iniciativas, productos e investigaciones. AI Labs e Investigación conservan su presentación sin entradas, sin inventar registros.
 13. **Validación:** correspondencia de arquitectura/orden, roster, fuentes/atribución, destinos, metadatos, continuidad SEO y 48 preguntas, modelos y estados; enlaces/tablas/whitespace y controles de preservación. Sin nueva investigación SEO, créditos, implementación, commit o push.
 
 Las preguntas mejoran los bloques pertinentes sin convertirse en FAQs automáticas. Research → Keyword Map → E1 → E2 se conserva en la trazabilidad interna, con 13 clusters, 69 candidatas y 48 preguntas; los mercados siguen separados. La preparación editorial no garantiza rankings, tráfico o citación. Accesibilidad visual, funcionamiento del formulario, indexación y destinos finales se comprobarán sobre la implementación, no se certifican aquí.
@@ -1125,4 +887,4 @@ Las preguntas mejoran los bloques pertinentes sin convertirse en FAQs automátic
 
 Cierre autorizado por el responsable mediante «AI PlayGrounds — Cierre editorial de E2 v2.1», tras aplicar los dos H1 solicitados y registrar la decisión sobre colecciones sin entradas. Se mantiene la versión v2.1 y el resto del contenido aprobado.
 
-**Esta aprobación no autoriza publicación ni implementación.** Permanecen pendientes el enlace del WhatsApp general, privacidad e implementación del formulario de Empresas, autorizaciones y materiales del equipo e inventarios futuros de iniciativas, productos e investigaciones.
+**Esta aprobación no autoriza publicación ni implementación.** Permanecen pendientes el enlace del WhatsApp general, privacidad y activación operativa del formulario de Empresas, autorizaciones y materiales del equipo e inventarios futuros de iniciativas, productos e investigaciones.

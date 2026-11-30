@@ -1,0 +1,69 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import Checkbox from '../ui/Checkbox.astro';
+import Dropdown from '../ui/Dropdown.astro';
+import type { DirectoryFacet } from '../../data/directory';
+
+interface Props {
+  group: DirectoryFacet;
+  directory: string;
+  plural: string;
+  dropdown?: boolean;
+  advanced?: boolean;
+}
+const { group, directory, plural, dropdown, advanced = false } = Astro.props;
+---
+
+<div
+  class:list={['facet-wrap', { 'advanced-facet': advanced }]}
+  data-facet-wrap
+>
+  {advanced && (
+    <span class="facet-label" id={`${directory}-label-${group.key}`}>
+      {group.label}
+    </span>
+  )}
+  <Dropdown
+    class="facet"
+    name={`${directory}-facets`}
+    data-dropdown={dropdown || advanced || undefined}
+  >
+    <summary
+      slot="trigger"
+      class:list={[{ 'control dropdown-trigger': dropdown || advanced }]}
+      aria-labelledby={
+        advanced
+          ? `${directory}-label-${group.key} ${directory}-value-${group.key}`
+          : undefined
+      }
+    >
+      {advanced ? (
+        <span id={`${directory}-value-${group.key}`} data-facet-summary>
+          Todas
+        </span>
+      ) : (
+        group.label
+      )}
+      <ChevronDown class="size-icon-chevron" aria-hidden="true" />
+    </summary>
+    <fieldset slot="panel" class="facet-options">
+      <legend class="sr-only">{group.label}</legend>
+      {group.options.map(([value, label]) => (
+        <label>
+          <Checkbox
+            native
+            name={group.key}
+            {value}
+            data-facet
+            data-advanced={advanced || undefined}
+          />
+          <span data-option-label>{label}</span>
+          <span class="option-count" data-option-count>
+            <span aria-hidden="true">0</span>
+            <span class="sr-only">0 {plural}</span>
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  </Dropdown>
+</div>

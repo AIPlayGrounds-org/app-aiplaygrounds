@@ -1,0 +1,28 @@
+---
+import { Layers } from '@lucide/astro';
+import type { verticals } from '../../data/labs-schema';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  vertical: (typeof verticals)[number];
+  as?: 'span' | 'li';
+}
+const { vertical, as: Tag = 'span' } = Astro.props;
+const verticalColors = {
+  'AI Foundations': 'foundations',
+  'AI for Software': 'software',
+  'AI for Science': 'science',
+  'AI for Finance': 'finance',
+} as const;
+---
+
+<Badge
+  as={Tag}
+  class="vertical"
+  variant={verticalColors[vertical]}
+  size="editorial"
+  lang="en"
+>
+  <Layers slot="icon" class="size-icon-sm" aria-hidden="true" />
+  {vertical}
+</Badge>

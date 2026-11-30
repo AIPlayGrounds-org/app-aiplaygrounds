@@ -1,0 +1,68 @@
+<script>
+  import '../../motion/mount';
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scene-waiting]:not([data-scene='horizon']),
+    [data-scene-waiting] :is([data-footer-identity], [data-footer-nav]) > *,
+    [data-scene-waiting][data-scene='horizon'] [data-scene-art],
+    [data-scene-preflight]
+      :is(
+        [data-scene='lift'],
+        [data-scene='catalog'],
+        [data-scene='signal'],
+        [data-scene='icon'],
+        [data-scene='cinematic'],
+        [data-scene='sweep'],
+        [data-scene='editorial'],
+        [data-scene='portrait']
+      ):not([data-motion-manual] *),
+    [data-scene-preflight]
+      [data-scene='horizon']:not([data-motion-manual] *)
+      :is([data-footer-identity] > *, [data-footer-nav] > *, [data-scene-art]) {
+      opacity: 0;
+    }
+  }
+  [data-scene='lift'],
+  [data-scene='icon'],
+  [data-scene='signal'] {
+    --motion-stagger-scene: var(--motion-stagger-deep);
+  }
+  [data-scene='catalog'],
+  [data-scene='editorial'],
+  [data-portrait='horizontal'] {
+    --motion-stagger-scene: var(--motion-stagger-catalog);
+  }
+  [data-scene='cinematic'] {
+    --motion-stagger-scene: var(--motion-stagger-cinematic);
+  }
+  [data-portrait='vertical'] {
+    --motion-stagger-scene: var(--motion-stagger-portrait);
+  }
+  [data-scene='metrics'] {
+    --motion-stagger-scene: var(--motion-stagger-metric);
+  }
+  [data-scene] [data-word] {
+    display: inline-block;
+  }
+  [data-scene='kinetic'] [data-word] {
+    transform-origin: center bottom;
+  }
+  .motion-heading-line {
+    display: block;
+  }
+  @property --motion-rule-progress {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 100%;
+  }
+  [data-motion-rule-active] {
+    border-image: linear-gradient(
+        var(--motion-rule-direction, to bottom),
+        var(--line) var(--motion-rule-progress),
+        transparent var(--motion-rule-progress)
+      )
+      1;
+  }
+</style>

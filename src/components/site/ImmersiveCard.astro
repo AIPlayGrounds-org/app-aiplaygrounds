@@ -1,0 +1,111 @@
+---
+import Card from '../ui/Card.astro';
+import GeoEditorialArt from './GeoEditorialArt.astro';
+import type { workspaceArt } from './geo-workspace';
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  description: string;
+  value: keyof typeof workspaceArt;
+}
+const { title, eyebrow, description, value } = Astro.props;
+---
+
+<Card
+  class="immersive-card"
+  surface="inherit"
+  density="none"
+  edge="outline"
+  data-scene="cinematic"
+>
+  <div class="scene" data-scene-art>
+    <GeoEditorialArt variant={value} class="workspace" />
+  </div>
+  <div class="overlay">
+    <div class="panel" data-scene-copy>
+      <p class="eyebrow">{eyebrow}</p>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </div>
+</Card>
+
+<style>
+  .immersive-card {
+    --inset: clamp(0.5rem, 1.4vw, 1rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template: 'scene' 1fr / minmax(0, 1fr);
+    min-width: 0;
+    border-radius: var(--radius-large);
+    /* Only the edge below the square artwork is visible if the panel needs more height. */
+    background: var(--geo-workspace-desk);
+  }
+  .immersive-card::before {
+    content: '';
+    grid-area: scene;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .scene {
+    z-index: -1; /* design-exception: Coloca el paisaje tras el contenido dentro de su contexto aislado. */
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .workspace {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .overlay {
+    grid-area: scene;
+    align-self: end;
+    min-width: 0;
+    /* Keep the bases of the equipment above the panel, even when copy wraps. */
+    padding: 64% var(--inset) var(--inset);
+  }
+  .panel {
+    padding: clamp(1rem, 2.4vw, 2rem);
+    padding-block: clamp(
+      var(--space-control),
+      1.8vw,
+      calc(var(--space-unit) * 6)
+    );
+    border: var(--stroke-default) solid var(--line);
+    border-radius: var(--editorial-radius);
+    background: var(--editorial-card);
+  }
+  h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  }
+  p {
+    color: var(--secondary-text);
+  }
+  .eyebrow {
+    margin-bottom: var(--space-inline);
+    font-size: var(--type-label);
+    font-weight: var(--weight-heading);
+    color: var(--editorial-sand-ink);
+  }
+  h3 + p {
+    margin-top: var(--space-related);
+    max-width: 50ch;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .workspace {
+      transform-origin: center top;
+      transition: scale var(--duration-media-immersive)
+        var(--editorial-ease-out);
+    }
+    .immersive-card:hover .workspace {
+      scale: calc(1 + var(--motion-media-zoom-subtle));
+    }
+  }
+</style>

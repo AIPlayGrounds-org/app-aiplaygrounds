@@ -2,7 +2,9 @@
 
 **Vigencia E221-C · 05/11/2026:** E2 v2.1 **APROBADO EDITORIALMENTE** por el mensaje humano «Cierre editorial de E2 v2.1», tras los dos ajustes H1 y la decisión de colecciones sin entradas registrados en §15. No autoriza publicación ni implementación. E1 v2.2 permanece snapshot aprobado e intacto; B2, Gate B e investigación se conservan. §§1–14 mantienen los cortes anteriores y sus dependencias no sustituidas.
 
-**Fecha:** 05/11/2026. **Estado: dirección APROBADA mediante E1 v2.2 por E122 (Prompt4/4).**8 páginas,2 tipos y52 secciones vinculantes; E2 v2 se desarrolla como borrador para revisión. Gate A conservado y Gate B aprobado GB22; [B2](../01-brief-diagnostico/diagnostico-b2.md) conservada. Las menciones PROPUESTA de las tablas describen el corte de diseño aprobado,salvo condiciones factuales/operativas aún pendientes. No son permiso de publicación de datos. Contrato SEO/AEO/GEO v1:requisitos definidos,datos y ejecución pendientes. [Snapshot v2.1](revision-e1-v2.2/previous/estrategia-v2.1.md) histórico.
+**Decisión posterior del usuario:** la arquitectura vigente tiene siete páginas principales; AI Labs es el directorio de productos y Productos deja de ser una página independiente. Se conservan Investigación y los dos modelos de ficha, sin instancias ficticias; la ruta de las fichas de producto queda pendiente. Esta decisión sustituye las referencias anteriores a ocho páginas y a Productos como directorio independiente. La aprobación anterior no autoriza publicación.
+
+**Fecha histórica:** 05/11/2026. **Estado: dirección APROBADA mediante E1 v2.2 por E122 (Prompt4/4).**8 páginas,2 tipos y52 secciones vinculantes; E2 v2 se desarrolla como borrador para revisión. Gate A conservado y Gate B aprobado GB22; [B2](../01-brief-diagnostico/diagnostico-b2.md) conservada. Las menciones PROPUESTA de las tablas describen el corte de diseño aprobado,salvo condiciones factuales/operativas aún pendientes. No son permiso de publicación de datos. Contrato SEO/AEO/GEO v1:requisitos definidos,datos y ejecución pendientes. [Snapshot v2.1](revision-e1-v2.2/previous/estrategia-v2.1.md) histórico.
 
 ## 1. Estado y decisiones de partida
 
@@ -13,6 +15,8 @@ Fuentes vigentes: [B1](../01-brief-diagnostico/diagnostico-b1.md), B2, [Research
 **Se propone revisar:** secciones, orden, énfasis, preguntas y recorridos dentro de esas páginas. Inicio introduce identidad/comunidad antes de oportunidades; conserva una sección independiente de verticales antes de Labs. Equipo amplía contexto de organización sin publicar gobierno interno. Formación presenta AI Academy. No se propone cambiar el inventario de páginas.
 
 **Precedencia:** GB22 > decisiones anteriores compatibles e internos aprobados B1/B2 > esta propuesta > Research/inferencias > v1 histórico. GB22 sustituye el sesgo exclusivamente formativo de Empresas, completa estructura humana y exige CTA contextual; no confirma inventarios, bios, permisos o canales. El [archivo](../../archive/v1-2026-10/README.md) permanece íntegro. No se comunica estructura jurídica futura, remuneración, comisiones o mecanismos internos.
+
+**Vigencia localizada · E222-EM:** para `/empresas/` prevalecen el bloque vigente de Empresas de este documento y su [proyección E2](../../entregables-cliente/02-contenido-web/contenido-web.md#página-empresas). Las referencias de cortes anteriores a las cuatro verticales, seis secciones o campos adicionales explican el estado anterior; no rigen esta implementación ni cambian otras páginas.
 
 ## 2. Resultado que debe conseguir la web
 
@@ -212,14 +216,15 @@ Dudas de nivel/modalidad/disponibilidad se resuelven en F1/F3/F4/F5. Se conserva
 
 ### Empresas · encaje y conversación (EM)
 
-| Orden / ID | Sección | Objetivo | Qué comunica / contenido esperado | Evidencia/condición | Dependencia |
-|---|---|---|---|---|---|
-| 1 EM1 | AI PlayGrounds para organizaciones | Reconocer identidad y relevancia | Organización impulsada por comunidad; propósito,campos y posibilidades de relación. No presentación exclusiva de proveedor formativo | C01/GB22 | Sin claim de experiencia genérico |
-| 2 EM2 | Cuatro verticales y ámbitos de aplicación | Situar una necesidad en un campo | Cuatro unidades V en orden confirmado:Foundations modelos/métodos y evaluación; Software procesos de desarrollo; Science preguntas/procesos científicos; Finance problemas/procesos financieros. Por campo:ámbito y límites,conexión a evidencia si existe. Aplicación temática no es servicio ofrecido | C02; C06/C07 para ejemplos propios | No catálogo de consultoría/implementación |
-| 3 EM3 | Capacidades y experiencia acreditadas | Evaluar qué se puede sostener | Registros CAP:tarea,contexto/persona/objeto que acredita,fuente/fecha/permiso,límites. Cargo o nombre de vertical no acreditan delivery; diferenciar capacidad de disponibilidad comercial | C03/C06/C07 | Evidencia requerida; no logos/casos ficticios |
-| 4 EM4 | Productos, iniciativas y oportunidades | Explorar trabajo y posibles relaciones | Selección de D/N/W relevantes con procedencia/estado y destino a ficha,Labs o colección; OP separa oportunidad potencial de oferta disponible confirmada. Priorizar propio/vinculado acreditado. Sin inventar convocatoria o trabajo por encargo | C06/C07/C08 | Inventario y condiciones de oportunidad |
-| 5 EM5 | AI Academy para equipos | Reconocer la posibilidad formativa | Formación como una relación posible; líneas/tareas y alcance acreditado,detalle de programas en Formación para no duplicar catálogo. Sin personalización,fechas o certificados asumidos | C02/C05/C06 | Oferta y alcance vigentes |
-| 6 EM6 | Conversemos sobre tu contexto | Facilitar conversación institucional o comercial | X con necesidad/contexto/contacto mínimos propuestos,canal/responsable/privacidad y siguiente paso reales. No enviar solicitud de servicio inexistente. Mientras falte operación,esquema no publicable y rutas a Equipo/Formación para explorar | C06/C08 | Canal/atención/proceso; sin compromiso de respuesta |
+**E222-EM · 23/11/2026 · APROBADO para Empresas:** el recorrido identifica formas de colaboración, aporta evidencia sin duplicar hitos y conduce a una consulta mínima. Sustituye el esquema E221 para esta página; el research histórico no se recalcula.
+
+| ID | Bloque | Decisión |
+|---|---|---|
+| EM1 | Hero inmersivo | Posicionamiento y acceso a EM6 (sin elegir tipo) o EM2. |
+| EM2 | Colaboración | Dos vías, institucional y comercial, desde las tarjetas. Retira las cuatro verticales duplicadas. |
+| EM3 | Respaldo | Evidencia institucional y formativa ya acreditada; remite a I4 sin repetir hitos. |
+| EM4 | Iniciativas | AI Labs, AI Academy e Investigación. EM5 se conserva como ancla de la card Academy, que preselecciona comercial en EM6. |
+| EM6 | Contacto | Un formulario, cinco campos requeridos, cuatro entradas; selección modificable. Activación pendiente de privacidad y recepción. |
 
 ### AI Labs · iniciativas y experimentación (B)
 
@@ -498,6 +503,19 @@ Muestras de aplicación, **no copy definitivo de E2**:
 | Producto | «Consulta quién lo creó, qué papel tiene la IA y cuáles son sus condiciones de acceso». No garantiza acceso |
 | Investigación | «Explora la pregunta, el enfoque y los límites del trabajo antes de ir al original». No avala hallazgos |
 | Estado de acción | «Enviar una solicitud no confirma tu incorporación». Usar solo si existe proceso de solicitud |
+
+### Criterios editoriales para heroes de acceso
+
+Aplican a Equipo (E1), AI Labs (B1), Investigación (DI1) y Comunidad (C1).
+
+- El H1 comunica el propósito o la propuesta de valor de la página.
+- La descripción complementa el título en un único párrafo breve.
+- Usar un lenguaje cercano, claro y participativo.
+- Evitar cifras variables, estructuras organizacionales y detalles operativos innecesarios.
+- No describir cómo se organiza la página ni qué campos contienen sus fichas.
+- Evitar frases filosóficas, metafóricas o poéticas que no aporten claridad.
+- Los heroes de acceso no contienen botones ni llamadas a la acción.
+- Los copys aprobados se implementan literalmente, sin reformularlos durante el diseño visual.
 
 ## 10. Dependencias y pendientes
 

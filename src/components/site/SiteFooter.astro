@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import { inicioImages } from '../../assets/inicio';
+import SceneMotion from './SceneMotion.astro';
+
+interface Props {
+  animate?: boolean;
+}
+const { animate = true } = Astro.props;
+
+const groups = [
+  {
+    title: 'Organización',
+    links: [
+      ['Comunidad', '/comunidad/'],
+      ['Equipo', '/equipo/'],
+    ],
+  },
+  {
+    title: 'Iniciativas',
+    links: [
+      ['AI Academy', '/formacion/'],
+      ['AI Labs', '/ai-labs/'],
+      ['Investigación', '/investigacion/'],
+    ],
+  },
+  {
+    title: 'Empresas',
+    links: [
+      ['Alianzas institucionales', '/empresas/#alianzas-institucionales'],
+      ['Soluciones y servicios de IA', '/empresas/#soluciones-servicios-ia'],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [['Política de privacidad', '/privacidad/']],
+  },
+];
+---
+
+<footer class="footer" data-scene={animate ? 'horizon' : undefined}>
+  <div class="site-container footer-inner">
+    <div class="footer-intro" data-footer-identity>
+      <a class="footer-brand" href="/" translate="no">
+        <img
+          src="/logo-ai-playgrounds.svg"
+          alt="AI PlayGrounds"
+          width="545"
+          height="135"
+        />
+      </a>
+      <p>
+        AI PlayGrounds es una organización enfocada en inteligencia artificial,
+        impulsada por su comunidad.
+      </p>
+      <p class="copyright">
+        © 2026 AI PlayGrounds. Todos los derechos reservados.
+      </p>
+    </div>
+    <nav aria-label="Navegación del pie de página" data-footer-nav>
+      {groups.map(({ title, links }) => (
+        <div>
+          <h2>{title}</h2>
+          {links.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="landscape-frame">
+    <div class="landscape-motion" data-scene-art>
+      <Image
+        src={inicioImages.footer}
+        alt=""
+        format="webp"
+        widths={[480, 768, 1024, 1440, 2092]}
+        sizes="(max-width: 650px) 650px, 100vw"
+        loading="lazy"
+        class="landscape"
+      />
+    </div>
+  </div>
+</footer>
+<SceneMotion />
+<style>
+  .footer {
+    container: footer / inline-size;
+    background: var(--home-surface, var(--background));
+    border-block-start: var(--stroke-default) solid var(--line);
+    overflow: hidden;
+  }
+  .footer-inner {
+    display: grid;
+    align-items: start;
+    gap: calc(var(--space-unit) * 8);
+    padding-block: calc(var(--space-unit) * 15) calc(var(--space-unit) * 14);
+  }
+  .footer-intro {
+    max-width: 24rem;
+  }
+  .footer-brand {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+  .footer-brand img {
+    inline-size: 13rem;
+    block-size: auto;
+  }
+  .footer-intro p {
+    font-size: var(--type-label);
+    margin-top: var(--space-stack);
+    color: var(--secondary-text);
+  }
+  .footer-intro .copyright {
+    margin-block-start: var(--space-stack);
+    font-size: var(--type-caption);
+    color: var(--muted-foreground);
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-stack);
+  }
+  nav h2 {
+    font: var(--weight-medium) var(--type-label) var(--font-sans);
+    margin: 0 0 var(--space-stack);
+  }
+  nav a {
+    display: block;
+    font-size: var(--type-label);
+    margin-block: var(--space-control);
+    color: var(--secondary-text);
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  .landscape-frame {
+    position: relative;
+    overflow: hidden;
+    height: clamp(8rem, 13vw, 13rem);
+    pointer-events: none;
+  }
+  .landscape {
+    position: absolute;
+    display: block;
+    width: max(100%, 650px);
+    max-width: none;
+    height: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .landscape-motion {
+    position: absolute;
+    inset: 0;
+  }
+  @container footer (min-width: 48rem) {
+    .footer-inner {
+      padding-block: calc(clamp(3rem, 4vw, 3.75rem) + var(--space-control) * 2)
+        calc(var(--space-unit) * 15);
+    }
+    nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--space-stack);
+    }
+  }
+  @container footer (min-width: 64rem) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      padding-block-end: calc(var(--space-unit) * 16);
+    }
+  }
+  /* Below this width two navigation columns compress the longest labels. */
+  @container footer (max-width: 18rem) {
+    nav {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import FormField from '../composed/FormField.astro';
+import Button from '../ui/Button.astro';
+import Checkbox from '../ui/Checkbox.astro';
+import { contactLimits } from '../../data/organization-contact';
+import { publicFormConfig } from '../../data/form-public-config';
+import { websiteForms } from '../../data/website-forms';
+
+const config = publicFormConfig('empresas', Astro.url);
+---
+
+<form
+  id="organization-contact"
+  class="contact-form"
+  action={websiteForms.empresas.endpoint}
+  method="post"
+  aria-labelledby="contact-title"
+  aria-describedby="contact-privacy"
+  data-cta-origin="direct"
+  data-inquiry-field="inquiryType"
+  data-website-form
+  data-state="disabled"
+  data-sitekey={config?.sitekey}
+  data-policy-version={config?.policyVersion}
+  data-privacy-url={config?.privacyUrl}
+>
+  <fieldset class="contact-fields" disabled={Boolean(config)}>
+    <legend class="sr-only">Datos de la consulta</legend>
+    <FormField
+      id="contact-type"
+      name="inquiryType"
+      kind="select"
+      label="Tipo de consulta"
+      error="Selecciona el tipo de consulta."
+      data-scene-row
+    >
+      <option value="">Selecciona el tipo de consulta</option>
+      <option value="institutional">Alianza institucional</option>
+      <option value="commercial">Oportunidad comercial</option>
+    </FormField>
+    <div class="contact-pair">
+      <FormField
+        id="contact-name"
+        name="name"
+        label="Nombre completo"
+        autocomplete="name"
+        maxLength={contactLimits.name}
+        error="Escribe tu nombre completo."
+        data-scene-row
+      />
+      <FormField
+        id="contact-organization"
+        name="organization"
+        label="Organización o empresa"
+        autocomplete="organization"
+        maxLength={contactLimits.organization}
+        error="Indica tu organización o empresa."
+        data-scene-row
+      />
+    </div>
+    <FormField
+      id="contact-email"
+      name="email"
+      kind="email"
+      label="Correo electrónico"
+      autocomplete="email"
+      maxLength={contactLimits.email}
+      error="Escribe tu correo electrónico."
+      data-scene-row
+    />
+    <FormField
+      id="contact-message"
+      name="message"
+      kind="textarea"
+      label="¿Qué te gustaría conversar?"
+      placeholder="Cuéntanos brevemente tu propuesta o necesidad."
+      maxLength={contactLimits.message}
+      rows={3}
+      error="Cuéntanos brevemente qué tienes en mente."
+      data-scene-row
+    />
+    {config && (
+      <label
+        class="flex items-start gap-(--space-inline) text-(--secondary-text) text-[length:var(--type-label)]"
+        data-scene-row
+      >
+        <Checkbox name="consent" value="yes" size="sm" class="shrink-0" />
+        <span>
+          Quiero recibir correos sobre el tema de mi consulta. Es opcional y
+          puedo darme de baja cuando quiera.
+        </span>
+      </label>
+    )}
+  </fieldset>
+  <p class="contact-note">* Campos obligatorios.</p>
+  <p id="contact-privacy">
+    Usaremos tus datos para responder tu consulta. Revisa la{' '}
+    <a href="/privacidad/">política de privacidad</a>.
+  </p>
+  {config && (
+    <>
+      <div data-turnstile></div>
+      <noscript>
+        <p>Activa JavaScript para verificar y enviar la consulta.</p>
+      </noscript>
+    </>
+  )}
+  <Button type="submit" variant="primary" disabled data-scene-row>
+    Enviar consulta
+  </Button>
+  <p class="sr-only" role="status" data-validation-status></p>
+  <p
+    role="status"
+    tabindex="-1"
+    class="submission-status"
+    data-form-status
+    data-feedback-arrive
+  >
+    {config ? '' : 'El formulario no está disponible en este momento.'}
+  </p>
+</form>
+
+<script>
+  import '../../scripts/website-forms';
+</script>
+
+<style>
+  .contact-form {
+    min-width: 0;
+    --form-message-min-height: 6rem;
+  }
+  .contact-note,
+  #contact-privacy {
+    color: var(--secondary-text);
+    font-size: var(--type-label);
+  }
+  #contact-privacy a {
+    text-decoration: underline;
+  }
+  .contact-fields,
+  .contact-pair {
+    display: grid;
+    gap: var(--space-control);
+    min-width: 0;
+  }
+  .contact-note,
+  #contact-privacy,
+  [data-turnstile]:not(:empty),
+  .contact-form > :global(button),
+  .submission-status:not(:empty) {
+    margin-top: var(--space-stack);
+  }
+  form[data-state='error'] .submission-status {
+    color: var(--error);
+  }
+  form[data-state='success'] .submission-status {
+    color: var(--success);
+  }
+  @media (min-width: 60rem) {
+    .contact-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

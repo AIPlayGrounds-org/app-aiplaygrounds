@@ -1,0 +1,124 @@
+---
+import CompactHeroArt from './CompactHeroArt.astro';
+import OpeningMotion from './OpeningMotion.astro';
+import type { CompactHeroVariant } from './compact-hero-art';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  variant: CompactHeroVariant;
+  label?: string;
+}
+const { id, title, description, variant, label } = Astro.props;
+const context = {
+  construction: ['labs', 'grove'],
+  exploration: ['research', 'lilac'],
+  convergence: ['team', 'grove'],
+  connection: ['community', 'rose'],
+}[variant];
+---
+
+<section
+  {id}
+  class="compact-hero site-container"
+  data-variant={variant}
+  data-scene="geo"
+  style={{
+    '--hero-ink': `var(--editorial-${context[1]}-ink)`,
+    '--hero-surface': `var(--geo-${context[0]}-surface)`,
+  }}
+>
+  <OpeningMotion />
+  <div class="hero-copy">
+    {label && <span class="hero-label">{label}</span>}
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <div class="hero-art">
+    <CompactHeroArt {id} {variant} />
+  </div>
+</section>
+
+<style>
+  /* The sticky header's negative margin is intentional for immersive pages.
+     Reserve its height and a narrow gutter only for this opening. */
+  :global(main#contenido):has(> .compact-hero) {
+    padding-block-start: calc(
+      var(--site-header-height) + clamp(0.75rem, 1.6vw, 1.5rem)
+    );
+  }
+  .compact-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 48%) minmax(0, 47%);
+    column-gap: 5%;
+    min-block-size: clamp(17.5rem, 25vw, 21.25rem);
+    background: var(--hero-surface);
+    /* The approved terrain surface is light even inside a dark preview. */
+    color: var(--web-light-text);
+    border: var(--stroke-default) solid
+      color-mix(in oklab, var(--line) 70%, var(--editorial-background));
+    border-radius: var(--editorial-radius);
+  }
+  .hero-copy {
+    align-self: center;
+    padding-inline-start: clamp(1.125rem, 3.3vw, 3rem);
+    padding-block: calc(var(--space-unit) * 9);
+  }
+  .hero-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control);
+    margin-block-end: var(--space-related);
+    color: var(--hero-ink);
+    font-size: var(--type-body-small);
+    font-weight: var(--weight-heading);
+  }
+  .hero-label::after {
+    content: '';
+    inline-size: 2rem;
+    border-block-start: var(--stroke-default) solid currentColor;
+  }
+  h1 {
+    max-inline-size: 45.625rem;
+    font-size: var(--type-compact-hero);
+    overflow-wrap: break-word;
+  }
+  p {
+    max-inline-size: 40.625rem;
+    margin-block-start: var(--space-stack);
+    color: var(--web-light-secondary-text);
+    font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+  }
+  .hero-art {
+    min-inline-size: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .compact-hero[data-opening-pending] .hero-art {
+      opacity: 0;
+    }
+  }
+  /* Keep a dedicated artwork row when the two columns no longer fit the copy. */
+  @media (max-width: 46rem) {
+    .compact-hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-block-size: 0;
+    }
+    .hero-copy {
+      padding-inline: clamp(1.125rem, 3.3vw, 3rem);
+      padding-block: calc(var(--space-unit) * 7) var(--space-stack);
+    }
+    h1 {
+      font-size: var(--type-compact-hero-mobile);
+      text-wrap: pretty;
+    }
+    .hero-art {
+      block-size: clamp(9.0625rem, 25vw, 12rem);
+    }
+  }
+</style>

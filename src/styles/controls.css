@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+@layer utilities {
+  [data-field] {
+    --ds-input-color: var(--input);
+    font-family: inherit;
+    box-shadow: none;
+  }
+  [data-field]::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  [data-field][aria-invalid='true'] {
+    --ds-input-color: var(--error);
+  }
+  [data-field='editorial'] {
+    width: 100%;
+    height: auto;
+    min-height: var(--field-height);
+    padding: var(--field-padding);
+    font: inherit;
+    font-size: max(var(--type-control), 1em);
+    color: var(--foreground);
+    background: var(--editorial-background);
+    transition:
+      border-color var(--duration-control) var(--motion-ease-standard),
+      background-color var(--duration-control) var(--motion-ease-standard);
+  }
+  select:is([data-field='editorial'], [data-field='inline'])::-picker(select) {
+    appearance: auto;
+  }
+  select[data-field='editorial'] {
+    appearance: auto;
+    display: block;
+  }
+  @media (max-width: 22rem) {
+    select[data-field='editorial'] {
+      padding-inline: var(--space-related);
+      font-size: var(--type-control);
+    }
+  }
+  textarea[data-field='editorial'] {
+    min-height: var(--form-message-min-height, var(--field-message-height));
+    resize: vertical;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-field='editorial']:enabled:hover {
+      background-color: var(--editorial-card);
+    }
+  }
+  [data-field='inline'] {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    box-shadow: none;
+  }
+  [data-field='inline']:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-feedback-arrive]:not([hidden], :empty) {
+    animation: feedback-arrive var(--duration-feedback)
+      var(--motion-ease-standard);
+  }
+}
+
+@keyframes feedback-arrive {
+  from {
+    opacity: 0;
+  }
+}

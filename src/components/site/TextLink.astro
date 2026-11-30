@@ -1,0 +1,90 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { HTMLAttributes } from 'astro/types';
+import { isExternalWebLink } from '../../utils/external-link.mjs';
+
+type Props = HTMLAttributes<'a'> & { sweepPart?: number };
+const {
+  class: className,
+  sweepPart,
+  href,
+  target,
+  rel,
+  ...attributes
+} = Astro.props;
+const external = isExternalWebLink(href, Astro.url);
+const opensNewTab = external || target === '_blank';
+const safeRel = opensNewTab
+  ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(
+      ' ',
+    )
+  : rel;
+---
+
+<a
+  class:list={['text-link', className]}
+  {...attributes}
+  {href}
+  target={external ? '_blank' : target}
+  rel={safeRel}
+>
+  {sweepPart !== undefined ? (
+    <span class="link-visual" data-sweep-part={sweepPart}>
+      <slot />
+      <ArrowUpRight aria-hidden="true" data-card-arrow />
+    </span>
+  ) : (
+    <>
+      {attributes['data-scene-actions'] ? (
+        <span data-scene-link-text>
+          <slot />
+        </span>
+      ) : (
+        <slot />
+      )}
+      <ArrowUpRight aria-hidden="true" data-card-arrow />
+    </>
+  )}
+  {external && target !== '_blank' && (
+    <span class="sr-only"> (abre en una pestaña nueva)</span>
+  )}
+</a>
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-inline);
+    min-height: 44px;
+    font-size: var(--type-control);
+    font-weight: var(--weight-medium);
+  }
+  .link-visual {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+  }
+  .text-link :global(svg) {
+    width: var(--icon-chevron);
+    height: var(--icon-chevron);
+    flex: none;
+  }
+  .text-link:is(:focus-visible, :active) {
+    text-decoration-thickness: 0.14em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .text-link:focus-visible :global(svg) {
+      --surface-motion: 1;
+    }
+    .text-link:active :global(svg) {
+      --surface-motion: 1;
+      --arrow-x: var(--motion-arrow-pressed-x);
+      --arrow-y: var(--motion-arrow-pressed-y);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .text-link:hover:not(:active) :global(svg) {
+        --surface-motion: 1;
+      }
+    }
+  }
+</style>

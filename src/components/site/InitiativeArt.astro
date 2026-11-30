@@ -1,0 +1,117 @@
+---
+import { initiativeArt, type InitiativeVariant } from './initiative-art';
+
+interface Props {
+  id: string;
+  variant: InitiativeVariant;
+}
+const { id, variant } = Astro.props;
+const { route, pieces } = initiativeArt[variant];
+const maskId = (index: number) => `${id}-ink-${index}`;
+const grid = [
+  ...Array.from({ length: 15 }, (_, index) => `M${12 + index * 22} 8V162`),
+  ...Array.from({ length: 8 }, (_, index) => `M8 ${8 + index * 22}H332`),
+].join('');
+---
+
+<svg
+  {id}
+  data-initiative-art
+  viewBox="0 0 340 170"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    {pieces.map(
+      ({ tag: Shape, geometry, dash, start, duration }, index) =>
+        dash && (
+          <mask
+            id={maskId(index)}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="340"
+            height="170"
+          >
+            <Shape
+              {...geometry}
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+              stroke-linecap="round"
+              data-construct-stroke={duration}
+              data-construct-start={start}
+              data-dash-mask={maskId(index)}
+            />
+          </mask>
+        ),
+    )}
+  </defs>
+  <path
+    d={grid}
+    stroke="currentColor"
+    stroke-width=".5"
+    opacity=".18"
+    data-construct-grid
+  />
+  <g stroke-linecap="round" stroke-linejoin="round">
+    {pieces.map(
+      (
+        {
+          tag: Shape,
+          geometry,
+          dash,
+          start,
+          duration,
+          fill,
+          opacity = 1,
+          strokeWidth = 1.25,
+        },
+        index,
+      ) => (
+        <Shape
+          {...geometry}
+          fill={
+            fill === 'surface'
+              ? 'var(--path-wash)'
+              : fill
+                ? 'currentColor'
+                : 'none'
+          }
+          fill-opacity={fill ? opacity : undefined}
+          stroke={fill ? undefined : 'currentColor'}
+          stroke-width={fill ? undefined : strokeWidth}
+          stroke-dasharray={dash}
+          opacity={fill ? undefined : opacity}
+          data-construct-start={start}
+          data-construct-stroke={fill || dash ? undefined : duration}
+          data-construct-fill={fill ? opacity : undefined}
+          data-dashed-piece={dash ? maskId(index) : undefined}
+        />
+      ),
+    )}
+  </g>
+  <path d={route} data-signal-path visibility="hidden" />
+  <g opacity="0" data-signal>
+    <path
+      d={route}
+      data-signal-trace
+      stroke="currentColor"
+      stroke-width="1.25"
+      stroke-linecap="round"
+    />
+    <g data-signal-traveler fill="currentColor">
+      <circle r="8" opacity=".45" />
+      <circle r="3.3" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    inline-size: 96%;
+    block-size: 100%;
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import GeoEditorialFrame from './GeoEditorialFrame.astro';
+import {
+  compactHeroArt,
+  researchSnow,
+  subscriptionValley,
+  type CompactHeroVariant,
+} from './compact-hero-art';
+
+interface Props {
+  id: string;
+  variant: CompactHeroVariant | 'subscription-valley';
+}
+const { id, variant } = Astro.props;
+const valley = variant === 'subscription-valley';
+const layers = valley ? subscriptionValley : compactHeroArt[variant];
+const fade = valley
+  ? undefined
+  : { id: `${id}-geo`, middle: 0.13, opacity: 0.4, end: 0.36 };
+const snowCaps = variant === 'exploration' ? researchSnow : [];
+const snowClip = (index: number) => `${id}-geo-snow-clip-${index}`;
+---
+
+<GeoEditorialFrame
+  data-compact-motion
+  viewBox={valley ? '0 0 800 160' : '0 0 640 340'}
+  preserveAspectRatio={valley ? 'xMinYMax meet' : 'xMaxYMax meet'}
+  {fade}
+  class="compact-terrain"
+>
+  <Fragment slot="defs">
+    {snowCaps.map(({ silhouette }, index) => (
+      <clipPath id={snowClip(index)}>
+        <path d={silhouette} />
+      </clipPath>
+    ))}
+  </Fragment>
+  {layers.map((layer, index) => {
+    const cap = snowCaps[index];
+    const order = variant === 'exploration' && index === 2 ? 3 : index;
+    return (
+      <g data-geo-layer={order}>
+        {cap ? (
+          <>
+            <g data-geo-terrain>
+              {layer.map((surface) => (
+                <path {...surface} />
+              ))}
+            </g>
+            <g clip-path={`url(#${snowClip(index)})`}>
+              <g data-geo-snow-counter>
+                <g data-geo-snow>
+                  {cap.shapes.map((surface) => (
+                    <path {...surface} />
+                  ))}
+                </g>
+              </g>
+            </g>
+          </>
+        ) : (
+          layer.map((surface) => <path {...surface} />)
+        )}
+      </g>
+    );
+  })}
+</GeoEditorialFrame>
+
+<style>
+  .compact-terrain {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+</style>

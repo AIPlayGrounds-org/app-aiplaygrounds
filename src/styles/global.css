@@ -1,0 +1,165 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+@import './theme.css';
+@import './card-interactions.css';
+@import './controls.css';
+
+@source '../components';
+@source '../layouts';
+@source '../pages';
+@source '../scripts';
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../assets/fonts/inter-tight-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/geist-mono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@theme inline {
+  --spacing: var(--space-unit);
+  --text-caption: var(--type-caption);
+  --text-label: var(--type-label);
+  --text-body-small: var(--type-body-small);
+  --radius-control: var(--radius-small);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-chevron: var(--icon-chevron);
+  --spacing-icon-md: var(--icon-md);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-icon-xl: var(--icon-xl);
+  --font-sans: 'Inter Tight', Arial, sans-serif;
+  --font-heading: 'Space Grotesk', Arial, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--surface-elevated);
+  --color-card-foreground: var(--foreground);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--line);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-outline: var(--outline);
+  --color-focus-ring: var(--focus-ring);
+  --color-destructive: var(--destructive);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+}
+
+html {
+  --site-header-height: 4.5rem;
+  scroll-padding-block-start: var(--site-header-height);
+  background: var(--background);
+  color: var(--foreground);
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+body[data-editorial] {
+  --home-background: var(--editorial-background);
+  --home-surface: var(--editorial-surface);
+  --home-card: var(--editorial-card);
+  background: var(--home-background);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--type-display);
+  line-height: var(--leading-display);
+}
+h2 {
+  font-size: var(--type-headline);
+  line-height: var(--leading-heading);
+}
+h3 {
+  font-size: var(--type-title);
+  line-height: var(--leading-title);
+}
+.directory-card-title {
+  font-size: var(--type-card-title);
+  text-wrap: pretty;
+}
+a:not([data-slot='button']) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+a:not([data-slot='button']):hover {
+  text-decoration-thickness: 0.14em;
+}
+:focus-visible {
+  outline: var(--stroke-focus) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+.site-container {
+  width: min(100% - 2 * var(--layout-gutter), var(--container-site));
+  margin-inline: auto;
+}
+.section-space {
+  padding-block: var(--space-section);
+}
+.text-measure {
+  max-width: var(--measure-reading);
+}
+.skip-link {
+  position: absolute;
+  z-index: var(--layer-skip);
+  inset-block-start: 0.75rem;
+  inset-inline-start: 1rem;
+  padding: var(--space-control) var(--space-stack);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { spinnerSizes } from './options';
+
+const sizes = {
+  xs: 'ds-loading-xs',
+  sm: 'ds-loading-sm',
+  md: 'ds-loading-md',
+  lg: 'ds-loading-lg',
+  xl: 'ds-loading-xl',
+};
+interface Props extends HTMLAttributes<'span'> {
+  size?: (typeof spinnerSizes)[number];
+  label?: string;
+}
+const { size = 'md', label, class: className, ...rest } = Astro.props;
+---
+
+<span
+  {...rest}
+  role={label ? 'status' : undefined}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <span
+    class:list={[
+      'ds-loading ds-loading-spinner align-middle',
+      sizes[size],
+      className,
+    ]}
+    aria-hidden="true"
+  ></span>
+  {label && <span class="sr-only">{label}</span>}
+</span>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .ds-loading {
+      animation: none;
+    }
+  }
+</style>
