@@ -2,32 +2,36 @@
 
 ## Estado real
 
-El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El despliegue
-actual es manual: versión `4fd4fa22-5f88-48ca-83f2-67e9306f1560`, registrada
-como formularios deshabilitados. No se ha establecido su correspondencia con
-un commit. Workers Builds y previews privadas todavía no están configurados.
-No publicar automáticamente hasta reconciliar las variables remotas y
-verificar el primer PR. Access y las previews privadas están en standby y no
-bloquean la integración; no se crearán previews públicas.
+El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. Workers
+Builds está conectado al repositorio `AIPlayGrounds-org/app-aiplaygrounds`.
+La versión manual anterior `4fd4fa22-5f88-48ca-83f2-67e9306f1560` es una
+referencia de recuperación; no se ha establecido su correspondencia con un
+commit. Access y las previews privadas están en standby; no se crearán previews
+públicas.
 
-Flujo previsto: rama temporal → PR → GitHub Actions `quality`
+Flujo: rama temporal → PR → GitHub Actions `quality`
 → squash a `main` → Workers Builds → Worker y dominio existentes. No hay
 staging. GitHub Actions no despliega. `quality` ejecuta `npm run ci:check` con
 Node de `.nvmrc`; el comando incluye lint, formato, Astro, tipos del Worker,
 contenido, Design System, tests con mocks, build, dry-run y auditoría de salida.
 El dry-run no verifica configuración remota.
 
-## Configuración pendiente de Workers Builds
+## Cloudflare Workers Builds
 
-Conectar el repositorio y el Worker existentes, raíz `/`, rama de producción
-`main`, Node 24.22.2 y dependencias reproducibles. Configurar el build para
-ejecutar las validaciones obligatorias antes de desplegar; `ci:check` ya incluye
-`npm run build`. Usar Wrangler local y reconciliar primero rutas, bindings,
-límites y variables remotas. `wrangler deploy --keep-vars` conserva variables
-administradas remotamente; verificar colisiones y valores efectivos antes del
-primer despliegue. Los secretos existentes se conservan en despliegues normales,
-pero comprobar nombres y configuración sin imprimir valores. No conectar con
-un trigger que despliegue el `main` antiguo.
+Configuración comunicada por el administrador: rama de producción `main`, raíz
+`/`, Node 24.22.2, caché de build habilitada y token
+`aiplaygrounds-production-builds`. El comando de build es `npm run ci:check`
+(incluye `npm run build`) y el comando de deployment es
+`npx wrangler deploy --keep-vars`. Las previews están deshabilitadas.
+Workers Builds instala dependencias desde el lockfile; GitHub Actions ejecuta
+`npm ci`. Un fallo del build impide el deployment.
+
+El flag `--keep-vars` conserva variables administradas remotamente; los secretos
+se conservan en despliegues normales. Antes de cambios de configuración, revisa
+rutas, bindings, límites y colisiones de variables sin imprimir secretos. Tras
+cada merge, consulta **Workers & Pages → aiplaygrounds-website → Builds** y
+comprueba el commit, resultado del build y versión desplegada. GitHub Actions
+no realiza deployments.
 
 El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
 integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo no

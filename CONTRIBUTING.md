@@ -29,4 +29,5 @@ aprobaciones obligatorias y, si corresponde, CODEOWNERS en la protección de
 
 El catálogo y las reglas del Design System están en `DESIGN.md` y `AGENTS.md`.
 Consulta el [estado de deployment](docs/deployment/README.md) antes de operar
-Cloudflare: la automatización y las previews privadas aún no están habilitadas.
+Cloudflare: Workers Builds despliega `main`; las previews privadas siguen
+deshabilitadas.
