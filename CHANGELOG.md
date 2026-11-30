@@ -6,9 +6,10 @@ y versiones [SemVer](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Añadido
-- Website Astro, Design System local, formularios con integraciones y política de privacidad 1.0.
+- Website Astro, Design System, formularios con integraciones y política de privacidad 1.0.
 - Guías iniciales de contribución y operación de deployment.
-- Sitemap público generado por Astro y anunciado en robots.txt; el catálogo permanece exclusivamente local.
+- Sitemap público generado por Astro y anunciado en robots.txt; el catálogo se
+  compila en un subárbol privado con controles en el navegador.
 
 ### Seguridad
 - Formularios deshabilitados por defecto; producción los habilita explícitamente.

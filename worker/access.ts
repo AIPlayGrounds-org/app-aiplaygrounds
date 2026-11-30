@@ -24,8 +24,12 @@ export async function hasAccess(
 
 export function isDesignSystemPath(pathname: string): boolean {
   try {
-    const decoded = decodeURIComponent(pathname).replaceAll('\\', '/');
-    return /^\/design-system(?:\/|$|\.html$)/i.test(decoded);
+    const parts: string[] = [];
+    for (const segment of decodeURIComponent(pathname).split(/[/\\]/)) {
+      if (segment === '..') parts.pop();
+      else if (segment && segment !== '.') parts.push(segment);
+    }
+    return /^(?:design-system|design-system\.html)$/i.test(parts[0] ?? '');
   } catch {
     return true;
   }

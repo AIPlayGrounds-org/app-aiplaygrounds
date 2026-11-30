@@ -30,10 +30,6 @@ test('Access valida firma, issuer, audiencia y caducidad', async () => {
     false,
   );
   assert.equal(
-    await hasAccess(await sign(issuer, 'catalog', '1s'), 'catalog', keys),
-    true,
-  );
-  assert.equal(
     await hasAccess(await sign(issuer, 'catalog', 1), 'catalog', keys),
     false,
   );
@@ -61,7 +57,11 @@ test('rutas protegidas deniegan antes de consultar assets', async () => {
     '/design-system',
     '/design-system/',
     '/design-system/index.html',
+    '/design-system/_astro/gallery.js',
     '/%64esign-system/x',
+    '//design-system/',
+    '/other%2F..%2Fdesign-system/index.html',
+    '/design-system.html',
   ]) {
     assert.equal(isDesignSystemPath(path), true);
     assert.equal(

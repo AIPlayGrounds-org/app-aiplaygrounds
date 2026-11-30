@@ -411,3 +411,121 @@ export function selection(entry: Entry, query: URLSearchParams) {
     }),
   );
 }
+
+export const buttonIcons = {
+  arrow: { name: 'ArrowRight', motion: 'right' },
+  'up-right': { name: 'ArrowUpRight', motion: 'up-right' },
+  down: { name: 'ArrowDown', motion: 'down' },
+  plus: { name: 'Plus', motion: undefined },
+} as const;
+
+export function buttonIcon(symbol: string) {
+  return buttonIcons[symbol as keyof typeof buttonIcons] ?? buttonIcons.arrow;
+}
+
+export function structuralControls(name: string) {
+  const controls = components[name].controls ?? {};
+  // Keep the largest option sets out of the template product. The browser
+  // applies their shared class maps and clones the requested button icon.
+  if (name === 'Button') return ['element', 'state', 'icon'];
+  if (name === 'Badge') return ['appearance', 'icon', 'indicator'];
+  return Object.keys(controls);
+}
+
+export function variantKey(name: string, values: Record<string, string>) {
+  return structuralControls(name)
+    .map((control) => values[control])
+    .join(':');
+}
+
+export function structuralVariants(
+  name: string,
+  defaults: Record<string, string>,
+) {
+  return structuralControls(name).reduce(
+    (variants, key) =>
+      variants.flatMap(
+        (values) =>
+          components[name].controls?.[key].map((value) => ({
+            ...values,
+            [key]: value,
+          })) ?? [],
+      ),
+    [defaults],
+  );
+}
+
+const propValue = ([key, val]: [string, unknown]) =>
+  val === true ? ` ${key}` : typeof val === 'string' ? ` ${key}="${val}"` : '';
+
+export function snippet(name: string, values: Record<string, string>) {
+  if (name === 'Button') {
+    const icon = buttonIcon(values.symbol);
+    const attrs = Object.entries({
+      variant: values.variant,
+      size: values.size,
+      shape: values.shape !== 'default' && values.shape,
+      fullWidth: values.width === 'full',
+      href: values.element === 'link' && '#overview',
+      disabled: values.state === 'disabled',
+      loading: values.state === 'loading',
+      iconMotion: values.icon !== 'none' && icon.motion,
+      iconOnly: values.icon === 'only',
+      'aria-label': values.icon === 'only' && 'Continuar',
+    })
+      .map(propValue)
+      .join('');
+    const svg = (slot?: string) =>
+      `<${icon.name}${slot ? ` slot="${slot}"` : ''} aria-hidden="true" />`;
+    if (values.icon === 'only')
+      return `<Button${attrs}>\n  ${svg()}\n</Button>`;
+    const content = [
+      values.icon === 'leading' && svg('leading'),
+      'Continuar',
+      values.icon === 'trailing' && svg('trailing'),
+    ].filter(Boolean);
+    return `<Button${attrs}>\n  ${content.join('\n  ')}\n</Button>`;
+  }
+  const { appearance, density, state, ...other } = values;
+  if (['Input', 'Textarea', 'Select'].includes(name)) {
+    const invalid = state === 'invalid';
+    const attrs = Object.entries({
+      appearance,
+      density,
+      disabled: state === 'disabled',
+      'aria-invalid': invalid && 'true',
+      'aria-describedby': invalid && 'tema-error',
+    })
+      .map(propValue)
+      .join('');
+    const tag = `<${name} id="tema" name="topic"${attrs}`;
+    const control =
+      name === 'Select'
+        ? `${tag}>\n  <option>Formación</option>\n  <option>Investigación</option>\n</Select>`
+        : `${tag}${name === 'Textarea' ? ' rows={3}' : ''} />`;
+    const message = invalid
+      ? '\n<p id="tema-error">Selecciona o ingresa un tema válido.</p>'
+      : '';
+    return `<Label for="tema">Tema de interés</Label>\n${control}${message}`;
+  }
+  if (name === 'Card')
+    return `<Card${Object.entries(values).map(propValue).join('')}>\n  <h3>Estado del proyecto</h3>${values.interaction !== 'static' ? '\n  <a href="#usage-guidelines" data-card-link>Ver detalles</a>' : ''}\n</Card>`;
+  if (name === 'Badge')
+    return `<Badge${Object.entries({
+      variant: other.variant,
+      size: other.size,
+      appearance,
+      indicator: other.indicator === 'on',
+    })
+      .map(propValue)
+      .join(
+        '',
+      )}>\n  ${values.icon === 'leading' ? '<Info slot="icon" class="size-icon-sm" aria-hidden="true" />\n  ' : ''}Disponible\n</Badge>`;
+  if (name === 'Alert')
+    return `<Alert tone="${values.tone}" appearance="${appearance}">\n  <Info slot="icon" class="size-icon-md" aria-hidden="true" />\n  <span>Revisa el estado del proyecto.</span>\n</Alert>`;
+  if (name === 'Tooltip')
+    return `<Tooltip descriptionId="tip" description="Guarda una copia local" placement="${values.placement}">\n  <Button aria-describedby="tip">Exportar</Button>\n</Tooltip>`;
+  if (name === 'Dropdown')
+    return `<Dropdown label="Opciones" align="${values.align}">\n  <ul>\n    <li><a href="#foundations">Foundations</a></li>\n    <li><a href="#usage-guidelines">Guía de uso</a></li>\n  </ul>\n</Dropdown>`;
+  return components[name].example;
+}

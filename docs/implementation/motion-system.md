@@ -21,7 +21,7 @@ No había bucles de `requestAnimationFrame` propios ni animación pública ligad
 - `src/motion/tokens.ts` lee variables CSS con tipos; convierte segundos o milisegundos a números para Anime.js. Las variables pueden variar en el ámbito de un elemento sin duplicar valores en TypeScript.
 - `preferences.ts` habilita movimiento solo con WAAPI disponible, documento visible y preferencia compatible. `motionLifetime()` limpia efectos activos ante reducción, ocultación del documento y navegación. `reveal.ts` conserva las entradas editoriales anteriores. `mount.ts` observa las secuencias coordinadas y `patterns.ts` carga solo el patrón solicitado. `scene.ts` centraliza tiempos y tokens; `native-sequence.ts` gobierna las pistas nativas y `sequence.ts` reserva el timeline JS para el trazo SVG. `interactions.ts` comparte los disparadores con la galería.
 - El HTML parte en el estado final. Los componentes Astro importan los módulos en scripts del navegador. Un fallo de carga deja contenido e imagen completos. Una animación coordinada se puede revertir sin reiniciar contenido ni callbacks de otras instancias.
-- Los experimentos viven en `src/design-system/`; solo `/design-system/` los registra en desarrollo. Cada sección distingue tecnología, API, tokens, nota de accesibilidad y caso de uso. Las muestras públicas usan los módulos y componentes reales.
+- Los experimentos viven en `src/design-system/`; solo `/design-system/` los registra, tanto en Astro local como en el catálogo protegido por Access. Cada sección distingue tecnología, API, tokens, nota de accesibilidad y caso de uso. Las muestras públicas usan los módulos y componentes reales.
 
 ## Tokens efectivos
 
@@ -111,7 +111,7 @@ Las secuencias de entrada parten del HTML completo y duran una sola entrada. El 
 
 ## Verificación
 
-- `npm run ci:check` con Node 24.22.2: 31 pruebas unitarias, build estático y dry run del Worker. La auditoría de salida verifica que el catálogo y sus experimentos no se publiquen.
+- `npm run ci:check` con Node 24.22.2: pruebas unitarias, build estático y dry run del Worker. La auditoría de salida verifica que el catálogo y sus experimentos no aparezcan en las rutas públicas.
 - Playwright probó las siete páginas públicas y el catálogo a 320, 390, 768 y 1440 px; también formularios, filtros, búsqueda y navegación. Comparadas con `66a0667` en estado final, las 45 capturas públicas no mostraron diferencias de píxeles.
 - [`review-motion.js`](../../scripts/review-motion.js) recibe una página Playwright y el origen de `astro dev`. Recorre los modos del playground, scrubbing, progreso por scroll, teclado, puntero y preferencia reducida. Se comprobó que el hero es visible sin JS. El recorrido de atrás/adelante funcionó, pero Chromium headless informó que bfcache estaba deshabilitada en ese entorno; la rama de restauración se probó emitiendo `pageshow` con `persisted: true` y verificando que no duplicara efectos.
 - Capturas del playground: [móvil](visual-review/motion/motion-390.webp), [tablet](visual-review/motion/motion-768.webp), [escritorio](visual-review/motion/motion-1440.webp) y [capas SVG en tema oscuro](visual-review/motion/motion-svg.webp).

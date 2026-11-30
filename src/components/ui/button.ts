@@ -19,3 +19,13 @@ export const buttonSizes = {
   lg: 'ds-btn-lg',
   xl: 'ds-btn-xl',
 } as const;
+
+export const buttonShapeClass = (
+  shape: 'square' | 'circle' | undefined,
+  iconOnly?: boolean,
+) =>
+  shape === 'circle'
+    ? 'ds-btn-circle'
+    : (shape === 'square' || iconOnly) && 'ds-btn-square';
+
+export const buttonFullWidthClass = 'ds-btn-block';

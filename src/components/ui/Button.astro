@@ -1,7 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import Spinner from './Spinner.astro';
-import { buttonVariants, buttonSizes } from './button';
+import {
+  buttonVariants,
+  buttonSizes,
+  buttonShapeClass,
+  buttonFullWidthClass,
+} from './button';
 import { isExternalWebLink } from '../../utils/external-link.mjs';
 
 type AccessibleName =
@@ -63,10 +68,8 @@ if (
     'ds-btn ui-button',
     buttonVariants[variant],
     buttonSizes[size],
-    shape === 'circle'
-      ? 'ds-btn-circle'
-      : (shape === 'square' || iconOnly) && 'ds-btn-square',
-    fullWidth && 'ds-btn-block',
+    buttonShapeClass(shape, iconOnly),
+    fullWidth && buttonFullWidthClass,
     link && unavailable && 'ds-btn-disabled',
     className,
   ]}
