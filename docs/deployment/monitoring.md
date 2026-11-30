@@ -81,16 +81,14 @@ una hora. El administrador las configuró en **Alerts → Monitors**.
 
 | Monitor | Umbral y ventana | Frecuencia de ejecución |
 | --- | --- | --- |
-| AIPG - HTTP 5xx | ≥ 1, ventana de 1 minuto | cada 5 minutos según la API |
+| AIPG - HTTP 5xx | ≥ 1, ventana de 1 minuto | cada minuto |
 | AIPG - Form Integration Errors | ≥ 1, ventana de 1 minuto | cada minuto |
 | AIPG - Worker Exceptions | ≥ 1, ventana de 1 minuto | cada minuto |
 
-El administrador indicó una ejecución cada minuto, pero la API devolvió
-`execution_interval: 5m` en dos lecturas tras el cambio; la descripción textual
-de la política también conserva el umbral anterior. Confirmar y corregir la
-frecuencia en el dashboard como mantenimiento operativo. Mientras tanto, al
-evaluar un minuto cada cinco puede dejar intervalos sin observar. Además usa
-un dataset de tráfico adaptativamente muestreado y cuenta respuestas del host
+La API confirma `execution_interval: 1m`; la descripción textual de la
+política conserva un umbral y frecuencia anteriores y no refleja sus filtros
+efectivos. El monitor usa un dataset de tráfico adaptativamente muestreado y
+cuenta respuestas del host
 público, no exclusivamente excepciones del Worker. Revisar la ventana si se
 requiere el umbral original. El hostname excluye las previews en otros dominios;
 los dos monitores de logs filtran `environment=production`. Estos filtros se
