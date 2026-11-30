@@ -5,6 +5,7 @@ import TextLink from './TextLink.astro';
 import SceneMotion from './SceneMotion.astro';
 
 interface Props {
+  id?: string;
   title: string;
   description: string;
   tone: 'grove' | 'sand';
@@ -13,11 +14,11 @@ interface Props {
   ctaId: string;
   inquiryType: 'institutional' | 'commercial';
 }
-const { title, description, tone, href, label, ctaId, inquiryType } =
+const { id, title, description, tone, href, label, ctaId, inquiryType } =
   Astro.props;
 ---
 
-<div data-scene="lift" class="collaboration-scene">
+<div {id} data-scene="lift" class="collaboration-scene">
   <Card
     as="article"
     surface="inherit"

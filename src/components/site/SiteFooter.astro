@@ -14,23 +14,26 @@ const groups = [
     links: [
       ['Comunidad', '/comunidad/'],
       ['Equipo', '/equipo/'],
-      ['Empresas', '/empresas/'],
     ],
   },
   {
     title: 'Iniciativas',
     links: [
-      ['Formación', '/formacion/'],
+      ['AI Academy', '/formacion/'],
       ['AI Labs', '/ai-labs/'],
+      ['Investigación', '/investigacion/'],
     ],
   },
   {
-    title: 'Explorar',
+    title: 'Empresas',
     links: [
-      ['Productos', '/ai-labs/#B3'],
-      ['Investigación', '/investigacion/'],
-      ['Política de privacidad', '/privacidad/'],
+      ['Alianzas institucionales', '/empresas/#alianzas-institucionales'],
+      ['Soluciones y servicios de IA', '/empresas/#soluciones-servicios-ia'],
     ],
+  },
+  {
+    title: 'Legal',
+    links: [['Política de privacidad', '/privacidad/']],
   },
 ];
 ---
@@ -51,7 +54,7 @@ const groups = [
         impulsada por su comunidad.
       </p>
       <p class="copyright">
-        © 2026 Fundación AI PlayGrounds. Todos los derechos reservados.
+        © 2026 AI PlayGrounds. Todos los derechos reservados.
       </p>
     </div>
     <nav aria-label="Navegación del pie de página" data-footer-nav>
@@ -82,15 +85,16 @@ const groups = [
 <SceneMotion />
 <style>
   .footer {
+    container: footer / inline-size;
     background: var(--home-surface, var(--background));
     border-block-start: var(--stroke-default) solid var(--line);
     overflow: hidden;
   }
   .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: calc(var(--space-unit) * 12);
-    padding-block: calc(var(--space-unit) * 15) calc(var(--space-unit) * 8);
+    display: grid;
+    align-items: start;
+    gap: calc(var(--space-unit) * 8);
+    padding-block: calc(var(--space-unit) * 15) calc(var(--space-unit) * 14);
   }
   .footer-intro {
     max-width: 24rem;
@@ -109,14 +113,15 @@ const groups = [
     color: var(--secondary-text);
   }
   .footer-intro .copyright {
-    margin-block-start: var(--space-control);
+    margin-block-start: var(--space-stack);
     font-size: var(--type-caption);
     color: var(--muted-foreground);
   }
   nav {
     display: grid;
-    grid-template-columns: repeat(3, minmax(6rem, 1fr));
-    gap: clamp(2rem, 5vw, 6rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-stack);
   }
   nav h2 {
     font: var(--weight-medium) var(--type-label) var(--font-sans);
@@ -152,37 +157,27 @@ const groups = [
     position: absolute;
     inset: 0;
   }
-  @media (min-width: 48.01rem) {
+  @container footer (min-width: 48rem) {
     .footer-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
       padding-block: calc(clamp(3rem, 4vw, 3.75rem) + var(--space-control) * 2)
-        calc(var(--space-unit) * 16);
+        calc(var(--space-unit) * 15);
     }
     nav {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: clamp(1rem, 3vw, 3rem);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--space-stack);
     }
   }
-  @media (max-width: 48rem) {
+  @container footer (min-width: 64rem) {
     .footer-inner {
-      flex-direction: column;
-    }
-    nav {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-stack);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      padding-block-end: calc(var(--space-unit) * 16);
     }
   }
-  @media (48rem < width < 60rem) {
-    .footer-inner {
-      padding-top: calc(clamp(3rem, 4vw, 3.75rem) + var(--space-stack));
-      padding-bottom: calc(var(--space-unit) * 12);
-    }
-  }
-  @media (max-width: 23rem) {
+  /* Below this width two navigation columns compress the longest labels. */
+  @container footer (max-width: 18rem) {
     nav {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
     }
   }
 </style>
