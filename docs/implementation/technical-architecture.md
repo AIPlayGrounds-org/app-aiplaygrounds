@@ -15,6 +15,10 @@ Contenido público preparado explícitamente desde E2 en Content Collections de 
 
 Empresas, AI Academy y Comunidad usan el Worker compartido para validar Turnstile, guardar en Sheets y sincronizar o confirmar por Resend. La [guía de los formularios](website-forms.md) recoge el contrato y las condiciones de activación.
 
+La [analítica del website](website-analytics.md) usa eventos tipados y
+adaptadores de navegador condicionados por entorno y consentimiento. La
+recopilación permanece desactivada hasta la etapa 10.
+
 Dirección visual web: superficies mayormente claras (~75 %) y cortes oscuros (~25 %) como orientación global, no cuota por página. La marca canónica sigue siendo predominantemente oscura; la extensión light es una propuesta de aplicación, no una modificación del manual.
 
 CI valida cada PR sin secretos. Previews efímeros, protegidos y sin datos/canales productivos; producción solo después de la autorización final. Se planifican únicamente **A1 arquitectura, A2 dirección visual implementada y A3 publicación final**. Los permisos y datos que se recopilen durante el trabajo no se convierten en nuevas puertas de aprobación de etapas.

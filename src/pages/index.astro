@@ -32,10 +32,10 @@ import { verticals } from '../data/verticals';
       title="Aprendemos, investigamos, experimentamos y construimos con IA."
       description="AI PlayGrounds es una organización enfocada en inteligencia artificial, impulsada por su comunidad."
     >
-      <Button href="/comunidad/" variant="primary">
+      <Button href="/comunidad/" variant="primary" data-cta="home_community">
         Ir a la comunidad
       </Button>
-      <Button href="/ai-labs/" variant="outline">
+      <Button href="/ai-labs/" variant="outline" data-cta="home_labs">
         Explorar AI Labs
       </Button>
     </ImmersiveHero>
@@ -51,10 +51,14 @@ import { verticals } from '../data/verticals';
           organización y sus cuatro verticales de trabajo.
         </p>
         <div class="links">
-          <TextLink href="/comunidad/#C3" data-scene-actions>
+          <TextLink
+            href="/comunidad/#C3"
+            data-cta="home_history"
+            data-scene-actions
+          >
             Actividades de la comunidad
           </TextLink>
-          <TextLink href="/equipo/" data-scene-actions>
+          <TextLink href="/equipo/" data-cta="home_team" data-scene-actions>
             Nuestro equipo
           </TextLink>
         </div>
@@ -179,6 +183,7 @@ import { verticals } from '../data/verticals';
           title="AI Labs · experimentación e iniciativas tempranas"
           description="Conoce nuestros experimentos y prototipos, quiénes los impulsan y en qué etapa están."
           href="/ai-labs/"
+          ctaId="initiative_labs"
           label="Explorar AI Labs"
         />
         <InitiativeCard
@@ -187,6 +192,7 @@ import { verticals } from '../data/verticals';
           title="AI Academy · aprendizaje con dos enfoques"
           description="Amplía lo que puedes construir: usa IA para desarrollar software (Software with AI) o incorpórala en tus aplicaciones y comprueba cómo funciona (AI Engineering)."
           href="/formacion/"
+          ctaId="initiative_academy"
           label="Ver las líneas de AI Academy"
         />
         <InitiativeCard
@@ -195,6 +201,7 @@ import { verticals } from '../data/verticals';
           title="Para organizaciones"
           description="Alianzas institucionales, oportunidades comerciales y formación personalizada para equipos. Una conversación permite situar cada posibilidad en el contexto de tu organización."
           href="/empresas/"
+          ctaId="initiative_business"
           label="AI PlayGrounds para organizaciones"
         />
       </InitiativeGrid>

@@ -55,6 +55,11 @@ const surfaceMotion = panoramic || Boolean(illustration);
             iconMotion={surfaceMotion ? 'up-right' : undefined}
             data-surface-motion={surfaceMotion || undefined}
             data-scene-actions
+            data-cta={
+              button.variant === 'primary'
+                ? 'closing_primary'
+                : 'closing_secondary'
+            }
           >
             {button.label}
             {surfaceMotion && <ArrowUpRight aria-hidden="true" />}

@@ -36,3 +36,11 @@ dry-run confirma el estado remoto.
 no es un secreto. El issuer está fijado a
 `https://rapid-boat-4149.cloudflareaccess.com` en `worker/access.ts`. El Worker
 deniega si falta la audiencia o el JWT no es válido.
+
+## Analítica opcional
+
+Las variables públicas de GA4, Clarity y Cloudflare Web Analytics son de build
+y se definen en `.env.example`. Los switches son falsos por defecto; no
+configurar las variables de los proveedores en previews. Para los nombres,
+valores y requisitos de consentimiento, consulta
+[Analítica del website](../implementation/website-analytics.md).

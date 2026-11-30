@@ -18,6 +18,7 @@ const { title, description, bodyClass, editorial, noindex } = Astro.props;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="strict-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link
       rel="preload"
@@ -47,6 +48,5 @@ const { title, description, bodyClass, editorial, noindex } = Astro.props;
 </html>
 
 <script>
-  import { trackLinks } from '../scripts/analytics';
-  trackLinks(document, location.pathname);
+  import '../scripts/analytics-client';
 </script>

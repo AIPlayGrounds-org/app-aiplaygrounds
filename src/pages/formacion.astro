@@ -45,6 +45,7 @@ const metrics = [
     >
       <Button
         href="#F3"
+        data-cta="academy_lines"
         variant="primary"
         iconMotion="down"
         data-surface-motion
@@ -146,7 +147,9 @@ const metrics = [
             Una experiencia de formación práctica con especialistas de Perú,
             Colombia y Estados Unidos.
           </p>
-          <TextLink href="/comunidad/#C3">Conoce nuestra trayectoria</TextLink>
+          <TextLink href="/comunidad/#C3" data-cta="academy_history">
+            Conoce nuestra trayectoria
+          </TextLink>
         </div>
         <ul class="metrics" role="list" data-scene="metrics">
           {metrics.map(([value, label]) => (

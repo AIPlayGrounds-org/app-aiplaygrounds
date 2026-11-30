@@ -14,7 +14,7 @@ if (
     );
   }
   const forbidden = Object.keys(process.env).filter((name) =>
-    /^(?:GOOGLE_|RESEND_|TURNSTILE_|PUBLIC_TURNSTILE_|FORMS_RATE_HMAC|(?:PUBLIC_)?(?:ANALYTICS|GA_|GTM_))/.test(
+    /^(?:GOOGLE_|RESEND_|TURNSTILE_|PUBLIC_TURNSTILE_|FORMS_RATE_HMAC|(?:PUBLIC_)?(?:ANALYTICS|GA4_|GA_|GTM_|CLARITY_|CLOUDFLARE_ANALYTICS_))/.test(
       name,
     ),
   );
