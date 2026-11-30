@@ -19,6 +19,11 @@ Astro sirve el sitio en `http://localhost:4321/`. Para probar también la API lo
 
 El catálogo interno está disponible en [`/design-system/`](http://localhost:4321/design-system/) durante `astro dev`. No forma parte del build público. Incluye tokens efectivos, ejemplos de componentes Astro, controles de preview y código copiable.
 
+Workers Builds genera previews privadas para ramas de trabajo. Solicita acceso
+al administrador: se utiliza Cloudflare Access con One-Time PIN por correo.
+Las previews no tienen credenciales productivas y mantienen los formularios
+deshabilitados. Consulta [deployment](docs/deployment/README.md).
+
 La sección [`Motion`](http://localhost:4321/design-system/#motion) documenta previews reales y patrones experimentales. Anime.js v4 ejecuta la animación avanzada desde `src/motion/`; el feedback sencillo sigue en CSS. Consulta la [guía de movimiento](docs/implementation/motion-system.md) para añadir patrones o actualizar la dependencia.
 
 - [Reglas para agentes](AGENTS.md)

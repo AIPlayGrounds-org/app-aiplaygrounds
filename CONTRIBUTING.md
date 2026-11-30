@@ -22,7 +22,7 @@ Conventional Commits (`feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`
 o `chore`). Revisa archivos y secretos antes de versionar. No hagas force push.
 
 El PR debe superar el job `quality` de GitHub Actions, resolver conversaciones
-y revisarse en una preview privada cuando esté disponible. Integra con squash
+y revisarse en la preview privada cuando esté disponible. Integra con squash
 and merge; GitHub elimina automáticamente la rama integrada. Actualmente no se
 exige una aprobación independiente; cuando haya más mantenedores, configura
 aprobaciones obligatorias y, si corresponde, CODEOWNERS en la protección de
@@ -30,5 +30,6 @@ aprobaciones obligatorias y, si corresponde, CODEOWNERS en la protección de
 
 El catálogo y las reglas del Design System están en `DESIGN.md` y `AGENTS.md`.
 Consulta el [estado de deployment](docs/deployment/README.md) antes de operar
-Cloudflare: Workers Builds despliega `main`; las previews privadas siguen
-deshabilitadas.
+Cloudflare: Workers Builds despliega `main` y genera previews de ramas con
+Access. Solicita al administrador que añada tu correo al grupo de desarrolladores;
+recibirás un One-Time PIN. Nunca pruebes envíos reales desde una preview.

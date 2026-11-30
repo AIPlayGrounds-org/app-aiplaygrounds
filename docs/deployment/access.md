@@ -6,7 +6,8 @@ de 24 horas y la política reutilizable Allow del grupo **AI PlayGrounds
 Developers**, inicialmente limitado a `edhutech@proton.me`. No hay bypass
 público. La persona administradora confirmó que pudo autenticarse y recibió el
 404 esperado: el catálogo todavía solo se inyecta en `astro dev` y el build
-público lo excluye. Las previews automáticas siguen deshabilitadas.
+público lo excluye. Las previews automáticas están habilitadas mediante
+Workers Builds con la aplicación Access específica del Worker.
 
 El catálogo no debe habilitarse hasta adaptar sus controles, actualmente
 renderizados por Astro a partir de parámetros de consulta, y aislar sus módulos

@@ -24,7 +24,15 @@ Cloudflare los gestiona en producción, nunca GitHub ni el build. No son
 necesarios para CI ni para formularios apagados. Los ejemplos no contienen
 valores reales. Mantén `.env`, `.dev.vars` y credenciales fuera de Git.
 
-En previews todos los flags deben permanecer falsos y no se deben proporcionar
-credenciales ni recursos de producción. La configuración concreta y variables
-de Access están pendientes hasta habilitar Zero Trust; no inventar issuer ni
-audience. Nunca asumas que un dry-run confirma el estado remoto.
+En previews los tres flags públicos se establecen en `false` en Workers Builds
+y los runtime en `previews.vars` de `wrangler.jsonc`. No se deben proporcionar
+credenciales, bindings de escritura, servicios productivos ni analítica. La
+comprobación `scripts/check-preview-isolation.mjs` falla si faltan esos flags
+de build o aparecen nombres de credenciales o analítica prohibidos. No sustituye
+la revisión de los bindings y secretos de Previews Base. Nunca asumas que un
+dry-run confirma el estado remoto.
+
+`ACCESS_DESIGN_SYSTEM_AUD` identifica la aplicación Access correspondiente;
+no es un secreto. El issuer está fijado a
+`https://rapid-boat-4149.cloudflareaccess.com` en `worker/access.ts`. El Worker
+deniega si falta la audiencia o el JWT no es válido.
