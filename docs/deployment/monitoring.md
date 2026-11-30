@@ -72,11 +72,66 @@ notificación; no confirma la entrega al buzón. La prueba directa de la políti
 devolvió HTTP 500. No reactivar sin una separación de previews verificada.
 No provocar fallos reales.
 
-Cloudflare ofrece alertas personalizadas y el catálogo incluye Workers Logs y
-Workers Invocations. La consulta de métricas funciona, pero no se ha verificado
-el formato de configuración de monitores SQL con filtros y umbrales, por lo que
-no se han creado los tres umbrales solicitados. Consultar Issues y Logs
-manualmente; UptimeRobot solo alerta de indisponibilidad HTTP.
+### Monitores personalizados de Cloudflare
+
+El 30 de noviembre de 2026 se consultaron las políticas efectivas: las tres
+están habilitadas y envían a `aiplaygrounds.tech@proton.me` y
+`contact.aiplaygrounds@gmail.com`. El intervalo de repetición configurado es
+una hora. El administrador las configuró en **Alerts → Monitors**.
+
+| Monitor | Umbral y ventana | Frecuencia de ejecución |
+| --- | --- | --- |
+| AIPG - HTTP 5xx | ≥ 5, ventana de 1 minuto | cada 5 minutos |
+| AIPG - Form Integration Errors | ≥ 1, ventana de 1 minuto | cada minuto |
+| AIPG - Worker Exceptions | ≥ 1, ventana de 1 minuto | cada minuto |
+
+La configuración de 5xx **no equivale a cinco errores en cinco minutos**:
+al evaluar un minuto cada cinco puede dejar intervalos sin observar. Además usa
+un dataset de tráfico adaptativamente muestreado y cuenta respuestas del host
+público, no exclusivamente excepciones del Worker. Revisar la ventana si se
+requiere el umbral original. El hostname excluye las previews en otros dominios;
+los dos monitores de logs filtran `environment=production`. Estos filtros se
+han leído de la configuración, pero su comportamiento frente a eventos reales
+de producción y preview aún no se ha probado.
+
+Consultas SQL guardadas, sin las cotas temporales que proporciona el monitor:
+
+```sql
+SELECT count() AS "value"
+FROM "events"."httpRequests"
+WHERE "accountTag" = '37c42b071ae4500354f183c1c5cefe7c'
+  AND "clientRequestHttpHost" = 'aiplaygrounds.org'
+  AND "edgeResponseStatus" >= 500
+```
+
+```sql
+SELECT COUNT(*) AS value
+FROM logs.workersLogs
+WHERE accountTag = '37c42b071ae4500354f183c1c5cefe7c'
+  AND scriptName = 'aiplaygrounds-website'
+  AND attributes['event'] = 'form_integration_error'
+  AND attributes['environment'] = 'production'
+```
+
+```sql
+SELECT COUNT(*) AS value
+FROM logs.workersLogs
+WHERE accountTag = '37c42b071ae4500354f183c1c5cefe7c'
+  AND scriptName = 'aiplaygrounds-website'
+  AND attributes['event'] = 'worker_unexpected_error'
+  AND attributes['environment'] = 'production'
+```
+
+La tercera consulta detecta el evento estructurado del manejador, no garantiza
+detectar todos los tipos de excepción o fallo de plataforma. Las tres consultas,
+con una ventana explícita de cinco minutos añadida para la comprobación manual,
+se ejecutaron sin error y devolvieron cero. Esto no demuestra coincidencias
+positivas ni que las evaluaciones programadas hayan disparado alertas.
+La prueba nativa de notificación de la política HTTP 5xx devolvió HTTP 500 de
+Cloudflare; la recepción por cualquiera de los dos destinatarios no está
+confirmada. El historial consultado no muestra envíos de estos tres monitores.
+No provocar errores reales para verificar detección o entrega. Consultar
+manualmente Issues y Logs mientras permanezca pendiente la validación.
 La consulta de Workers Logs no encontró eventos personalizados durante la
 comprobación; la escritura de un error técnico real aún no está verificada.
 UptimeRobot ofrece **Test notification** desde un monitor; el MCP disponible
