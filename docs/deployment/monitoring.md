@@ -59,16 +59,23 @@ correo o actualización puede acompañar una respuesta HTTP 200: revisar eventos
 no solo 5xx. Rechazos normales, consentimiento y límites alcanzados no producen
 estos eventos.
 
-Issues agrupa 5xx, excepciones y errores registrados, pero la agrupación y
-recepción en esta instalación aún deben comprobarse con tráfico real, sin
-provocar incidentes. Es beta gratuita según la
+Issues agrupa 5xx, excepciones y errores registrados; es beta gratuita según la
 [documentación](https://developers.cloudflare.com/workers/observability/issues/).
-No hay alertas Cloudflare de los tres umbrales solicitados configuradas ni
-verificadas: hay que validar el dataset, los filtros de producción y el formato
-de monitor antes de habilitarlas. Revisar manualmente Issues y Logs; UptimeRobot
-solo alerta de indisponibilidad HTTP. No confundir una política genérica de
-Issues con un umbral de cinco minutos ni activar alertas que incluyan previews.
-La recepción de correo UptimeRobot tampoco se ha probado mediante una caída.
+Existe la política de correo `AIPG — Incidencias Worker`, asociada a la
+automatización `AIPG — primera incidencia de producción`, limitada al servicio
+`aiplaygrounds-website` y con umbral de una ocurrencia por incidencia. No es una
+ventana móvil de cinco minutos y no vuelve a avisar de cada ocurrencia posterior.
+La prueba de la política devolvió HTTP 500 de Cloudflare: entrega, agrupación y
+separación efectiva de previews siguen sin verificarse. No provocar fallos reales.
+
+Cloudflare ofrece alertas personalizadas y el catálogo incluye Workers Logs y
+Workers Invocations. La consulta de métricas funciona, pero no se ha verificado
+el formato de configuración de monitores SQL con filtros y umbrales, por lo que
+no se han creado los tres umbrales solicitados. Consultar Issues y Logs
+manualmente; UptimeRobot solo alerta de indisponibilidad HTTP.
+UptimeRobot ofrece **Test notification** desde un monitor; el MCP disponible
+no expone esa acción. En el dashboard, abrir el monitor, elegir Test notification
+y el correo configurado, y confirmar la llegada de las pruebas UP y DOWN.
 
 ## Cuotas y métricas
 
@@ -79,11 +86,14 @@ Cloudflare indica 0,5 GB diarios compartidos y siete días de retención en Free
 al agotarse deja de ingerir hasta las 00:00 UTC. No hay ingesta adicional en
 Free. Consultar siempre el plan efectivo y el consumo, pues los límites cambian.
 
-En Metrics revisar solicitudes, errores y 5xx, latencia y CPU; contrastar
-volumen y tendencias con límites en Workers y Billable Usage. Las métricas y
-consumo concretos disponibles en esta cuenta todavía requieren verificación
-en dashboard. Sin invocaciones persistidas no usar Logs como contador completo
-de solicitudes o 5xx.
+El catálogo SQL de esta cuenta expone `events.workersInvocations` con
+solicitudes, estado y 5xx, duración, CPU y memoria. Una consulta agregada real
+de la última hora devolvió datos de solicitudes, CPU, duración y memoria y cero
+5xx. El catálogo es adaptativo, por lo que los conteos son estimaciones. Revisar
+Metrics y contrastar volumen y tendencias con límites en Workers y Billable
+Usage; la consulta de facturación por MCP fue denegada por falta de permiso
+`billing:read`, por lo que el consumo facturable y de observabilidad no se
+comprobó. Sin invocaciones persistidas no usar Logs como contador completo.
 
 ## Diagnóstico
 
@@ -105,7 +115,9 @@ de solicitudes o 5xx.
    fallido y corregir mediante un commit; Actions no despliega.
 8. **Deployment:** abrir Worker → Builds, revisar commit, build y deployment;
    comparar con historial de deployments y seguir [recuperación](README.md).
-   No se ha verificado una notificación nativa directa de fallos de Builds.
+   Las suscripciones oficiales de eventos de Builds requieren Queue y un
+   consumidor para enviar notificaciones; no se han instalado. Revisar
+   manualmente Builds y los checks de preview en el PR.
 9. **Consumo:** revisar solicitudes, CPU y Billable Usage; investigar cambios
    de tráfico, errores y muestreo. No subir de plan automáticamente.
 
