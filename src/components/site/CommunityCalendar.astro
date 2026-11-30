@@ -119,6 +119,8 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
 </section>
 
 <script>
+  import { directorySearch, track } from '../../scripts/analytics';
+
   const root = document.querySelector<HTMLElement>('.calendar');
   const form = root?.querySelector<HTMLFormElement>(
     '[data-filter-controls] form',
@@ -181,19 +183,33 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
   }
 
   if (form && search && clear && more) {
+    const reportSearch = directorySearch('community');
     function filter() {
       root?.dispatchEvent(new Event('motion:settle', { bubbles: true }));
       limit = pageSize;
       render(true);
     }
     form.addEventListener('submit', (event) => event.preventDefault());
-    search.addEventListener('input', filter);
+    search.addEventListener('input', () => {
+      filter();
+      reportSearch(Boolean(search.value.trim()));
+    });
+    search.addEventListener('blur', () => reportSearch(false));
     form.addEventListener('change', (event) => {
-      if (event.target instanceof HTMLSelectElement) filter();
+      if (event.target === year || event.target === modality) {
+        filter();
+        track('filter_use', {
+          page: 'community',
+          filter_type: event.target === year ? 'year' : 'modality',
+        });
+      }
     });
     clear.addEventListener('click', () => {
+      if (year?.value || modality?.value)
+        track('filter_use', { page: 'community', filter_type: 'clear' });
       form.reset();
       filter();
+      reportSearch(false);
       search.focus();
     });
     more.addEventListener('click', () => {

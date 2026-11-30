@@ -8,6 +8,7 @@ import {
   type Sort,
   type DirectoryView,
 } from '../data/directory';
+import { directorySearch, track } from './analytics';
 
 function mount(catalog: HTMLElement) {
   const get = <T extends HTMLElement>(selector: string) =>
@@ -63,6 +64,17 @@ function mount(catalog: HTMLElement) {
   let page = 1;
   const defaultView = cards.dataset.view as DirectoryView;
   const { singular, plural, section } = catalog.dataset;
+  const directoryPage =
+    catalog.dataset.directory === 'labs'
+      ? 'labs'
+      : catalog.dataset.directory === 'research'
+        ? 'research'
+        : undefined;
+  const reportSearch = directoryPage && directorySearch(directoryPage);
+  const reportFilter = (filter_type: 'facet' | 'sort' | 'clear') => {
+    if (directoryPage)
+      track('filter_use', { page: directoryPage, filter_type });
+  };
   let view = defaultView;
   let currentSort: Sort = 'recent';
   let editingQuery = false;
@@ -154,6 +166,7 @@ function mount(catalog: HTMLElement) {
         input.checked = false;
         applied.delete(input);
         update();
+        reportFilter('facet');
         (neighbor?.querySelector<HTMLButtonElement>('button') ?? query).focus();
       });
       item.append(button);
@@ -264,16 +277,21 @@ function mount(catalog: HTMLElement) {
     const previousSearch = location.search;
     update(editingQuery ? 'replaceState' : 'pushState');
     editingQuery ||= location.search !== previousSearch;
+    if (reportSearch) reportSearch(Boolean(query.value.trim()));
   });
   query.addEventListener('blur', () => {
     editingQuery = false;
+    if (reportSearch) reportSearch(false);
   });
   searchClear.addEventListener('click', () => {
     query.value = '';
     update();
     query.focus();
   });
-  sort?.addEventListener('change', () => update());
+  sort?.addEventListener('change', () => {
+    update();
+    reportFilter('sort');
+  });
   for (const input of checkboxes)
     input.addEventListener('change', () => {
       if (inPanel(input)) {
@@ -283,6 +301,7 @@ function mount(catalog: HTMLElement) {
       if (input.checked) applied.add(input);
       else applied.delete(input);
       update();
+      reportFilter('facet');
     });
   for (const button of viewButtons) {
     button.addEventListener('click', () => {
@@ -291,11 +310,13 @@ function mount(catalog: HTMLElement) {
     });
   }
   get('[data-clear-filters]').addEventListener('click', () => {
+    if (applied.size) reportFilter('clear');
     clearFilters();
     update();
     query.focus();
   });
   get('[data-reset]').addEventListener('click', () => {
+    if (applied.size) reportFilter('clear');
     clearFilters();
     query.value = '';
     update();
@@ -381,12 +402,15 @@ function mount(catalog: HTMLElement) {
     .querySelectorAll<HTMLButtonElement>('[data-panel-apply]')
     .forEach((button) => {
       button.addEventListener('click', () => {
+        let changed = false;
         for (const input of checkboxes) {
           if (!inPanel(input)) continue;
+          changed ||= input.checked !== applied.has(input);
           if (input.checked) applied.add(input);
           else applied.delete(input);
         }
         update();
+        if (changed) reportFilter('facet');
         if (dialog?.open) dialog.close();
       });
     });

@@ -34,4 +34,5 @@ La sección [`Motion`](http://localhost:4321/design-system/#motion) documenta pr
 - [Cloudflare Access](docs/deployment/access.md)
 - [Sistema visual y tokens](DESIGN.md)
 - [Arquitectura técnica](docs/implementation/technical-architecture.md)
+- [Analítica del website](docs/implementation/website-analytics.md)
 - [Migración a daisyUI 5](docs/implementation/design-system-migration.md)

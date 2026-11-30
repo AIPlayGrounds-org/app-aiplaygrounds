@@ -43,7 +43,12 @@ const links = [
     </p>
   )}
   {entry.source && (
-    <Button href={entry.source} variant="primary" iconMotion="up-right">
+    <Button
+      href={entry.source}
+      variant="primary"
+      iconMotion="up-right"
+      data-resource-link
+    >
       Consultar original <ArrowUpRight aria-hidden="true" />
     </Button>
   )}
@@ -53,6 +58,7 @@ const links = [
         <li>
           <a
             href={url}
+            data-resource-link
             target={isExternalWebLink(url, Astro.url) ? '_blank' : undefined}
             rel={
               isExternalWebLink(url, Astro.url)

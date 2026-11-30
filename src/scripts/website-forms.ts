@@ -1,6 +1,6 @@
 import { contactEmailPattern } from '../data/organization-contact';
 import { websiteForms, type WebsiteForm } from '../data/website-forms';
-import { inquiry, track } from './analytics';
+import { academyLine, inquiry, track, type FormContext } from './analytics';
 import { wireValidation } from './form-validation';
 
 interface Turnstile {
@@ -58,6 +58,11 @@ function loadTurnstile() {
 const unavailable = 'El formulario no está disponible en este momento.';
 const unverified =
   'No pudimos completar la verificación. Si el problema continúa, recarga la página.';
+const analyticsPages = {
+  empresas: 'business',
+  academy: 'academy',
+  events: 'community',
+} as const satisfies Record<WebsiteForm, FormContext['page']>;
 const messages = {
   empresas: {
     success:
@@ -87,24 +92,32 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
     if (kind === 'events') form.dataset.subscriptionState = state;
     status.textContent = message;
   };
-  const analytics = () => ({
-    page: '/empresas/',
-    form_id: form.id,
-    cta_origin: form.dataset.ctaOrigin ?? 'direct',
-    inquiry_type: inquiry(form.querySelector('select')?.value ?? ''),
-  });
-  if (kind === 'empresas') {
-    const start = (event: FocusEvent) => {
-      if (
-        !(event.target instanceof Element) ||
-        !event.target.matches('[data-error], button[type="submit"]')
-      )
-        return;
-      form.removeEventListener('focusin', start);
-      track('form_start', analytics());
+  const analytics = (): FormContext => {
+    const selectedLine = form.querySelector<HTMLInputElement>(
+      'input[name="line"]:checked',
+    )?.value;
+    return {
+      page: analyticsPages[kind],
+      form_id: kind,
+      cta_origin:
+        kind === 'empresas' ? (form.dataset.ctaOrigin ?? 'direct') : 'direct',
+      inquiry_type:
+        kind === 'empresas'
+          ? inquiry(form.querySelector('select')?.value)
+          : undefined,
+      academy_line: academyLine(selectedLine),
     };
-    form.addEventListener('focusin', start);
-  }
+  };
+  const start = (event: FocusEvent) => {
+    if (
+      !(event.target instanceof Element) ||
+      !event.target.matches('input, select, textarea, button[type="submit"]')
+    )
+      return;
+    form.removeEventListener('focusin', start);
+    track('form_start', analytics());
+  };
+  form.addEventListener('focusin', start);
   if (!sitekey || !policyVersion || !privacyUrl || !host) return;
 
   const validation = wireValidation(form, (control) => {
@@ -191,12 +204,18 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
           },
           'timeout-callback'() {
             clearToken();
-            if (!busy && !terminal) show('verifying', unverified);
+            if (!busy && !terminal) {
+              show('verifying', unverified);
+              track('form_error', { ...analytics(), reason: 'verification' });
+            }
             reset?.();
           },
           'error-callback'() {
             clearToken();
-            if (!busy && !terminal) show('verifying', unverified);
+            if (!busy && !terminal) {
+              show('verifying', unverified);
+              track('form_error', { ...analytics(), reason: 'verification' });
+            }
             return true;
           },
         });
@@ -232,6 +251,7 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
       ready = false;
       controls();
       show('disabled', unverified);
+      track('form_error', { ...analytics(), reason: 'verification' });
     }
   }
 
@@ -241,8 +261,7 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
     if (!ready || !token || busy || terminal) return;
     const context = analytics();
     if (!validation.validate() || !form.reportValidity()) {
-      if (kind === 'empresas')
-        track('form_error', { ...context, reason: 'validation' });
+      track('form_error', { ...context, reason: 'validation' });
       return;
     }
     const entries = Object.fromEntries(new FormData(form));
@@ -299,8 +318,11 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
           ready = false;
           show('disabled', unavailable);
         } else show('error', messages[kind].failure);
-        if (kind === 'empresas')
-          track('form_error', { ...context, reason: 'submission' });
+        track('form_error', {
+          ...context,
+          reason:
+            result.error === 'verification' ? 'verification' : 'submission',
+        });
         return;
       }
       terminal = true;
@@ -338,11 +360,11 @@ function wire(form: HTMLFormElement, kind: WebsiteForm) {
       }
       show(complete ? 'success' : 'partial', feedback);
       if (document.activeElement === document.body) status.focus();
-      if (kind === 'empresas') track('generate_lead', context);
+      // `recorded` is the follow-up status write, not the initial storage.
+      track('generate_lead', context);
     } catch {
       show('error', messages[kind].failure);
-      if (kind === 'empresas')
-        track('form_error', { ...context, reason: 'submission' });
+      track('form_error', { ...context, reason: 'submission' });
     } finally {
       busy = false;
       clearToken();
