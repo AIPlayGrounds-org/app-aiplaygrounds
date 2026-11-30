@@ -7,7 +7,12 @@ Repositorio: `AIPlayGrounds-org/website`.
 `refactor/`, `docs/` o `chore/`, integra mediante PR y CI; no despliegues
 directamente desde ramas de trabajo. Ejecuta `npm run ci:check`.
 No incluyas secretos ni archivos `.env`, `.dev.vars` o credenciales en Git,
-logs o artefactos; no uses recursos productivos para pruebas.
+logs o artefactos.
+
+Las pruebas automatizadas y CI deben utilizar mocks, sin acceder a recursos
+productivos. Se permiten pruebas manuales controladas con Google Sheets
+y Resend de producción previa autorización expresa del administrador,
+utilizando datos propios de prueba y sin afectar registros preexistentes.
 Consulta [contribución](CONTRIBUTING.md) y
 [deployment](docs/deployment/README.md), incluido su estado real.
 
