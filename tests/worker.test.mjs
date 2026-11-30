@@ -35,3 +35,27 @@ test('contacto deshabilitado, rutas y delegación', async () => {
   assert.equal(called, false);
   assert.equal(await (await worker.fetch(request('/'), env)).text(), 'asset');
 });
+
+test('preview no indexa y los tres formularios permanecen deshabilitados', async () => {
+  const env = {
+    DEPLOYMENT_ENV: 'preview',
+    FORMS_EMPRESAS_ENABLED: 'false',
+    FORMS_ACADEMY_ENABLED: 'false',
+    FORMS_EVENTS_ENABLED: 'false',
+    ASSETS: { fetch: async () => new Response('preview') },
+  };
+  for (const path of [
+    '/api/contact/availability',
+    '/api/academy-waitlist/availability',
+    '/api/events-subscription/availability',
+  ]) {
+    const response = await worker.fetch(
+      new Request(`https://example.test${path}`),
+      env,
+    );
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  }
+  const page = await worker.fetch(new Request('https://example.test/'), env);
+  assert.equal(page.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+});

@@ -1,32 +1,66 @@
 import { websiteForms, type WebsiteForm } from '../src/data/website-forms.ts';
 import { type FormBindings } from './form-config.ts';
 import { websiteForm } from './forms.ts';
+import { hasAccess, isDesignSystemPath } from './access.ts';
 
-type Env = Cloudflare.Env & FormBindings;
+type Env = Cloudflare.Env &
+  FormBindings & { ACCESS_DESIGN_SYSTEM_AUD?: string; DEPLOYMENT_ENV?: string };
 const formRoutes = Object.entries(websiteForms) as [
   WebsiteForm,
   (typeof websiteForms)[WebsiteForm],
 ][];
 
+async function handleRequest(request: Request, env: Env): Promise<Response> {
+  const { pathname } = new URL(request.url);
+
+  if (isDesignSystemPath(pathname)) {
+    const authorized = await hasAccess(
+      request.headers.get('Cf-Access-Jwt-Assertion'),
+      env.ACCESS_DESIGN_SYSTEM_AUD,
+    );
+    if (!authorized)
+      return new Response('Forbidden', {
+        status: 403,
+        headers: {
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    headers.set('Cache-Control', 'private, no-store');
+    return new Response(response.body, { status: response.status, headers });
+  }
+
+  for (const [form, { endpoint }] of formRoutes) {
+    if (pathname === endpoint || pathname === `${endpoint}/availability`)
+      return websiteForm(request, env, form);
+  }
+
+  if (pathname === '/api' || pathname.startsWith('/api/')) {
+    return Response.json(
+      { error: 'not_found' },
+      {
+        status: 404,
+        headers: { 'Cache-Control': 'no-store' },
+      },
+    );
+  }
+
+  return env.ASSETS.fetch(request);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(request.url);
-
-    for (const [form, { endpoint }] of formRoutes) {
-      if (pathname === endpoint || pathname === `${endpoint}/availability`)
-        return websiteForm(request, env, form);
-    }
-
-    if (pathname === '/api' || pathname.startsWith('/api/')) {
-      return Response.json(
-        { error: 'not_found' },
-        {
-          status: 404,
-          headers: { 'Cache-Control': 'no-store' },
-        },
-      );
-    }
-
-    return env.ASSETS.fetch(request);
+    const response = await handleRequest(request, env);
+    if (env.DEPLOYMENT_ENV !== 'preview') return response;
+    const headers = new Headers(response.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 } satisfies ExportedHandler<Env>;

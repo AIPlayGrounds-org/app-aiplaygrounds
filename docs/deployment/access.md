@@ -1,30 +1,33 @@
 # Cloudflare Access
 
-Estado: Access no está habilitado en la cuenta y no hay aplicación configurada.
-Zero Trust, Access y las previews privadas están temporalmente en standby;
-no bloquean el PR ni el deployment de producción.
-La credencial MCP disponible no tiene el permiso `access-acct.write`. El
-catálogo solo se inyecta en `astro dev`; el build público actual lo excluye y
-`/design-system/` devuelve 404. Esto no equivale a una aplicación protegida.
+Estado: Zero Trust está habilitado y existen aplicaciones Access separadas para
+`/design-system` y las previews del Worker. Ambas usan One-Time PIN, sesiones
+de 24 horas y la política reutilizable Allow del grupo **AI PlayGrounds
+Developers**, inicialmente limitado a `edhutech@proton.me`. No hay bypass
+público. La persona administradora confirmó que pudo autenticarse y recibió el
+404 esperado: el catálogo todavía solo se inyecta en `astro dev` y el build
+público lo excluye. Las previews automáticas están habilitadas mediante
+Workers Builds con la aplicación Access específica del Worker.
 
-Antes de publicarlo, habilita Zero Trust en el plan gratuito y configura una
-aplicación self-hosted para `/design-system` y todas sus variantes y subrutas,
-con One-Time PIN, sesión de 24 horas y política reutilizable Allow limitada a
-correos explícitamente autorizados. No se ha identificado un correo autorizado
-para esa política. Configura separadamente Access para todas las previews del
-Worker y verifica que proteja también sus URLs alternativas.
+El catálogo no debe habilitarse hasta adaptar sus controles, actualmente
+renderizados por Astro a partir de parámetros de consulta, y aislar sus módulos
+y recursos compilados de las rutas públicas. Se debe verificar también que los
+recursos, las variantes de ruta y los hosts alternativos no eludan la validación
+JWT antes de entregar archivos. No basta con proteger el HTML principal.
 
-Antes de incluir el catálogo en el build, configura el Worker para ejecutarse
-antes de entregar todos los assets protegidos y validar el JWT de Access:
+Para agregar o retirar desarrolladores, edita los correos explícitos del grupo
+en Zero Trust > Access > Access Groups. No es necesario cambiar el código.
+Solicita acceso a la persona administradora y nunca compartas códigos o tokens.
+
+Antes de incluir el catálogo en el build, verifica que el Worker se ejecute
+antes de entregar todos los assets protegidos y valide el JWT de Access:
 firma, issuer, audience y expiración, con fallo cerrado. Comprueba variantes de
 ruta, HTML directo y hosts alternativos, además de noindex/nofollow y exclusión
 del sitemap. Mantén el resto del sitio público. No publiques previews hasta
 verificar su protección y aislamiento.
 
 El acceso local sigue funcionando en `http://localhost:4321/design-system/`.
-Cuando Access esté operativo, los colaboradores deberán solicitar acceso al
-administrador; este añadirá o retirará correos de la política en Zero Trust sin
-cambios de código. La recuperación administrativa se realiza desde el dashboard
+La recuperación administrativa se realiza desde el dashboard
 de Cloudflare con una cuenta administradora autorizada; nunca compartas códigos
 ni tokens. Verifica login autorizado y denegación con otra identidad; no
 consideres completada la prueba hasta introducir el código recibido.

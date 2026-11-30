@@ -2,15 +2,14 @@
 
 ## Estado real
 
-El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. Workers
-El repositorio `AIPlayGrounds-org/website` fue renombrado desde
-`app-aiplaygrounds`; verifica la conexión en Workers Builds tras el cambio.
+El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El
+repositorio `AIPlayGrounds-org/website` fue renombrado desde `app-aiplaygrounds`.
 La versión manual anterior `4fd4fa22-5f88-48ca-83f2-67e9306f1560` es una
 referencia de recuperación; no se ha establecido su correspondencia con un
-commit. Access y las previews privadas están en standby; no se crearán previews
-públicas.
+commit. Access protege la ruta del catálogo y las previews; el catálogo sigue
+siendo exclusivamente local mientras se adapta su compilación.
 
-Flujo: rama temporal → PR → GitHub Actions `quality`
+Flujo: rama temporal → PR → GitHub Actions `quality` y preview privada
 → squash a `main` → Workers Builds → Worker y dominio existentes. No hay
 staging. GitHub Actions no despliega. `quality` ejecuta `npm run ci:check` con
 Node de `.nvmrc`; el comando incluye lint, formato, Astro, tipos del Worker,
@@ -23,7 +22,8 @@ Configuración comunicada por el administrador: rama de producción `main`, raí
 `/`, Node 24.22.2, caché de build habilitada y token
 `aiplaygrounds-production-builds`. El comando de build es `npm run ci:check`
 (incluye `npm run build`) y el comando de deployment es
-`npx wrangler deploy --keep-vars`. Las previews están deshabilitadas.
+`npx wrangler deploy --keep-vars`. Los builds de preview usan una configuración
+separada, con `npm run ci:check` y `npx wrangler preview`.
 Workers Builds instala dependencias desde el lockfile; GitHub Actions ejecuta
 `npm ci`. Un fallo del build impide el deployment.
 
@@ -38,10 +38,19 @@ El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
 integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo no
 forma parte del build ni del sitemap.
 
-Workers Previews (`wrangler preview`, no Version URLs) requieren configuración
-`previews` aislada, build con flags públicos falsos, sin secretos ni recursos
-productivos y protección Access antes de publicar. No activar previews públicas
-provisionalmente. Ver [Access](access.md) y [variables](variables.md).
+Workers Previews (`wrangler preview`, no Version URLs) tienen configuración
+`previews` aislada. Los flags públicos y runtime de formularios son falsos y no
+se configuran secretos ni recursos productivos o de analítica. Access protege
+todo el Worker en modo preview, sin proteger la producción completa. El enlace
+estable de la rama y los enlaces de deployments individuales se muestran en
+Workers & Pages > aiplaygrounds-website > Builds/Previews y en el PR cuando
+Cloudflare publica el comentario. Solicita acceso al administrador.
+
+Al borrar una rama, Workers Builds tiene `auto_delete` habilitado para su
+preview. Para una limpieza manual, identifica primero el nombre exacto y usa
+`npx wrangler preview delete --name <nombre>`, comprobando la confirmación.
+La eliminación retira la preview y sus deployments; nunca la confundas con un
+deployment de producción. Ver [Access](access.md) y [variables](variables.md).
 
 ## Recuperación
 

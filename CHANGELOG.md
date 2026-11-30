@@ -11,6 +11,8 @@ y versiones [SemVer](https://semver.org/lang/es/).
 - Sitemap público generado por Astro y anunciado en robots.txt; el catálogo permanece exclusivamente local.
 
 ### Seguridad
-- Formularios deshabilitados por defecto; validación real y requisitos legales pendientes.
+- Formularios deshabilitados por defecto; producción los habilita explícitamente.
+- Access con One-Time PIN y política restringida para previews; configuración
+  separada sin credenciales productivas y con formularios deshabilitados.
 
 La versión oficial `v1.0.0` todavía no ha sido publicada.

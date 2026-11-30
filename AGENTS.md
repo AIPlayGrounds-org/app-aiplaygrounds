@@ -13,6 +13,10 @@ Las pruebas automatizadas y CI deben utilizar mocks, sin acceder a recursos
 productivos. Se permiten pruebas manuales controladas con Google Sheets
 y Resend de producción previa autorización expresa del administrador,
 utilizando datos propios de prueba y sin afectar registros preexistentes.
+Las previews de Workers usan Access y configuración aislada: no agregues
+secretos, bindings productivos ni analítica; los tres formularios permanecen
+deshabilitados en build y runtime. El catálogo continúa exclusivamente local
+hasta verificar su compilación y protección completas.
 Consulta [contribución](CONTRIBUTING.md) y
 [deployment](docs/deployment/README.md), incluido su estado real.
 
