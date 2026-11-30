@@ -2,6 +2,7 @@
 
 Stack: Astro estático, TypeScript strict, Tailwind CSS 4, daisyUI 5,
 Anime.js 4 y Cloudflare Workers; Node 24.22.2 y npm (`.nvmrc`).
+Repositorio: `AIPlayGrounds-org/website`.
 `main` es producción: desarrolla en ramas temporales `feat/`, `fix/`,
 `refactor/`, `docs/` o `chore/`, integra mediante PR y CI; no despliegues
 directamente desde ramas de trabajo. Ejecuta `npm run ci:check`.
