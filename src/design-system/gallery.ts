@@ -94,25 +94,46 @@ function renderTokens() {
   }
 }
 
-theme?.addEventListener('change', () => {
-  for (const region of themes) region.dataset.theme = theme.value;
+function applyTheme(value: string) {
+  for (const region of themes) region.dataset.theme = value;
   for (const field of document.querySelectorAll<HTMLInputElement>(
     '.play-controls input[name="theme"]',
   ))
-    field.value = theme.value;
+    field.value = value;
   renderTokens();
-});
-width?.addEventListener('change', () => {
+}
+function applyWidth(value: string) {
   for (const frame of frames)
     frame.style.setProperty(
       '--preview-width',
-      width.value === 'auto' ? '100%' : `${width.value}px`,
+      value === 'auto' ? '100%' : `${value}px`,
     );
   for (const field of document.querySelectorAll<HTMLInputElement>(
     '.play-controls input[name="viewport"]',
   ))
-    field.value = width.value;
-});
+    field.value = value;
+}
+const params = new URLSearchParams(window.location.search);
+const requestedTheme = params.get('theme');
+if (
+  theme &&
+  requestedTheme &&
+  [...theme.options].some((option) => option.value === requestedTheme)
+) {
+  theme.value = requestedTheme;
+  applyTheme(theme.value);
+}
+const requestedWidth = params.get('viewport');
+if (
+  width &&
+  requestedWidth &&
+  [...width.options].some((option) => option.value === requestedWidth)
+) {
+  width.value = requestedWidth;
+  applyWidth(width.value);
+}
+theme?.addEventListener('change', () => applyTheme(theme.value));
+width?.addEventListener('change', () => applyWidth(width.value));
 renderTokens();
 
 for (const button of document.querySelectorAll<HTMLButtonElement>(
