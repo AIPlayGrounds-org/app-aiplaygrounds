@@ -4,6 +4,9 @@ Estado: **versión 1.0 publicada**, según el texto proporcionado.
 La copia histórica está en `docs/implementation/privacy-versions/1.0.md`.
 La fecha de vigencia y la revisión legal siguen pendientes de confirmación.
 Los formularios permanecen deshabilitados hasta completar las pruebas de integración.
+El estado de despliegue y separación de ambientes se documenta en
+[deployment](../deployment/README.md); la activación requiere además resolver
+la identificación y domicilio del responsable.
 
 ## Pendientes antes de la activación
 

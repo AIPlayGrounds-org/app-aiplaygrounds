@@ -1,5 +1,15 @@
 # AI PlayGrounds
 
+Stack: Astro estático, TypeScript strict, Tailwind CSS 4, daisyUI 5,
+Anime.js 4 y Cloudflare Workers; Node 24.22.2 y npm (`.nvmrc`).
+`main` es producción: desarrolla en ramas temporales `feat/`, `fix/`,
+`refactor/`, `docs/` o `chore/`, integra mediante PR y CI; no despliegues
+directamente desde ramas de trabajo. Ejecuta `npm run ci:check`.
+No incluyas secretos ni archivos `.env`, `.dev.vars` o credenciales en Git,
+logs o artefactos; no uses recursos productivos para pruebas.
+Consulta [contribución](CONTRIBUTING.md) y
+[deployment](docs/deployment/README.md), incluido su estado real.
+
 El Design System gobierna la apariencia y el Motion System gobierna el movimiento
 reutilizable. Mantén esta dirección: primitivas → tokens semánticos →
 tokens de componentes y movimiento → átomos y patrones → compuestos y layouts →

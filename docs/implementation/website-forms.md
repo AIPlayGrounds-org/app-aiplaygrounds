@@ -5,6 +5,18 @@ Se reutilizan `FormCTA`, `FormField`, `Button`, `Radio`, `Checkbox`, las escenas
 
 ## Estado de cierre de implementación
 
+El flujo de CI/CD previsto y el estado real están en [deployment](../deployment/README.md).
+Los seis interruptores deben permanecer deshabilitados hasta completar los
+requisitos legales y autorizar pruebas reales. Para activar después, configura
+el flag `PUBLIC_FORMS_*_ENABLED` del build y su `FORMS_*_ENABLED` runtime
+correspondiente, con clave pública Turnstile y configuración privada verificadas;
+ambos deben coincidir. Para desactivar de inmediato, apaga el flag runtime,
+verifica disponibilidad 503 y corrige también el flag público mediante PR.
+La validación completa usa solo correos propios autorizados: un envío por
+formulario, widget real y verificación de fila, consentimiento, recepción y
+segmento/Topic cuando corresponda. No habilitar recopilación pública antes de
+resolver identificación y domicilio del responsable.
+
 - Cloudflare: cuenta **AI PlayGrounds**, Worker `aiplaygrounds-website`, dominio personalizado `aiplaygrounds.org`; `workers.dev` y Version URLs deshabilitados en la configuración. La versión desplegada registrada al cierre es `4fd4fa22-5f88-48ca-83f2-67e9306f1560`.
 - Los tres flags públicos del build y los tres flags del Worker permanecen en `false`. La política es la versión `1.0`, ruta `/privacidad/`. El origen autorizado del Worker es `https://aiplaygrounds.org` y el hostname autorizado es `aiplaygrounds.org`.
 - Google Sheets: se utiliza el CRM configurado y las pestañas Empresas, AI Academy y Eventos. La cuenta de servicio usa OAuth; las filas guardan evidencia de consentimiento y estados de integración conforme al esquema de abajo.
