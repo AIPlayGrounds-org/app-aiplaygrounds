@@ -6,6 +6,39 @@ import { websiteForm } from '../worker/forms.ts';
 import { resend } from '../worker/resend.ts';
 
 const origin = 'https://forms.example.test';
+
+test('los errores técnicos parciales se registran sin datos personales', async () => {
+  const original = console.error;
+  const logs = [];
+  console.error = (value) => logs.push(value);
+  try {
+    for (const [options, operation] of [
+      [{ appendFails: 503 }, 'store_submission'],
+      [{ syncFails: 429 }, 'sync_contact'],
+      [
+        { emailFails: true, segment: 'events', topic: 'meetups' },
+        'send_confirmation',
+      ],
+      [
+        { updateFails: true, segment: 'events', topic: 'meetups' },
+        'update_status',
+      ],
+      [{ redirectHost: 'challenges.cloudflare.com' }, 'siteverify'],
+    ]) {
+      const f = fixture('events', options);
+      await f.run(f.request(), { DEPLOYMENT_ENV: 'production' });
+      assert.equal(logs.at(-1).operation, operation);
+      assert.equal(logs.at(-1).environment, 'production');
+      assert.equal(logs.at(-1).level, 'error');
+      assert.doesNotMatch(
+        JSON.stringify(logs.at(-1)),
+        /lucia|example\.test|token|fixture/i,
+      );
+    }
+  } finally {
+    console.error = original;
+  }
+});
 const { privateKey, publicKey } = generateKeyPairSync('rsa', {
   modulusLength: 2048,
 });

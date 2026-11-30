@@ -29,6 +29,7 @@ La sección [`Motion`](http://localhost:4321/design-system/#motion) documenta pr
 - [Reglas para agentes](AGENTS.md)
 - [Contribución](CONTRIBUTING.md)
 - [Deployment y recuperación](docs/deployment/README.md)
+- [Monitorización y alertas](docs/deployment/monitoring.md)
 - [Variables y secretos](docs/deployment/variables.md)
 - [Cloudflare Access](docs/deployment/access.md)
 - [Sistema visual y tokens](DESIGN.md)

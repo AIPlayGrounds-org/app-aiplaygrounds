@@ -3,7 +3,7 @@ import { type FormBindings } from './form-config.ts';
 import { websiteForm } from './forms.ts';
 import { hasAccess, isDesignSystemPath } from './access.ts';
 
-type Env = Cloudflare.Env &
+type Env = Omit<Cloudflare.Env, 'DEPLOYMENT_ENV'> &
   FormBindings & { ACCESS_DESIGN_SYSTEM_AUD?: string; DEPLOYMENT_ENV?: string };
 const formRoutes = Object.entries(websiteForms) as [
   WebsiteForm,
@@ -53,7 +53,21 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const response = await handleRequest(request, env);
+    let response: Response;
+    try {
+      response = await handleRequest(request, env);
+    } catch {
+      console.error({
+        event: 'worker_unexpected_error',
+        level: 'error',
+        provider: 'worker',
+        operation: 'handle_request',
+        error_code: 'unexpected_exception',
+        environment: env.DEPLOYMENT_ENV ?? 'unknown',
+      });
+      // Do not expose provider exception messages or request data in automatic logs.
+      throw new Error('worker_unexpected_error');
+    }
     if (env.DEPLOYMENT_ENV !== 'preview') return response;
     const headers = new Headers(response.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');

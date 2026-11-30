@@ -4,6 +4,14 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-05",
   "send_metrics": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "issues": { "enabled": true },
+    "traces": { "enabled": false },
+  },
   "workers_dev": false,
   "preview_urls": true,
   "routes": [
@@ -13,6 +21,7 @@
     },
   ],
   "vars": {
+    "DEPLOYMENT_ENV": "production",
     "FORMS_EMPRESAS_ENABLED": "true",
     "FORMS_ACADEMY_ENABLED": "true",
     "FORMS_EVENTS_ENABLED": "true",
