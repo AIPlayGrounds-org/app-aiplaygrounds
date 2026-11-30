@@ -1,9 +1,9 @@
 # Monitorización y respuesta a incidentes
 
-Estado de implantación: la configuración versionada de Logs e Issues requiere
-pasar por PR y deployment de Workers Builds. No presupone que ya esté activa.
-UptimeRobot comprueba disponibilidad externa; GitHub Actions hace CI y Workers
-Builds hace CD. Ninguno sustituye la verificación de las integraciones.
+El deployment de Workers Builds del commit `56150a1` activó la configuración
+versionada de Logs e Issues el 30 de noviembre de 2026. UptimeRobot comprueba
+disponibilidad externa; GitHub Actions hace CI y Workers Builds hace CD. Ninguno
+sustituye la verificación de las integraciones.
 
 ## Accesos y monitores
 
@@ -65,17 +65,24 @@ Existe la política de correo `AIPG — Incidencias Worker`, asociada a la
 automatización `AIPG — primera incidencia de producción`, limitada al servicio
 `aiplaygrounds-website` y con umbral de una ocurrencia por incidencia. No es una
 ventana móvil de cinco minutos y no vuelve a avisar de cada ocurrencia posterior.
-La prueba de la política devolvió HTTP 500 de Cloudflare: entrega, agrupación y
-separación efectiva de previews siguen sin verificarse. No provocar fallos reales.
+La automatización está **deshabilitada**: los tres 503 esperados de los
+endpoints de preview se agruparon en una incidencia del mismo servicio y
+dispararon la automatización. El historial indica que Cloudflare aceptó la
+notificación; no confirma la entrega al buzón. La prueba directa de la política
+devolvió HTTP 500. No reactivar sin una separación de previews verificada.
+No provocar fallos reales.
 
 Cloudflare ofrece alertas personalizadas y el catálogo incluye Workers Logs y
 Workers Invocations. La consulta de métricas funciona, pero no se ha verificado
 el formato de configuración de monitores SQL con filtros y umbrales, por lo que
 no se han creado los tres umbrales solicitados. Consultar Issues y Logs
 manualmente; UptimeRobot solo alerta de indisponibilidad HTTP.
+La consulta de Workers Logs no encontró eventos personalizados durante la
+comprobación; la escritura de un error técnico real aún no está verificada.
 UptimeRobot ofrece **Test notification** desde un monitor; el MCP disponible
-no expone esa acción. En el dashboard, abrir el monitor, elegir Test notification
-y el correo configurado, y confirmar la llegada de las pruebas UP y DOWN.
+no expone esa acción. El administrador confirmó la recepción de las pruebas UP
+y DOWN. Para repetirla, abrir el monitor, elegir Test notification y el correo
+configurado, y confirmar la llegada de ambas pruebas.
 
 ## Cuotas y métricas
 
