@@ -1,9 +1,10 @@
 # Analítica del website
 
-Etapa 7: instrumentación disponible; recopilación opcional apagada. Los flags
+Etapa 7 cerrada: instrumentación disponible; recopilación opcional apagada. Los flags
 son falsos por defecto y el sitio aún no emite decisiones de consentimiento.
 Coste adicional: $0/mes. Los accesos administrativos y la recepción real se
-verifican por separado de las pruebas con proveedores simulados.
+verifican por separado de las pruebas con proveedores simulados. La recepción
+real de eventos permanece pendiente de la activación autorizada en la etapa 10.
 
 ## Arquitectura y configuración de build
 
@@ -173,27 +174,22 @@ API y leído de vuelta con instalación manual `auto_install: false`. Mantener l
 inyección automática desactivada. El beacon desplegado es código condicional;
 no se ha verificado recepción real.
 
-**Pendiente de administrador (no verificado):**
+**Confirmado por el administrador** (no consultado independientemente mediante
+API):
 
-1. **GA4** → Administrar → Configuración de la propiedad: zona horaria **Perú,
-   Lima (`America/Lima`)**, moneda **PEN**. En Recogida y modificación de datos
-   → Conservación de datos: eventos **14 meses**. En Recogida de datos:
-   **Google Signals desactivado**, **personalización publicitaria desactivada**
-   en todas las regiones y no habilitar recogida de datos proporcionados por
-   usuarios. En Vinculaciones con productos → Google Ads: **ninguna**.
-2. **GA4** → Flujos de datos → **AI PlayGrounds Website**, ID `16450454140`:
-   medición mejorada **desactivada**, incluido seguimiento por historial y
-   medición de formularios y búsquedas. En Redactar datos: redacción de correo
-   **activada**; añadir a la redacción de parámetros de URL al menos `q`,
-   `from`, `email`, `name`, `phone`, `message`, `token`, `session`, `session_id`,
-   `submissionId` y `requestId`. Revisar que Google tag no tenga destinos
-   adicionales, User-ID, recopilación automática de datos proporcionados por
-   usuarios ni etiquetas de publicidad/remarketing.
-3. **GA4** → Eventos clave: marcar `generate_lead`, método de recuento **una vez
-   por evento** y sin valor monetario predeterminado. No marcar clics ni
-   intentos como conversiones.
-4. **GA4** → Definiciones personalizadas → Crear dimensión, alcance **Evento**,
-   sin modificaciones en el nombre de parámetro:
+1. **GA4:** zona horaria Lima, moneda **PEN** y conservación de datos de
+   usuarios y eventos de **14 meses**. Google Signals y la personalización
+   publicitaria están desactivados y no hay vinculación con Google Ads.
+2. **GA4**, flujo **AI PlayGrounds Website**, ID `16450454140`: medición
+   mejorada desactivada y ocultación de correos electrónicos activada. La
+   ocultación de parámetros de URL está **desactivada por decisión del
+   administrador**; la sanitización desde el código es la protección principal.
+   La etapa 10 debe comprobar con los SDK reales que no se transmiten URLs ni
+   parámetros sensibles antes de activar la recopilación.
+3. **GA4:** `generate_lead` está configurado como evento clave. Los clics y
+   los intentos no son conversiones confirmadas.
+4. **GA4:** las diez dimensiones personalizadas siguientes están creadas con
+   alcance **Evento**:
 
    | Nombre visible | Parámetro |
    | --- | --- |
@@ -209,10 +205,15 @@ no se ha verificado recepción real.
    | Evento de calendario | `event_id` |
 
    Para fichas, usar ruta de página; no duplicarla con dimensiones de slug.
-5. **Clarity** → proyecto **AI PG** → Settings → Masking: **Strict**; conservar
-   la protección explícita en los formularios. En Settings → Setup configurar
-   Consent Mode / requerir consentimiento para cookies y comprobar que el
-   proyecto no está vinculado con GA4 ni con destinos publicitarios.
+5. **Clarity**, proyecto **AI PG**: enmascaramiento **Strict**, cookies
+   desactivadas en la configuración administrativa para gestionar su
+   consentimiento mediante Consent API v2, detección de bots activada y
+   ninguna vinculación con GA4 ni Google Ads. Conservar la protección
+   explícita de los formularios.
+
+Los tres proveedores permanecen desactivados hasta la etapa 10. La configuración
+administrativa confirmada no demuestra recepción real de eventos ni sustituye
+la validación de consentimiento, red y privacidad previa a la activación.
 
 Referencias: [Google Consent Mode Basic](https://developers.google.com/tag-platform/security/concepts/consent-mode),
 [Clarity Consent API v2](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)
