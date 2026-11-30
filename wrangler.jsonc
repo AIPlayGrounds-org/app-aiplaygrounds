@@ -13,9 +13,9 @@
     },
   ],
   "vars": {
-    "FORMS_EMPRESAS_ENABLED": "false",
-    "FORMS_ACADEMY_ENABLED": "false",
-    "FORMS_EVENTS_ENABLED": "false",
+    "FORMS_EMPRESAS_ENABLED": "true",
+    "FORMS_ACADEMY_ENABLED": "true",
+    "FORMS_EVENTS_ENABLED": "true",
     "FORMS_POLICY_VERSION": "1.0",
     "FORMS_PRIVACY_URL": "/privacidad/",
   },
