@@ -118,7 +118,13 @@ function fixture(form, options = {}) {
   const send = async (input, init) => {
     const url = new URL(input);
     const { method, body, headers } = init;
+    assert.equal(init.redirect, 'manual');
     calls.push([url.host, url.pathname, method]);
+    if (url.host === options.redirectHost)
+      return new Response(null, {
+        status: 302,
+        headers: { Location: 'https://redirect.example.test/' },
+      });
     if (url.host === 'challenges.cloudflare.com') {
       assert.equal(body.get('response'), payload.turnstileToken);
       assert.equal(body.get('secret'), env.TURNSTILE_SECRET_KEY);
@@ -551,6 +557,27 @@ test('OAuth, encabezados y errores de append impiden confirmar o llamar Resend',
     if (options.badHeaders) f.rows[0][0] = 'Identificador inesperado';
     assert.equal((await f.run()).status, 503);
     assert.ok(f.calls.every(([host]) => host !== 'api.resend.com'));
+  }
+});
+
+test('las redirecciones de proveedores no se siguen ni se consideran exitosas', async () => {
+  for (const host of [
+    'challenges.cloudflare.com',
+    'oauth2.googleapis.com',
+    'sheets.googleapis.com',
+    'api.resend.com',
+  ]) {
+    const f = fixture('events', { redirectHost: host });
+    const response = await f.run();
+    if (host === 'api.resend.com') {
+      const result = await response.json();
+      assert.equal(result.sync, 'sync_error');
+      assert.equal(result.email, 'not_sent');
+    } else {
+      assert.equal(response.status, 503);
+    }
+    assert.ok(f.calls.some(([called]) => called === host));
+    assert.ok(f.calls.every(([called]) => called !== 'redirect.example.test'));
   }
 });
 

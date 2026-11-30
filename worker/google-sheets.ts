@@ -61,7 +61,7 @@ async function accessToken(
   );
   const response = await send(tokenUrl, {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(5000),
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
@@ -96,7 +96,7 @@ export function googleSheets(
     const request = (token: string) =>
       send(base + path, {
         method,
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(5000),
         headers: {
           Authorization: `Bearer ${token}`,
