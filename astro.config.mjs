@@ -1,11 +1,19 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
+  site: 'https://aiplaygrounds.org',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
+    sitemap({
+      filter: (page) =>
+        !/^\/(?:design-system|inicio-atlas)(?:\/|$)/.test(
+          new URL(page).pathname,
+        ),
+    }),
     {
       name: 'internal-design-system',
       hooks: {
