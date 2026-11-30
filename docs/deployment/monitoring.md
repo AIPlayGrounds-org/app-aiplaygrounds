@@ -81,13 +81,14 @@ una hora. El administrador las configuró en **Alerts → Monitors**.
 
 | Monitor | Umbral y ventana | Frecuencia de ejecución |
 | --- | --- | --- |
-| AIPG - HTTP 5xx | ≥ 5, ventana de 1 minuto | cada 5 minutos |
+| AIPG - HTTP 5xx | ≥ 1, ventana de 1 minuto | cada minuto |
 | AIPG - Form Integration Errors | ≥ 1, ventana de 1 minuto | cada minuto |
 | AIPG - Worker Exceptions | ≥ 1, ventana de 1 minuto | cada minuto |
 
-La configuración de 5xx **no equivale a cinco errores en cinco minutos**:
-al evaluar un minuto cada cinco puede dejar intervalos sin observar. Además usa
-un dataset de tráfico adaptativamente muestreado y cuenta respuestas del host
+La API confirma `execution_interval: 1m`; la descripción textual de la
+política conserva un umbral y frecuencia anteriores y no refleja sus filtros
+efectivos. El monitor usa un dataset de tráfico adaptativamente muestreado y
+cuenta respuestas del host
 público, no exclusivamente excepciones del Worker. Revisar la ventana si se
 requiere el umbral original. El hostname excluye las previews en otros dominios;
 los dos monitores de logs filtran `environment=production`. Estos filtros se
@@ -97,11 +98,11 @@ de producción y preview aún no se ha probado.
 Consultas SQL guardadas, sin las cotas temporales que proporciona el monitor:
 
 ```sql
-SELECT count() AS "value"
-FROM "events"."httpRequests"
-WHERE "accountTag" = '37c42b071ae4500354f183c1c5cefe7c'
-  AND "clientRequestHttpHost" = 'aiplaygrounds.org'
-  AND "edgeResponseStatus" >= 500
+SELECT COUNT(*) AS value
+FROM events.httpRequests
+WHERE accountTag = '37c42b071ae4500354f183c1c5cefe7c'
+  AND clientRequestHttpHost = 'aiplaygrounds.org'
+  AND edgeResponseStatus >= 500
 ```
 
 ```sql
@@ -123,10 +124,11 @@ WHERE accountTag = '37c42b071ae4500354f183c1c5cefe7c'
 ```
 
 La tercera consulta detecta el evento estructurado del manejador, no garantiza
-detectar todos los tipos de excepción o fallo de plataforma. Las tres consultas,
-con una ventana explícita de cinco minutos añadida para la comprobación manual,
-se ejecutaron sin error y devolvieron cero. Esto no demuestra coincidencias
-positivas ni que las evaluaciones programadas hayan disparado alertas.
+detectar todos los tipos de excepción o fallo de plataforma. Las consultas
+anteriores al ajuste, con una ventana explícita de cinco minutos añadida para
+la comprobación manual, se ejecutaron sin error y devolvieron cero. Esto no
+demuestra coincidencias positivas ni que las evaluaciones programadas hayan
+disparado alertas.
 La prueba nativa de notificación de la política HTTP 5xx devolvió HTTP 500 de
 Cloudflare; la recepción por cualquiera de los dos destinatarios no está
 confirmada. El historial consultado no muestra envíos de estos tres monitores.
