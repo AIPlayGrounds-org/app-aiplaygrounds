@@ -14,7 +14,14 @@ import {
   unreferencedTokens,
 } from './usage';
 import { motionPatterns } from './motion-patterns';
-import { components, selection } from './catalog';
+import {
+  buttonIcons,
+  components,
+  selection,
+  snippet,
+  structuralVariants,
+  variantKey,
+} from './catalog';
 import tokens from '../styles/tokens.css?raw';
 import '../styles/global.css';
 import '../styles/directory.css';
@@ -22,16 +29,9 @@ import '../styles/labs-detail.css';
 import './catalog-ui.css';
 import './gallery.css';
 
-// eslint-disable-next-line astro/no-prerender-export-outside-pages -- injected by Astro only in dev
-export const prerender = false;
-
-const query = Astro.url.searchParams;
-const theme = query.get('theme') === 'dark' ? 'dark' : 'light';
+const theme: 'light' | 'dark' = 'light';
 const viewportWidths = ['auto', '320', '390', '768', '1024'];
-const requestedWidth = query.get('viewport') ?? 'auto';
-const viewport = viewportWidths.includes(requestedWidth)
-  ? requestedWidth
-  : 'auto';
+const viewport: string = 'auto';
 const groups = [
   {
     title: 'General',
@@ -196,93 +196,6 @@ const controlLabels: Record<string, string> = {
   placement: 'Ubicación',
   align: 'Alineación',
 };
-const propValue = ([key, val]: [string, unknown]) =>
-  val === true ? ` ${key}` : typeof val === 'string' ? ` ${key}="${val}"` : '';
-function snippet(
-  name: string,
-  values: Record<string, string>,
-  fallback: string,
-) {
-  const icon =
-    values.symbol === 'plus'
-      ? 'Plus'
-      : values.symbol === 'up-right'
-        ? 'ArrowUpRight'
-        : values.symbol === 'down'
-          ? 'ArrowDown'
-          : 'ArrowRight';
-  if (name === 'Button') {
-    const attrs = Object.entries({
-      variant: values.variant,
-      size: values.size,
-      shape: values.shape !== 'default' && values.shape,
-      fullWidth: values.width === 'full',
-      href: values.element === 'link' && '#overview',
-      disabled: values.state === 'disabled',
-      loading: values.state === 'loading',
-      iconMotion:
-        values.icon !== 'none' &&
-        values.symbol !== 'plus' &&
-        (values.symbol === 'arrow' ? 'right' : values.symbol),
-      iconOnly: values.icon === 'only',
-      'aria-label': values.icon === 'only' && 'Continuar',
-    })
-      .map(propValue)
-      .join('');
-    const svg = (slot?: string) =>
-      `<${icon}${slot ? ` slot="${slot}"` : ''} aria-hidden="true" />`;
-    if (values.icon === 'only')
-      return `<Button${attrs}>\n  ${svg()}\n</Button>`;
-    const content = [
-      values.icon === 'leading' && svg('leading'),
-      'Continuar',
-      values.icon === 'trailing' && svg('trailing'),
-    ].filter(Boolean);
-    return `<Button${attrs}>\n  ${content.join('\n  ')}\n</Button>`;
-  }
-  const { appearance, density, state, ...other } = values;
-  if (['Input', 'Textarea', 'Select'].includes(name)) {
-    const invalid = state === 'invalid';
-    const attrs = Object.entries({
-      appearance,
-      density,
-      disabled: state === 'disabled',
-      'aria-invalid': invalid && 'true',
-      'aria-describedby': invalid && 'tema-error',
-    })
-      .map(propValue)
-      .join('');
-    const tag = `<${name} id="tema" name="topic"${attrs}`;
-    const control =
-      name === 'Select'
-        ? `${tag}>\n  <option>Formación</option>\n  <option>Investigación</option>\n</Select>`
-        : `${tag}${name === 'Textarea' ? ' rows={3}' : ''} />`;
-    const message = invalid
-      ? '\n<p id="tema-error">Selecciona o ingresa un tema válido.</p>'
-      : '';
-    return `<Label for="tema">Tema de interés</Label>\n${control}${message}`;
-  }
-  if (name === 'Card')
-    return `<Card${Object.entries(values).map(propValue).join('')}>\n  <h3>Estado del proyecto</h3>${values.interaction !== 'static' ? '\n  <a href="#usage-guidelines" data-card-link>Ver detalles</a>' : ''}\n</Card>`;
-  if (name === 'Badge')
-    return `<Badge${Object.entries({
-      variant: other.variant,
-      size: other.size,
-      appearance,
-      indicator: other.indicator === 'on',
-    })
-      .map(propValue)
-      .join(
-        '',
-      )}>\n  ${values.icon === 'leading' ? '<Info slot="icon" class="size-icon-sm" aria-hidden="true" />\n  ' : ''}Disponible\n</Badge>`;
-  if (name === 'Alert')
-    return `<Alert tone="${values.tone}" appearance="${appearance}">Revisa el estado del proyecto.</Alert>`;
-  if (name === 'Tooltip')
-    return `<Tooltip descriptionId="tip" description="Guarda una copia local" placement="${values.placement}">\n  <Button aria-describedby="tip">Exportar</Button>\n</Tooltip>`;
-  if (name === 'Dropdown')
-    return `<Dropdown label="Opciones" align="${values.align}">\n  <a href="/equipo/">Equipo</a>\n</Dropdown>`;
-  return fallback;
-}
 ---
 
 <!doctype html>
@@ -290,6 +203,8 @@ function snippet(
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" />
     <title>Design System · AI PlayGrounds</title>
   </head>
   <body class="design-gallery">
@@ -368,12 +283,8 @@ function snippet(
           <div>
             <Label for="preview-theme">Tema del preview</Label>
             <Select id="preview-theme" density="compact">
-              <option value="light" selected={theme === 'light'}>
-                Claro
-              </option>
-              <option value="dark" selected={theme === 'dark'}>
-                Oscuro
-              </option>
+              <option value="light">Claro</option>
+              <option value="dark">Oscuro</option>
             </Select>
           </div>
           <div>
@@ -553,25 +464,21 @@ function snippet(
               .map(([name, entry]) => {
                 const id = slug(name);
                 const usage = componentUsage(name);
-                const values = selection(
-                  entry,
-                  query.get('component') === name
-                    ? query
-                    : new URLSearchParams(),
-                );
+                const values = selection(entry, new URLSearchParams());
                 return (
                   <article
                     class="component-entry"
                     id={id}
                     data-gallery-component={name}
                   >
-                    <h3>{name}</h3>
+                    <h3 id={`${id}-heading`}>{name}</h3>
                     <p>{entry.description}</p>
                     {entry.controls && (
                       <form
                         class="play-controls"
                         method="get"
                         action={`/design-system/#${id}`}
+                        aria-labelledby={`${id}-heading`}
                       >
                         <input type="hidden" name="component" value={name} />
                         <input type="hidden" name="theme" value={theme} />
@@ -617,8 +524,23 @@ function snippet(
                     >
                       <Example {name} {values} />
                     </div>
+                    {entry.controls &&
+                      structuralVariants(name, values).map((variant) => (
+                        <template data-variant-key={variantKey(name, variant)}>
+                          <Example {name} values={variant} />
+                        </template>
+                      ))}
+                    {name === 'Button' &&
+                      Object.keys(buttonIcons).map((symbol) => (
+                        <template data-variant-icon={symbol}>
+                          <Example
+                            {name}
+                            values={{ ...values, symbol, icon: 'only' }}
+                          />
+                        </template>
+                      ))}
                     <div class="example-code">
-                      <pre tabindex="0"><code id={`${id}-code`}>{snippet(name, values, entry.example)}</code></pre>
+                      <pre tabindex="0"><code id={`${id}-code`}>{snippet(name, values)}</code></pre>
                       <div class="copy-row">
                         <Button
                           variant="outline"

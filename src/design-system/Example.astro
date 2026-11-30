@@ -1,6 +1,8 @@
 ---
 import { ArrowRight, ArrowUpRight, ArrowDown, Info, Plus } from '@lucide/astro';
 import type { ComponentProps } from 'astro/types';
+import { getCollection } from 'astro:content';
+import { buttonIcon } from './catalog';
 import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import Card from '../components/ui/Card.astro';
@@ -62,13 +64,7 @@ const button = {
   disabled: values.state === 'disabled',
   loading: values.state === 'loading',
   iconMotion:
-    values.symbol === 'arrow'
-      ? ('right' as const)
-      : values.symbol === 'up-right'
-        ? ('up-right' as const)
-        : values.symbol === 'down'
-          ? ('down' as const)
-          : undefined,
+    values.icon === 'none' ? undefined : buttonIcon(values.symbol).motion,
   href: values.element === 'link' ? '#overview' : undefined,
 };
 const Icon =
@@ -111,7 +107,14 @@ const group: DirectoryFacet = {
     ['software', 'AI for Software'],
   ],
 };
-const product = name === 'ProductTags' ? (await getProducts())[0] : undefined;
+let product = name === 'ProductTags' ? (await getProducts())[0] : undefined;
+if (name === 'ProductTags' && !product) {
+  const [example] = await getCollection(
+    'labsDemo',
+    ({ data }) => data.publication === 'published',
+  );
+  if (example) product = { ...example.data, demo: true };
+}
 ---
 
 {name === 'SectionHeading' && <SectionHeading>Áreas de trabajo</SectionHeading>}

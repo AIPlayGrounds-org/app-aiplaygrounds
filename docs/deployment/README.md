@@ -6,8 +6,8 @@ El Worker `aiplaygrounds-website` sirve https://aiplaygrounds.org. El
 repositorio `AIPlayGrounds-org/website` fue renombrado desde `app-aiplaygrounds`.
 La versión manual anterior `4fd4fa22-5f88-48ca-83f2-67e9306f1560` es una
 referencia de recuperación; no se ha establecido su correspondencia con un
-commit. Access protege la ruta del catálogo y las previews; el catálogo sigue
-siendo exclusivamente local mientras se adapta su compilación.
+commit. Access protege el [catálogo](https://aiplaygrounds.org/design-system/)
+y las previews; Astro local sirve el catálogo sin autenticación.
 
 Flujo: rama temporal → PR → GitHub Actions `quality` y preview privada
 → squash a `main` → Workers Builds → Worker y dominio existentes. No hay
@@ -35,8 +35,16 @@ comprueba el commit, resultado del build y versión desplegada. GitHub Actions
 no realiza deployments.
 
 El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
-integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo no
-forma parte del build ni del sitemap.
+integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo se
+compila por separado y se incorpora al mismo deployment bajo `/design-system/`,
+fuera del sitemap y de la navegación pública.
+
+`npm run build` ejecuta primero `astro.config.mjs` y luego
+`astro.catalog.config.mjs`. El segundo genera los ejemplos y las plantillas de
+variantes a partir de los componentes Astro. `src/design-system/gallery.ts`
+lee la selección de la URL y actualiza el ejemplo y el código copiable en el
+navegador sin solicitar un nuevo render. La auditoría de salida comprueba que
+las rutas públicas no incluyan el catálogo ni sus módulos.
 
 Workers Previews (`wrangler preview`, no Version URLs) tienen configuración
 `previews` aislada. Los flags públicos y runtime de formularios son falsos y no

@@ -4,27 +4,25 @@ Estado: Zero Trust está habilitado y existen aplicaciones Access separadas para
 `/design-system` y las previews del Worker. Ambas usan One-Time PIN, sesiones
 de 24 horas y la política reutilizable Allow del grupo **AI PlayGrounds
 Developers**, inicialmente limitado a `edhutech@proton.me`. No hay bypass
-público. La persona administradora confirmó que pudo autenticarse y recibió el
-404 esperado: el catálogo todavía solo se inyecta en `astro dev` y el build
-público lo excluye. Las previews automáticas están habilitadas mediante
-Workers Builds con la aplicación Access específica del Worker.
+público. Las previews automáticas están habilitadas mediante Workers Builds
+con la aplicación Access específica del Worker.
 
-El catálogo no debe habilitarse hasta adaptar sus controles, actualmente
-renderizados por Astro a partir de parámetros de consulta, y aislar sus módulos
-y recursos compilados de las rutas públicas. Se debe verificar también que los
-recursos, las variantes de ruta y los hosts alternativos no eludan la validación
-JWT antes de entregar archivos. No basta con proteger el HTML principal.
+El catálogo online está en <https://aiplaygrounds.org/design-system/> y en
+`/design-system/` en cada preview. El build aislado de Astro incorpora solo
+`dist/design-system/` al deployment del sitio. Su HTML y sus módulos, estilos
+e imágenes generados quedan bajo ese prefijo. Los recursos públicos compartidos
+conservan sus URLs existentes. El catálogo no aparece en el sitemap ni en la
+navegación pública y se entrega con `noindex, nofollow` y `private, no-store`.
 
 Para agregar o retirar desarrolladores, edita los correos explícitos del grupo
 en Zero Trust > Access > Access Groups. No es necesario cambiar el código.
 Solicita acceso a la persona administradora y nunca compartas códigos o tokens.
 
-Antes de incluir el catálogo en el build, verifica que el Worker se ejecute
-antes de entregar todos los assets protegidos y valide el JWT de Access:
-firma, issuer, audience y expiración, con fallo cerrado. Comprueba variantes de
-ruta, HTML directo y hosts alternativos, además de noindex/nofollow y exclusión
-del sitemap. Mantén el resto del sitio público. No publiques previews hasta
-verificar su protección y aislamiento.
+El Worker valida firma, issuer, audience y expiración del JWT antes de entregar
+los assets protegidos y deniega si falta la configuración. Para verificar un
+cambio, abre la preview con y sin sesión y comprueba también el HTML directo y
+los assets. En la sesión autenticada, consulta los tres endpoints de
+disponibilidad y verifica HTTP 503 sin enviar formularios.
 
 El acceso local sigue funcionando en `http://localhost:4321/design-system/`.
 La recuperación administrativa se realiza desde el dashboard

@@ -126,6 +126,7 @@ export function inspect(root, kind = root === 'dist' ? 'site' : 'bundle') {
   let checked = 0;
   for (const file of files) {
     const name = relative(root, file).replaceAll('\\', '/');
+    const privateCatalog = kind === 'site' && name.startsWith('design-system/');
     // Wrangler genera archivos locales auxiliares que no forman parte del bundle enviado.
     if (
       root === '.wrangler/build' &&
@@ -133,8 +134,12 @@ export function inspect(root, kind = root === 'dist' ? 'site' : 'bundle') {
     )
       continue;
     checked++;
-    const allowed =
-      kind === 'site'
+    const allowed = privateCatalog
+      ? name === 'design-system/index.html' ||
+        /^design-system\/_astro\/[^/]+\.(?:css|js|webp|avif|png|woff2|svg)$/.test(
+          name,
+        )
+      : kind === 'site'
         ? approvedDetailPaths.has(name) ||
           approvedEventImages.has(name) ||
           approvedProductImages.has(name) ||
@@ -161,13 +166,15 @@ export function inspect(root, kind = root === 'dist' ? 'site' : 'bundle') {
     const text = data.toString('utf8');
     if (
       kind === 'site' &&
-      /\.(?:html|js|css)$/.test(name) &&
-      /(?:\/design-system(?:\/|["'])|data-gallery-(?:component|frame)|\.gallery-shell|data-motion-playground|data-motion-demo|motion-experiments|entry-usage|usage-index)/.test(
+      !privateCatalog &&
+      /\.(?:html|js|css|xml)$/.test(name) &&
+      /(?:\/design-system(?:\/|["'])|data-gallery-(?:component|frame)|\.gallery-shell|data-motion-playground|data-motion-demo|motion-experiments|entry-usage|usage-index|data-variant-key)/.test(
         text,
       )
     )
       throw new Error(`Catálogo interno en ${name}`);
     if (
+      !privateCatalog &&
       demoMarkers.some(
         (marker) => name.includes(marker) || text.includes(marker),
       )
@@ -184,6 +191,8 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
+  if (!existsSync('dist/design-system/index.html'))
+    throw new Error('Falta el catálogo privado');
   for (const root of ['dist', '.wrangler/build'])
     console.log(`${root}: ${inspect(root)} archivos auditados`);
 }
