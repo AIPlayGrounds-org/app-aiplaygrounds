@@ -33,9 +33,13 @@ const categorySections = Object.entries(cookieCategories).map(
 export function consentConfig(): CookieConsentConfig {
   return {
     mode: 'opt-in',
+    autoShow: false,
     revision: consentRevision,
     manageScriptTags: false,
     onConsent: updateLauncher,
+    onModalReady: ({ modalName, modal }) => {
+      if (modalName === 'consentModal') prepareBanner(modal);
+    },
     disablePageInteraction: false,
     cookie: {
       name: consentCookie,
@@ -47,7 +51,7 @@ export function consentConfig(): CookieConsentConfig {
     },
     guiOptions: {
       consentModal: {
-        layout: 'box',
+        layout: 'cloud inline',
         position: 'bottom left',
         equalWeightButtons: true,
       },
@@ -62,9 +66,9 @@ export function consentConfig(): CookieConsentConfig {
       translations: {
         es: {
           consentModal: {
-            title: 'Preferencias de cookies',
+            title: 'Cookies y privacidad',
             description:
-              'Utilizamos tecnologías necesarias para el funcionamiento del sitio y, con tu permiso, herramientas de analítica para mejorar la experiencia de navegación.',
+              'Utilizamos tecnologías necesarias para el funcionamiento del sitio. Con tu autorización, medimos visitas y grabamos sesiones de navegación para mejorar tu experiencia.',
             acceptAllBtn: 'Aceptar todo',
             acceptNecessaryBtn: 'Rechazar opcionales',
             showPreferencesBtn: 'Configurar preferencias',
@@ -110,4 +114,62 @@ function updateLauncher() {
     '[data-cookie-launcher]',
   );
   if (launcher) launcher.hidden = !CookieConsent.validConsent();
+}
+
+// CookieConsent 3.2.1 focuses and loops Tab in the consent region even with
+// disablePageInteraction off. Keep browser tab order for this region only.
+function prepareBanner(banner: HTMLElement) {
+  banner.removeAttribute('tabindex');
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (
+        event.key === 'Tab' &&
+        event.target instanceof Node &&
+        banner.contains(event.target)
+      ) {
+        event.stopPropagation();
+      }
+    },
+    { capture: true },
+  );
+
+  document.addEventListener('focusin', ({ target }) => {
+    if (
+      !(target instanceof HTMLElement) ||
+      target === document.body ||
+      target.closest('#cc-main') ||
+      banner.getAttribute('aria-hidden') === 'true'
+    )
+      return;
+    requestAnimationFrame(() => {
+      if (
+        document.activeElement !== target ||
+        !target.matches(':focus-visible') ||
+        banner.getAttribute('aria-hidden') === 'true'
+      )
+        return;
+      banner.style.removeProperty('--banner-focus-clearance');
+      const overlapsBanner = () => {
+        const popup = banner.getBoundingClientRect();
+        const control = target.getBoundingClientRect();
+        return (
+          control.right > popup.left &&
+          control.left < popup.right &&
+          control.bottom > banner.offsetTop &&
+          control.top < popup.bottom
+        );
+      };
+      if (!overlapsBanner()) return;
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      // Near the end of the page there may be no remaining scroll space.
+      // Lift the floating notice above the focused control without reflow.
+      if (overlapsBanner()) {
+        banner.style.setProperty(
+          '--banner-focus-clearance',
+          `${window.innerHeight - target.getBoundingClientRect().top}px`,
+        );
+      }
+    });
+  });
 }

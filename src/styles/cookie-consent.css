@@ -96,3 +96,151 @@ html #cc-main .pm__table-td details p {
     content: none;
   }
 }
+
+/* Keep the native action order. Only the initial notice uses this grid. */
+html #cc-main .cm.cm--cloud {
+  --banner-inset-start: calc(var(--space-stack) + env(safe-area-inset-left));
+  --banner-inset-end: calc(var(--space-stack) + env(safe-area-inset-right));
+  --banner-bottom: max(
+    calc(var(--space-stack) + env(safe-area-inset-bottom)),
+    calc(var(--banner-focus-clearance, 0px) + var(--space-related))
+  );
+  --cc-btn-primary-hover-bg: color-mix(
+    in oklab,
+    var(--primary) 88%,
+    var(--primary-foreground)
+  );
+  --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+  --cc-btn-primary-hover-color: var(--primary-foreground);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'copy actions actions' 'copy preferences privacy';
+  column-gap: var(--space-stack);
+  align-items: center;
+  width: min(
+    43rem,
+    calc(100% - var(--banner-inset-start) - var(--banner-inset-end))
+  );
+  max-width: none;
+  left: var(--banner-inset-start);
+  right: auto;
+  bottom: var(--banner-bottom);
+  margin: 0;
+  padding: var(--space-stack);
+  max-height: calc(
+    100dvh - var(--space-stack) - var(--banner-bottom) -
+      env(safe-area-inset-top)
+  );
+  overflow: auto;
+  box-shadow: var(--shadow-popover);
+}
+
+html #cc-main .cm.cm--cloud :is(.cm__body, .cm__btns) {
+  display: contents;
+}
+
+html #cc-main .cm.cm--cloud .cm__texts {
+  grid-area: copy;
+  padding: 0;
+}
+
+html #cc-main .cm.cm--cloud .cm__title + .cm__desc {
+  margin-block-start: var(--space-related);
+}
+
+html #cc-main .cm.cm--cloud :is(.cm__title, .cm__desc, .cm__links) {
+  padding: 0 !important;
+}
+
+html #cc-main .cm.cm--cloud .cm__desc {
+  max-height: none;
+  font-size: var(--type-body-small);
+}
+
+html #cc-main .cm.cm--cloud .cm__btn-group:first-child {
+  grid-area: actions;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: var(--space-related);
+}
+
+html #cc-main .cm.cm--cloud .cm__btn-group + .cm__btn-group {
+  grid-area: preferences;
+}
+
+html
+  #cc-main
+  .cm.cm--cloud
+  :is(.cm__btn + .cm__btn, .cm__btn-group + .cm__btn-group) {
+  margin: 0 !important;
+}
+
+html #cc-main .cm.cm--cloud .cm__btn {
+  min-width: 0;
+  min-height: var(--button-height-md);
+  padding: var(--space-control);
+  font-size: var(--type-label);
+}
+
+html #cc-main .cm.cm--cloud .cm__footer {
+  grid-area: privacy;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html #cc-main .cm.cm--cloud :is(.cm__btn--secondary, .cm__link-group a) {
+  display: grid;
+  place-items: center;
+  min-height: var(--button-height-md);
+  border: 0;
+  padding: var(--space-related) var(--space-unit);
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  text-decoration: underline;
+}
+
+html.show--consent #cc-main .cm.cm--cloud {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html #cc-main .cm.cm--cloud[aria-hidden='true'] {
+  visibility: hidden !important;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.show--consent #cc-main .cm.cm--cloud:not([aria-hidden='true']) {
+    animation: cookie-banner-enter var(--duration-sheet)
+      var(--motion-ease-standard);
+  }
+
+  @keyframes cookie-banner-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-control));
+    }
+  }
+}
+
+/* Stack the copy once the two blocks can no longer fit at readable widths. */
+@media (max-width: 44rem) {
+  html #cc-main .cm.cm--cloud {
+    width: auto !important;
+    right: var(--banner-inset-end);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'copy copy' 'actions actions' 'preferences privacy';
+    column-gap: var(--space-related);
+  }
+
+  html #cc-main .cm.cm--cloud .cm__texts {
+    margin-block-end: var(--space-control);
+  }
+}

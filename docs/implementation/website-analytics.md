@@ -114,7 +114,10 @@ CookieConsent 3 guarda dos categorías: necesarias (fija) y analítica
 `consentRevision` en `src/scripts/cookie-consent.ts` ante un cambio
 sustancial de finalidades o proveedores. La biblioteca solicita una elección
 nueva si la revisión cambia o vence la cookie. Las preferencias se pueden
-reabrir desde el botón flotante o el footer. El catálogo tiene una cookie propia limitada a
+reabrir desde el botón flotante o el footer. El aviso espera al final de la
+apertura del hero durante un máximo de tres segundos. El gestor aplica
+cualquier decisión guardada al iniciar y activa los adaptadores en cuanto se
+concede el permiso. El catálogo tiene una cookie propia limitada a
 `/design-system/` y su demo no conecta los adaptadores.
 
 - GA4 Basic carga su etiqueta solo después del permiso. Los cuatro estados
