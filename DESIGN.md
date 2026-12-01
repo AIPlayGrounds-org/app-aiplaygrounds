@@ -161,8 +161,7 @@ las medidas efectivas de iconos, chips, controles y movimiento.
   reducido. La [demo privada](/design-system/#cookie-consent) conserva una
   elección aislada del sitio público.
   El botón flotante aparece tras una elección válida. Reutiliza Button y Tooltip,
-  con un ícono local de 28 px para mantener la geometría óptica de la galleta
-  aprobada dentro de un control de 48 px. Las fichas de servicios se expanden
+  con el ícono lineal Cookie de Lucide de 28 px dentro de un control de 48 px. Las fichas de servicios se expanden
   dentro de las dos categorías del modal.
 - **Interacción de superficie.** [`card-interactions.css`](src/styles/card-interactions.css) define `data-card-interactive`: tarjetas y filas con una acción real usan `--interaction-accent` para el borde activo al pasar el cursor o enfocar el enlace. En tema claro es el violeta de Exploración (`#79629f`); no sustituye el negro de los CTA ni las paletas de los heroes. Las superficies con un solo destino pueden usar `data-card-hit-area` y `data-card-link`: toda la superficie activa el mismo enlace, refuerza el subrayado y anima la flecha, sin añadir otra parada de teclado. Las superficies con varios CTA pueden usar `data-surface-motion` sin ampliar la zona clicable. Se conserva el contorno individual de foco; con movimiento reducido solo queda el feedback de estado sin desplazamiento.
 

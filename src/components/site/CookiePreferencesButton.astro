@@ -1,4 +1,5 @@
 ---
+import { Cookie } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Tooltip from '../ui/Tooltip.astro';
 
@@ -20,18 +21,7 @@ const label = 'Preferencias de cookies';
       aria-haspopup="dialog"
       data-cookie-action="preferences"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <path
-          d="M17 3.5A12.5 12.5 0 1 0 28.5 16c-5 1-7-2-7-5.5-3.5 0-5-3-4.5-7Z"
-          fill="currentColor"
-        />
-        <g fill="var(--brand-black)">
-          <circle cx="10" cy="10" r="1.9" />
-          <circle cx="9" cy="20" r="1.9" />
-          <circle cx="18" cy="23" r="1.9" />
-          <circle cx="16" cy="15" r="1.9" />
-        </g>
-      </svg>
+      <Cookie aria-hidden="true" focusable="false" />
     </Button>
   </Tooltip>
 </div>
