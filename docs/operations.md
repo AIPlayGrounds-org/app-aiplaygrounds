@@ -1,9 +1,9 @@
 # Operaciones y recuperación
 
-Estado al 1 de diciembre de 2026: el respaldo del CRM está configurado y
-probado manualmente; el workflow del repositorio sigue pendiente de ejecución
-en GitHub. El CRM y los respaldos pertenecen a una cuenta personal; documentar
-su recuperación fuera de este repositorio.
+El respaldo del CRM está configurado y probado manualmente. Comprueba los
+resultados de las ejecuciones programadas en Apps Script y GitHub Actions.
+El CRM y los respaldos pertenecen a una cuenta personal; documentar su
+recuperación fuera de este repositorio.
 
 ## Servicios
 
@@ -23,14 +23,14 @@ del CRM, con `01. Repository`, `02. CRM` y `03. Infrastructure`. La carpeta raí
 se verificó con acceso general restringido y solo su propietario; mantener el
 acceso a CRM limitado por los datos personales.
 
-- Repositorio: el programa de backup y el workflow mensual, manual y por
-  release están propuestos en el PR, **aún no activos en main**. El programa
+- Repositorio: el workflow comprueba el primer día de cada mes y admite
+  ejecución manual y por release oficial. El programa
   compara ramas y etiquetas, comprueba el bundle y su descarga, y conserva tres
   archivos verificados de su propiedad. Se probó localmente una copia en
   `01. Repository/Repository — automatización`, su descarga y restauración,
   y una segunda ejecución sin cambios. La copia manual anterior se conserva
-  aparte y no entra en la retención automática. La prueba del workflow real y
-  de retención en GitHub sigue pendiente. Git Bundle no incluye issues, PR,
+  aparte y no entra en la retención automática. Revisar el resultado de Actions
+  y ensayar la restauración periódicamente. Git Bundle no incluye issues, PR,
   logs, secretos ni objetos Git LFS.
 - CRM: un Apps Script independiente crea una copia nativa semanal los lunes
   entre medianoche y 1:00 en Lima y conserva las últimas cuatro copias marcadas
@@ -65,6 +65,10 @@ de GitHub, y comprobar ejecución y restauración. No guardar tokens en este
 documento. Una carpeta creada manualmente no es necesariamente visible para
 `drive.file`; la carpeta de automatización fue creada por el cliente y movida
 posteriormente al destino privado.
+
+Para un backup manual del repositorio, ejecutar `Repository backup` con
+`workflow_dispatch` en GitHub Actions y comprobar el resultado. Para el CRM,
+ejecutar `backupCrm` desde el editor del proyecto independiente de Apps Script.
 
 ### Recuperación del repositorio
 
@@ -121,4 +125,6 @@ Anualmente, comprobar la renovación del dominio y el medio de pago existente.
 Revisar responsables, segundo factor y recuperación de cuentas de GitHub,
 Cloudflare, Google, Resend, UptimeRobot y analítica; no guardar contraseñas,
 tokens ni códigos de recuperación en el repositorio. El estado de MFA y
-recuperación no se ha verificado para todos los servicios.
+recuperación no se ha verificado para todos los servicios. La cuenta Google
+utilizada muestra verificación en dos pasos y opciones de recuperación; GitHub
+confirmó acceso administrativo, pero la API no reveló su estado MFA.
