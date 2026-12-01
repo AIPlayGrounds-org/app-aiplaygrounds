@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#EEF0E3"/>
+<path d="M0 230 L65 199 L116 212 L176 192 L238 220 L310 229 L380 208 L441 218 L520 184 L600 213 V315 H0Z" fill="#DCE6D0"/>
+<path d="M0 240 Q93 208 183 229 Q251 248 320 239 Q422 201 508 222 Q562 235 600 217 V315 H0Z" fill="#CBDCBE"/>
+<path d="M0 255 Q95 231 188 250 Q263 267 325 251 Q420 222 506 244 Q559 254 600 239 V315 H0Z" fill="#B6CDA9"/>
+<path d="M0 280 Q77 250 162 268 L248 286 L214 315 H0Z" fill="#9FB991"/>
+<path d="M600 262 Q525 239 445 263 L352 286 L397 315 H600Z" fill="#9FB991"/>
+<path d="M268 281 H332 L354 293 L430 315 H170 L246 293Z" fill="#BDD2CA"/>
+<path d="M267 286 H336 L355 290 H247Z M236 305 L345 301 L380 307 L217 310Z" fill="#E0E9DD"/>
+<path d="M0 299 Q90 271 173 290 L215 315 H0Z M600 289 Q509 270 428 291 L393 315 H600Z" fill="#829F78"/><path fill="#9AB58D" fill-rule="evenodd" d="M111 267 Q300 151 489 267 V300 H111Z M231 300 V281 A69 46 0 0 1 369 281 V300Z"/>
+<path d="M111 267 Q300 151 489 267" stroke="#78966F" stroke-width="8" fill="none"/>
+<path d="M102 261 Q300 139 498 261 L498 269 Q300 155 102 269Z" fill="#DCE9D1"/>
+<path d="M103 261 Q300 139 497 261" stroke="#EDF3E4" stroke-width="2" fill="none"/>
+<path d="M220 300 V281 A80 58 0 0 1 380 281 V300" stroke="#BBD2AD" stroke-width="10" fill="none"/>
+<path d="M231 300 V281 A69 46 0 0 1 369 281 V300" stroke="#68895F" stroke-width="5" fill="none"/>
+<path d="M133 269 L158 256 V271 L133 284Z M172 251 L202 239 V255 L172 267Z M139 290 L174 274 V290 L139 299Z M186 273 L210 262 V281 L186 292Z M398 239 L428 251 V267 L398 255Z M442 256 L467 269 V284 L442 271Z M390 262 L414 273 V292 L390 281Z M426 274 L461 290 V299 L426 290Z" fill="#829F77"/>
+<path d="M0 306 Q79 280 161 294 L211 315 H0Z M600 300 Q519 277 439 294 L389 315 H600Z" fill="#8DAA80"/><path d="M0 315 L89 302 L138 315Z M600 315 L511 302 L468 315Z" fill="#72926A"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="27" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="119">Conecta tu organización</text><text x="300" y="151">con nuevas oportunidades en IA.</text></g>
+</svg>

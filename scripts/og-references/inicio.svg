@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#F8F3E9"/>
+<path d="M0 218 L54 193 L85 205 L126 174 L174 210 L212 196 L268 224 L330 213 L381 224 L441 191 L490 208 L548 170 L600 202 V315 H0Z" fill="#E0D7ED"/>
+<path d="M126 174 L174 210 L145 201 L113 219 L85 205Z M548 170 L600 202 V226 L551 193 L514 215Z" fill="#C9BADD"/>
+<path d="M0 239 L63 215 L122 237 L172 210 L228 240 L300 249 L366 231 L424 244 L492 211 L548 235 L600 217 V315 H0Z" fill="#BDB0D3"/>
+<path d="M172 210 L228 240 L185 234 L146 251 L122 237Z M492 211 L548 235 L513 231 L466 252Z" fill="#A99AC4"/>
+<path d="M0 247 Q70 231 141 249 Q210 263 282 254 Q352 238 424 247 Q510 258 600 235 V315 H0Z" fill="#C4B8D7"/>
+<path d="M0 266 Q75 243 152 261 Q210 277 280 266 Q345 253 419 262 Q510 275 600 251 V315 H0Z" fill="#AA9DC2"/>
+<path d="M0 280 Q68 252 145 270 Q197 283 243 277 L192 315 H0Z" fill="#9687B0"/>
+<path d="M600 263 Q524 249 454 270 Q404 287 362 276 L414 315 H600Z" fill="#9687B0"/>
+<path d="M243 277 Q295 263 362 276 Q415 282 474 304 L500 315 H111 Q166 294 243 277Z" fill="#D7D6E6"/>
+<path d="M215 286 Q290 276 364 285 L399 289 Q302 285 215 291Z M173 304 Q266 291 361 301 L425 307 Q295 301 173 309Z" fill="#EEE8EF"/>
+<path d="M0 291 Q72 264 150 287 L196 315 H0Z" fill="#9D8DB7"/>
+<path d="M600 277 Q523 266 475 287 L430 315 H600Z" fill="#8A7BA7"/>
+<path d="M0 307 Q60 287 107 298 L135 315 H0Z" fill="#82749E"/>
+<path d="M600 298 Q552 285 500 305 L483 315 H600Z" fill="#82749E"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="27" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="110">Aprendemos, investigamos,</text><text x="300" y="142">experimentamos y</text><text x="300" y="174">construimos con IA.</text></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#EBEEE1"/>
+<path d="M0 240 L78 204 L139 219 L209 190 L281 226 L351 213 L415 181 L476 207 L540 169 L600 196 V315 H0Z" fill="#DCE4CA"/>
+<path d="M209 190 L196 241 L139 219Z M415 181 L400 240 L351 213Z M540 169 L525 235 L476 207Z" fill="#C8D6B5"/>
+<path d="M0 261 L86 232 L148 246 L222 214 L296 245 L365 231 L432 211 L495 235 L600 200 V315 H0Z" fill="#B2C8A2"/>
+<path d="M86 232 L148 246 L127 279 L56 270Z M222 214 L207 270 L148 246Z M432 211 L414 264 L365 231Z M600 200 L557 260 L495 235Z" fill="#A2BB96"/>
+<path d="M0 275 Q78 248 147 263 Q208 277 273 261 Q352 238 420 258 Q505 279 600 246 V315 H0Z" fill="#94B08B"/>
+<path d="M74 280 L158 263 L229 270 L294 253 L361 264 L431 254 L490 267 L558 256 L514 290 L446 315 H152 L110 297Z" fill="#D0E0D3"/>
+<path d="M92 283 L161 272 L235 279 L296 262 L360 272 L430 263 L491 275 L535 268 L497 291 L441 315 H167 L123 295Z" fill="#B5D0C6"/>
+<path d="M162 285 L247 275 L311 280 L391 273 L438 280 L351 283 L273 286Z M183 300 L274 291 L354 297 L420 293 L376 302 L281 299Z M255 310 L358 305 L400 311Z" fill="#DCE7DC"/>
+<path d="M0 282 Q61 267 109 288 L167 315 H0Z" fill="#8AA980"/>
+<path d="M600 259 L557 273 L514 290 L473 315 H600Z" fill="#91AE86"/>
+<path d="M600 280 L565 288 L532 315 H600Z" fill="#7F9F78"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="28" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="125">Las personas que impulsan</text><text x="300" y="159">AI PlayGrounds.</text></g>
+</svg>

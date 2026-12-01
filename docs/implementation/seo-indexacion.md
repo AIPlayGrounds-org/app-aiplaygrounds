@@ -22,19 +22,22 @@ externa de Schema.org y la indexación real no quedan acreditadas por el build.
 Los PNG estáticos de 1200 × 630 están en `public/images/og/`: Inicio,
 Empresas, Formación, AI Labs, Investigación, Equipo, Comunidad y Privacidad
 tienen imagen dedicada con el H1 vigente. La plantilla vectorial y sus cortes
-de línea viven en `scripts/generate-og.mjs`; `scripts/og-art.mjs` compone las
-ilustraciones. Se usan el logo oficial y Space Grotesk. Inicio, Empresas,
-Formación y la base legal tienen arte propio; AI Labs, Investigación, Equipo y
-Comunidad adaptan las geometrías y paletas de sus heroes compactos. Para
-regenerar, con Node 24.22.2 y dependencias instaladas:
+de línea viven en `scripts/generate-og.mjs`; `scripts/og-art.mjs` carga el grupo
+`ilustracion` de cada SVG aprobado en `scripts/og-references/`, conservando su
+viewBox. Privacidad es la base reutilizable para futuras páginas legales.
+Para regenerar, con Node 24.22.2 y dependencias instaladas:
 
 ```sh
 npm run generate:og
 npm run generate:og -- inicio
 ```
 
-La rasterización usa Sharp y la fuente Space Grotesk versionada en el proyecto;
-comprueba visualmente las imágenes al regenerar en otro entorno, pues las
+La rasterización usa Sharp y `scripts/og-references/space-grotesk-semibold.ttf`,
+una instancia de peso 600 derivada de `src/assets/fonts/space-grotesk-latin.woff2`
+(licencia `src/assets/fonts/OFL-space-grotesk.txt`). Se usa TTF porque la carga
+directa del WOFF2 en el rasterizador puede recurrir a una fuente sustituta; su
+familia local se llama `Space Grotesk OG` para identificarla en la generación.
+Comprueba visualmente las imágenes al regenerar en otro entorno, pues las
 bibliotecas de tipografía y rasterización pueden variar entre plataformas.
 Los PNG versionados se sirven sin generación en runtime. El control de salida
 compara los textos de la plantilla con los H1 compilados y verifica dimensiones,

@@ -1,11 +1,29 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { resolve } from 'node:path';
 import { pages } from './generate-og.mjs';
 
 const origin = 'https://aiplaygrounds.org';
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 const robots = await readFile('dist/robots.txt', 'utf8');
+const sample = 'Conecta tu organización';
+const [officialFont, systemFont] = await Promise.all([
+  sharp({
+    text: {
+      text: sample,
+      font: 'Space Grotesk OG 54',
+      fontfile: resolve('scripts/og-references/space-grotesk-semibold.ttf'),
+      rgba: true,
+    },
+  })
+    .png()
+    .toBuffer(),
+  sharp({ text: { text: sample, font: 'sans 54', rgba: true } })
+    .png()
+    .toBuffer(),
+]);
+assert.ok(!officialFont.equals(systemFont), 'Space Grotesk no se cargó');
 assert.match(
   robots,
   /Sitemap: https:\/\/aiplaygrounds\.org\/sitemap-index\.xml/,
