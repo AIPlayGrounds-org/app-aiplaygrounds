@@ -1,0 +1,26 @@
+name: Repository backup
+on:
+  schedule:
+    - cron: '23 4 1 * *'
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: repository-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test retention selection
+        run: python3 tests/backup-repository.test.py
+      - name: Verify and save bundle
+        env:
+          BACKUP_GOOGLE_OAUTH: ${{ secrets.BACKUP_GOOGLE_OAUTH }}
+          BACKUP_DRIVE_FOLDER_ID: ${{ secrets.BACKUP_DRIVE_FOLDER_ID }}
+          BACKUP_REPOSITORY_URL: https://github.com/${{ github.repository }}.git
+        run: python3 scripts/backup-repository.py
