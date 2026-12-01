@@ -1,4 +1,4 @@
-/* global window, document, CustomEvent, Event, localStorage, sessionStorage */
+/* global window, document, Event, localStorage, sessionStorage */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Evaluated by playwright-cli run-code.
 async function verifyAnalytics(page) {
   const origin = 'https://aiplaygrounds.org';
@@ -28,7 +28,8 @@ async function verifyAnalytics(page) {
           url.hostname === 'www.clarity.ms'
             ? `window.initialClarity = window.clarity.q.slice();
                window.clarity = (...args) => window.initialClarity.push(args);
-               document.cookie = '_clck=fixture; Path=/; Secure';`
+               document.cookie = '_clck=fixture; Path=/; Secure';
+               sessionStorage.setItem('_cltk', 'fixture');`
             : url.hostname === 'www.googletagmanager.com'
               ? `document.cookie = '_ga=fixture; Path=/; Secure';`
               : `window.mockBeacon = JSON.parse(document.querySelector('[data-cf-beacon]').dataset.cfBeacon);`,
@@ -42,7 +43,7 @@ async function verifyAnalytics(page) {
           remove() {}, reset() { window.issueToken(); },
         };`,
       });
-    if (![origin, preview, local].includes(url.origin)) return route.abort();
+    if (![origin, preview].includes(url.origin)) return route.abort();
     if (url.pathname.startsWith('/api/')) {
       if (url.pathname.endsWith('/availability'))
         return route.fulfill({
@@ -63,19 +64,25 @@ async function verifyAnalytics(page) {
         },
       });
     }
-    const response = await route.fetch({ url: `${local}${url.pathname}` });
-    return route.fulfill({ response });
+    const response = await context.request.get(`${local}${url.pathname}`);
+    return route.fulfill({
+      response,
+      headers: { ...response.headers(), 'cache-control': 'no-store' },
+    });
   });
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const consent = (analytics, behavior) =>
-    page.evaluate(
-      (detail) =>
-        window.dispatchEvent(
-          new CustomEvent('site:analytics-consent', { detail }),
-        ),
-      { analytics, behavior },
-    );
+  const banner = page.locator('#cc-main .cm');
+  const modal = page.locator('#cc-main .pm');
+  const launcher = page.locator('[data-cookie-launcher] button');
+  const footerControl = page.locator(
+    'footer [data-cookie-action="preferences"]',
+  );
+  const accept = (surface) =>
+    surface.getByRole('button', { name: 'Aceptar todo' });
+  const reject = (surface) =>
+    surface.getByRole('button', { name: 'Rechazar opcionales' });
+  const ready = () => footerControl.waitFor();
   const ga = () =>
     page.evaluate(
       () => window.dataLayer?.map((entry) => Array.from(entry)) ?? [],
@@ -95,6 +102,8 @@ async function verifyAnalytics(page) {
       });
 
   await page.goto(origin);
+  await banner.getByRole('button', { name: 'Aceptar todo' }).waitFor();
+  check(!(await launcher.isVisible()), 'Launcher hidden before a decision');
   await tap('[data-cta="home_community"]');
   check(
     !trackers.length && !(await ga()).length,
@@ -108,34 +117,61 @@ async function verifyAnalytics(page) {
     before.every((count) => count === 0) && !(await context.cookies()).length,
     'No pre-consent storage',
   );
-  await consent(false, true);
-  await page.waitForFunction(() => window.initialClarity);
-  check(trackers.join(',') === 'www.clarity.ms', 'Behavior is independent');
+  await reject(banner).click();
+  await launcher.waitFor();
+  await launcher.focus();
+  await page.keyboard.press('Enter');
+  await modal.getByRole('button', { name: 'Guardar preferencias' }).waitFor();
+  check(!(await launcher.isVisible()), 'Launcher hidden during preferences');
+  await modal.getByRole('button', { name: 'Analítica', exact: true }).click();
+  await modal
+    .locator('summary')
+    .filter({ hasText: 'Microsoft Clarity' })
+    .click();
+  await modal.getByText('_cltk', { exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  await launcher.waitFor();
+  check(
+    await launcher.evaluate((control) => document.activeElement === control),
+    'Focus returns to floating launcher',
+  );
+  await page.reload();
+  await ready();
+  await launcher.waitFor();
+  check(!trackers.length && !(await banner.isVisible()), 'Rejection persists');
+  const preference = (await context.cookies(origin)).find(
+    ({ name }) => name === '__Host-aipg_consent',
+  );
+  check(
+    preference?.secure &&
+      preference.sameSite === 'Lax' &&
+      preference.path === '/' &&
+      Math.abs(preference.expires - Date.now() / 1000 - 180 * 86400) < 120,
+    'Secure first-party preference lasts 180 days',
+  );
+
+  await footerControl.click();
+  await modal.getByRole('button', { name: 'Guardar preferencias' }).waitFor();
+  await page.keyboard.press('Escape');
+  check(
+    await footerControl.evaluate(
+      (control) => document.activeElement === control,
+    ),
+    'Focus returns to footer',
+  );
+  await footerControl.click();
+  await accept(modal).click();
+  await launcher.waitFor();
+  await page.waitForFunction(() => window.initialClarity && window.mockBeacon);
+  check(trackers.length === 3, 'All three providers start exactly once');
   check(
     await page.evaluate(
       () =>
         window.initialClarity[0][0] === 'consentv2' &&
-        window.initialClarity[0][1].ad_Storage === 'denied',
+        window.initialClarity[0][1].ad_Storage === 'denied' &&
+        window.initialClarity[0][1].analytics_Storage === 'granted',
     ),
     'Clarity consent v2',
-  );
-  const reload = page.waitForEvent('load');
-  await consent(false, false);
-  await reload;
-  check(
-    !(await context.cookies()).some(({ name }) => name === '_clck'),
-    'Clarity cookie revocation',
-  );
-  check(trackers.length === 1, 'Revocation reload does not reactivate');
-
-  await page.goto(`${origin}/?private=private@example.test#private-token`);
-  trackers.length = 0;
-  await consent(true, false);
-  await page.waitForFunction(() => window.mockBeacon);
-  await consent(true, false);
-  check(
-    trackers.length === 2 && !trackers.includes('www.clarity.ms'),
-    'Analytics is independent',
   );
   const commands = await ga();
   check(
@@ -148,23 +184,69 @@ async function verifyAnalytics(page) {
   );
   check((await getEvents('page_view')).length === 1, 'One manual page view');
   check(!(await getEvents('cta_click')).length, 'No replay of pre-consent CTA');
-  check(!JSON.stringify(commands).includes('private'), 'No raw location in GA');
+
   await tap('[data-cta="home_community"]');
   check((await getEvents('cta_click')).length === 1, 'Delegated CTA once');
-  const revoked = page.waitForEvent('load');
-  await consent(false, false);
-  await revoked;
+  trackers.length = 0;
+  await page.goto(`${origin}/?private=private@example.test#private-token`);
+  await page.waitForFunction(() => window.mockBeacon);
   check(
-    !(await context.cookies()).some(({ name }) => name === '_ga'),
-    'GA cookie revocation',
+    trackers.length === 2 && !trackers.includes('www.clarity.ms'),
+    'Consent persists and query disables Clarity',
   );
-  check(trackers.length === 2 && !(await ga()).length, 'No provider restarted');
+  check(
+    !JSON.stringify(await ga()).includes('private'),
+    'No raw location in GA',
+  );
 
-  for (const url of [`${preview}/`, `${local}/`, `${origin}/design-system/`]) {
-    await page.goto(url);
-    await consent(true, true);
-    check(trackers.length === 2 && !(await ga()).length, `Excluded: ${url}`);
-  }
+  const secondTab = await context.newPage();
+  await secondTab.goto(origin);
+  await secondTab.waitForFunction(
+    () => window.initialClarity && window.mockBeacon,
+  );
+  await footerControl.click();
+  const revoked = page.waitForEvent('load');
+  const otherReload = secondTab.waitForEvent('load');
+  await modal.getByRole('checkbox', { name: 'Analítica' }).uncheck();
+  await modal.getByRole('button', { name: 'Guardar preferencias' }).click();
+  await Promise.all([revoked, otherReload]);
+  check(
+    await secondTab.evaluate(() => sessionStorage.getItem('_cltk') === null),
+    'Clarity session storage revoked in the active tab',
+  );
+  await secondTab.close();
+  await ready();
+  check(
+    !(await context.cookies()).some(({ name }) =>
+      ['_ga', '_clck'].includes(name),
+    ),
+    'GA and Clarity cookies revoked',
+  );
+  check(trackers.length === 5 && !(await ga()).length, 'No provider restarted');
+
+  await page.goto(preview);
+  await accept(banner).click();
+  await launcher.waitFor();
+  check(trackers.length === 5 && !(await ga()).length, 'Preview excluded');
+  const catalog = await context.newPage();
+  await catalog.goto(`${origin}/design-system/#cookie-consent`);
+  await catalog.getByRole('button', { name: 'Mostrar banner' }).click();
+  await accept(catalog.locator('#cc-main .cm')).click();
+  await catalog.locator('[data-cookie-launcher] button').waitFor();
+  check(
+    trackers.length === 5 && !(await catalog.evaluate(() => window.dataLayer)),
+    'Catalog isolated',
+  );
+  await catalog.close();
+  const publicChoice = (await context.cookies(origin)).find(
+    ({ name }) => name === '__Host-aipg_consent',
+  );
+  check(
+    !JSON.parse(decodeURIComponent(publicChoice.value)).categories.includes(
+      'analytics',
+    ),
+    'Demo cannot change public preferences',
+  );
   for (const [path, id] of [
     ['empresas', 'empresas'],
     ['formacion', 'academy'],
@@ -174,7 +256,8 @@ async function verifyAnalytics(page) {
     posts = 0;
     responseMode = 'mismatch';
     await page.goto(`${origin}/${path}/`);
-    await consent(true, true);
+    await footerControl.click();
+    await accept(modal).click();
     await page.waitForFunction(() => window.mockBeacon);
     if (id === 'empresas')
       check(!trackers.includes('www.clarity.ms'), 'No Clarity on Empresas');

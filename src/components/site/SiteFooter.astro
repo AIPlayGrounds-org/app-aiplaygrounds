@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { inicioImages } from '../../assets/inicio';
+import Button from '../ui/Button.astro';
 import SceneMotion from './SceneMotion.astro';
 
 interface Props {
@@ -64,6 +65,11 @@ const groups = [
           {links.map(([label, href]) => (
             <a href={href}>{label}</a>
           ))}
+          {title === 'Legal' && (
+            <Button variant="link" data-cookie-action="preferences" hidden>
+              Preferencias de cookies
+            </Button>
+          )}
         </div>
       ))}
     </nav>
@@ -127,14 +133,25 @@ const groups = [
     font: var(--weight-medium) var(--type-label) var(--font-sans);
     margin: 0 0 var(--space-stack);
   }
-  nav a {
+  nav a,
+  nav :global(button[data-cookie-action]:not([hidden])) {
     display: block;
     font-size: var(--type-label);
     margin-block: var(--space-control);
     color: var(--secondary-text);
     text-decoration: none;
   }
-  nav a:hover {
+  nav :global(button[data-cookie-action]) {
+    min-height: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    font-weight: var(--weight-normal);
+    text-align: start;
+    cursor: pointer;
+  }
+  nav a:hover,
+  nav :global(button[data-cookie-action]:hover) {
     text-decoration: underline;
   }
   .landscape-frame {

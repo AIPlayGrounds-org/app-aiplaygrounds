@@ -8,7 +8,6 @@
 @plugin 'daisyui' {
   themes: false;
   prefix: 'ds-';
-  include:
-    radio, toggle, avatar, divider, alert, tooltip, skeleton, tab, collapse;
+  include: radio, toggle, avatar, divider, alert, skeleton, tab, collapse;
   logs: false;
 }

@@ -24,6 +24,8 @@ import {
 } from './catalog';
 import tokens from '../styles/tokens.css?raw';
 import '../styles/global.css';
+import '../styles/cookie-consent.css';
+import CookiePreferencesButton from '../components/site/CookiePreferencesButton.astro';
 import '../styles/directory.css';
 import '../styles/labs-detail.css';
 import './catalog-ui.css';
@@ -573,6 +575,17 @@ const controlLabels: Record<string, string> = {
               })}
           </section>
         ))}
+        <section class="gallery-chapter" id="cookie-consent">
+          <h2>Consentimiento de cookies</h2>
+          <div class="flex flex-wrap gap-(--space-control)">
+            <Button data-cookie-action="banner" hidden>
+              Mostrar banner
+            </Button>
+            <Button variant="outline" data-cookie-action="preferences" hidden>
+              Abrir preferencias
+            </Button>
+          </div>
+        </section>
         <MotionGallery {theme} {viewport} />
         <section class="gallery-chapter" id="usage-index">
           <h2>Usage Index</h2>
@@ -603,9 +616,26 @@ const controlLabels: Record<string, string> = {
         </section>
       </main>
     </div>
+    <CookiePreferencesButton />
   </body>
 </html>
 
 <script>
   import './gallery';
+  import * as CookieConsent from 'vanilla-cookieconsent';
+  import {
+    consentConfig,
+    enableConsentControls,
+  } from '../scripts/cookie-consent';
+
+  const config = consentConfig();
+  void CookieConsent.run({
+    ...config,
+    autoShow: false,
+    cookie: {
+      ...config.cookie,
+      name: '__Secure-aipg_consent_demo',
+      path: '/design-system/',
+    },
+  }).then(enableConsentControls);
 </script>

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/cookie-consent.css';
+import CookiePreferencesButton from '../components/site/CookiePreferencesButton.astro';
 import headingFont from '../assets/fonts/space-grotesk-latin.woff2?url';
 import bodyFont from '../assets/fonts/inter-tight-latin.woff2?url';
 
@@ -108,9 +110,10 @@ const structuredData = JSON.stringify({
       Ir al contenido
     </a>
     <slot />
+    <CookiePreferencesButton />
   </body>
 </html>
 
 <script>
-  import '../scripts/analytics-client';
+  import '../scripts/cookie-consent-client';
 </script>

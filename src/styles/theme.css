@@ -3,7 +3,7 @@
   prefix: 'ds-';
   include:
     button, card, badge, input, textarea, select, label, loading, modal,
-    dropdown, join, checkbox;
+    dropdown, join, checkbox, tooltip;
   exclude: themecontroller;
   logs: false;
 }

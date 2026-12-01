@@ -40,10 +40,20 @@ export function referrerOrigin(referrer: string): string {
   return '';
 }
 
-function clearCookies(predicate: (name: string) => boolean) {
+export function clearAnalyticsStorage(google: boolean, clarity: boolean) {
+  if (!google && !clarity) return;
+  if (clarity) {
+    try {
+      sessionStorage.removeItem('_cltk');
+    } catch {
+      // The browser can block session storage.
+    }
+  }
   for (const cookie of document.cookie.split(';')) {
     const name = cookie.split('=')[0].trim();
-    if (!predicate(name)) continue;
+    const gaCookie = google && /^_ga(?:_[A-Z0-9]+)?$/.test(name);
+    const clarityCookie = clarity && (name === '_clck' || name === '_clsk');
+    if (!gaCookie && !clarityCookie) continue;
     const expired = `${name}=; Max-Age=0; Path=/; Secure; SameSite=Lax`;
     document.cookie = expired;
     document.cookie = `${expired}; Domain=aiplaygrounds.org`;
@@ -83,7 +93,6 @@ export function startGoogle(id: string, page: PageContext) {
     });
     browser.gtag?.('consent', 'update', denied);
     element.remove();
-    clearCookies((name) => /^_ga(?:_[A-Z0-9]+)?$/.test(name));
   };
 }
 
@@ -107,7 +116,6 @@ export function startClarity(id: string) {
         });
     } finally {
       element.remove();
-      clearCookies((name) => name === '_clck' || name === '_clsk');
     }
   };
 }

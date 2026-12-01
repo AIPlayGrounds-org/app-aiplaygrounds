@@ -152,6 +152,17 @@ las medidas efectivas de iconos, chips, controles y movimiento.
   El CTA con formulario comparte el borde interactivo de superficies. En Comunidad, `landscape="connection"` usa la paleta del hero compacto para un valle geométrico con camino. El valle ocupa el hueco bajo la introducción en escritorio y una franja después del formulario en móvil; sus planos terminan en el borde inferior sin máscara de degradado. Los estados de la suscripción, incluido el registro almacenado con sincronización pendiente, se pueden revisar en el catálogo; el sitio público muestra el formulario deshabilitado por defecto.
   Empresas usa el átomo `Checkbox` de tamaño `sm` para el consentimiento voluntario. La familia `checkbox` se define en `src/styles/theme.css`; su borde en reposo usa el mismo token que los demás campos para mantener el contraste. Los tres formularios anuncian su resultado en una región de estado usando el patrón existente de feedback.
 - **Movimiento.** [`src/motion/`](src/motion/) usa Anime.js v4 y WAAPI. Las entradas editoriales existentes conservan `data-reveal`; las composiciones aprobadas usan `data-scene` y `data-scene-group` para superficies que entran juntas. Deep Staggered Lift y Catalog Lift comparten elevación; Progressive Construction y Active Trace comparten las rutas de Editorial técnico. Landscape Assembly monta los planos de Geo Editorial dentro de una columna de arte separada. Radios y distribuciones específicos de las composiciones respetan la referencia aprobada y los tokens de interfaz conservan sus funciones. Consulta [Motion System](docs/implementation/motion-system.md), la [segunda etapa](docs/implementation/motion-stage-two.md) y `/design-system/#motion`.
+- **Preferencias de cookies.** Vanilla CookieConsent genera los controles y
+  diálogos para conservar su gestión de foco y accesibilidad. La integración
+  traduce los tokens del sistema a las variables oficiales en
+  [cookie-consent.css](src/styles/cookie-consent.css). El banner es flotante y
+  sus acciones de aceptar y rechazar comparten el mismo peso visual. Las
+  transiciones nativas usan la duración de panel y se desactivan con movimiento
+  reducido. La [demo privada](/design-system/#cookie-consent) conserva una
+  elección aislada del sitio público.
+  El botón flotante aparece tras una elección válida. Reutiliza Button y Tooltip,
+  con el ícono lineal Cookie de Lucide de 28 px dentro de un control de 48 px. Las fichas de servicios se expanden
+  dentro de las dos categorías del modal.
 - **Interacción de superficie.** [`card-interactions.css`](src/styles/card-interactions.css) define `data-card-interactive`: tarjetas y filas con una acción real usan `--interaction-accent` para el borde activo al pasar el cursor o enfocar el enlace. En tema claro es el violeta de Exploración (`#79629f`); no sustituye el negro de los CTA ni las paletas de los heroes. Las superficies con un solo destino pueden usar `data-card-hit-area` y `data-card-link`: toda la superficie activa el mismo enlace, refuerza el subrayado y anima la flecha, sin añadir otra parada de teclado. Las superficies con varios CTA pueden usar `data-surface-motion` sin ampliar la zona clicable. Se conserva el contorno individual de foco; con movimiento reducido solo queda el feedback de estado sin desplazamiento.
 
 ### Calendario de Comunidad

@@ -1,10 +1,8 @@
 # Analítica del website
 
-Etapa 7 cerrada: instrumentación disponible; recopilación opcional apagada. Los flags
-son falsos por defecto y el sitio aún no emite decisiones de consentimiento.
-Coste adicional: $0/mes. Los accesos administrativos y la recepción real se
-verifican por separado de las pruebas con proveedores simulados. La recepción
-real de eventos permanece pendiente de la activación autorizada en la etapa 10.
+La etapa 7 incorporó el catálogo de eventos y los adaptadores. La etapa 10
+conecta Vanilla CookieConsent con los adaptadores existentes. Los flags siguen
+siendo falsos por defecto. Coste adicional de la integración: $0/mes.
 
 ## Arquitectura y configuración de build
 
@@ -23,7 +21,9 @@ integraciones, sin acoplar los componentes a APIs externas.
 Astro lee las variables al compilar. Un flag solo acepta el literal `true` y
 requiere un identificador válido. Son configuración pública; las credenciales
 administrativas no pertenecen al build. Web Analytics usa su beacon manual con
-`spa: false`, independiente de los monitores y métricas operativas del Worker.
+`spa: false`, sujeto al mismo opt-in que GA4 y Clarity. La ausencia de cookies
+no se toma como justificación para activar Web Analytics sin permiso. Los
+monitores y métricas operativas del Worker son independientes.
 
 Los adaptadores solo pueden arrancar en un build de producción, con el origen
 exacto `https://aiplaygrounds.org`, una ruta pública admitida y consentimiento.
@@ -106,43 +106,53 @@ suman entre sí para obtener un total de interacciones.
   revisar sus solicitudes, referentes, cookies y redacciones con los SDK reales
   antes de habilitar los flags para visitantes.
 
-## Contrato para la etapa 10
+## Preferencias y activación
 
-Sin decisión, todo está denegado. Tras cargar el módulo de página, el gestor
-debe aplicar una instantánea de booleanos explícitos:
+CookieConsent 3 guarda dos categorías: necesarias (fija) y analítica
+(opt-in). La cookie `__Host-aipg_consent` es propia, tiene `Secure`,
+`SameSite=Lax`, ruta `/` y caduca tras 180 días. Aumentar
+`consentRevision` en `src/scripts/cookie-consent.ts` ante un cambio
+sustancial de finalidades o proveedores. La biblioteca solicita una elección
+nueva si la revisión cambia o vence la cookie. Las preferencias se pueden
+reabrir desde el botón flotante o el footer. El catálogo tiene una cookie propia limitada a
+`/design-system/` y su demo no conecta los adaptadores.
 
-```ts
-window.dispatchEvent(new CustomEvent('site:analytics-consent', {
-  detail: { analytics: true, behavior: false },
-}));
-```
+- GA4 Basic carga su etiqueta solo después del permiso. Los cuatro estados
+  iniciales son `denied`. Solo `analytics_storage` cambia a `granted`.
+- Clarity carga solo con permiso y en las páginas elegibles. Recibe
+  `consentv2` con `analytics_Storage: 'granted'` y `ad_Storage: 'denied'`.
+- Cloudflare Web Analytics carga un único beacon manual tras el permiso.
+  Mantener `auto_install: false` para el host de producción.
+- Al retirar el permiso, la librería guarda la decisión. El adaptador detiene
+  los eventos propios, aplica la denegación a los SDK activos, elimina las
+  cookies de analítica administrables en el dominio y la clave de sesión
+  `_cltk` de Clarity, y recarga para descargar
+  scripts y observadores. Las demás pestañas sincronizan la elección
+  mediante avisos del navegador y al recuperar el foco. Las solicitudes
+  que ya estaban en curso y las cookies de otros dominios están fuera del
+  alcance de esa limpieza.
 
-- `analytics` habilita GA4 y Cloudflare según sus switches independientes.
-  GA4 Basic carga la etiqueta solo después de la autorización; inicializa
-  `analytics_storage`, `ad_storage`, `ad_user_data` y `ad_personalization` en
-  `denied` y actualiza solo `analytics_storage` a `granted`. No envía pings
-  sin cookies antes de consentir.
-- `behavior` habilita Clarity por separado, con `consentv2`,
-  `analytics_Storage: 'granted'`, `ad_Storage: 'denied'`, solo donde está
-  permitido. No se carga un modo cookieless antes del consentimiento.
-- Para revocar, el gestor debe **persistir la decisión primero** y luego enviar
-  la instantánea nueva. Se bloquean los eventos GA4, se aplica el opt-out,
-  se actualizan señales a denegado y se intentan borrar `_ga` y `_ga_*`.
-  Clarity recibe `consentv2` denegado si ya cargó y se eliminan `_clck` y
-  `_clsk` de primera parte. Se retira la configuración activa del beacon. Se
-  recarga para descargar SDK y observadores; no reactivar las categorías
-  revocadas al iniciar el documento nuevo. Esto no cancela solicitudes en
-  vuelo ni borra cookies de otros dominios desde el sitio. El gestor de la
-  etapa 10 debe reaplicar cambios entre pestañas y verificar el
-  almacenamiento real por proveedor. No se borra almacenamiento ajeno.
+El comprobante se conserva únicamente en el navegador. Puede borrarse o
+caducar y no permite acreditar el consentimiento desde un registro central.
+El responsable debe evaluar si necesita otra evidencia, confirmar su
+identificación legal, el canal de contacto, la conservación de los registros
+de formularios y las condiciones aplicables a transferencias internacionales.
 
-La etapa 10 debe implementar el banner/centro de preferencias, su
-persistencia, la retirada de consentimiento y la actualización de privacidad.
-Después de completar las verificaciones de abajo, activar solo los switches
-aprobados en Workers Builds **de producción**, conservar los de preview fuera
-del build, y comprobar la secuencia antes/después de cada elección en un
-navegador limpio. Usar DebugView en una prueba administrativa autorizada para
-validar recepción y conteo; no confundirla con la prueba simulada de etapa 7.
+Los switches y valores de la tabla se configuran exclusivamente en **Workers
+Builds → producción**. Las pruebas, previews y el catálogo permanecen
+aislados. Confirmar en producción la recepción y el conteo con DebugView de
+GA4 y la comprobación de metadatos de consentimiento de Clarity, además de
+revisar las solicitudes y redacciones de los SDK reales. Las pruebas
+interceptadas solo verifican el contrato del navegador con los adaptadores.
+
+El [inventario compartido](../../src/data/cookie-inventory.ts) alimenta el
+modal y la política. Distingue las tecnologías operativas, los SDK opcionales
+y el almacenamiento que cada uno puede usar. El plazo de GA4 publicado es
+el valor por defecto del proveedor, pendiente de verificar con el flujo real.
+Turnstile usa un token de un solo uso válido durante cinco minutos. Las
+cookies de desafío dependen de la configuración de seguridad y solo se
+incorporan al inventario si se confirma su uso en el sitio. La cookie de
+autenticación de Access pertenece al catálogo y a las previews privadas.
 
 ## Validación sin datos reales
 
@@ -163,8 +173,9 @@ validar recepción y conteo; no confundirla con la prueba simulada de etapa 7.
 
   El test intercepta todas las solicitudes, sirve los orígenes simulados desde
   el build local y reemplaza GA4, Clarity, beacon, Turnstile y APIs de formulario.
-  Comprueba red y almacenamiento antes del consentimiento, activación por
-  categoría, revocación, privacidad y conversiones. Las fichas vacías se
+  Comprueba red y almacenamiento antes del consentimiento, aceptación y
+  rechazo mediante la interfaz, persistencia, revocación, privacidad y
+  conversiones. Las fichas vacías se
   comprueban en el contrato de rutas sin inventar inventario publicable.
 
 ## Configuración administrativa
@@ -211,9 +222,9 @@ API):
    ninguna vinculación con GA4 ni Google Ads. Conservar la protección
    explícita de los formularios.
 
-Los tres proveedores permanecen desactivados hasta la etapa 10. La configuración
-administrativa confirmada no demuestra recepción real de eventos ni sustituye
-la validación de consentimiento, red y privacidad previa a la activación.
+La configuración administrativa comunicada en la etapa 7 no acredita
+recepción de eventos. Consultar el PR de la etapa 10 para conocer el resultado
+de las verificaciones y el estado de activación.
 
 Referencias: [Google Consent Mode Basic](https://developers.google.com/tag-platform/security/concepts/consent-mode),
 [Clarity Consent API v2](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)
