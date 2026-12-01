@@ -1,70 +1,95 @@
 import { readFile, mkdir } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
 import sharp from 'sharp';
+import { artwork } from './og-art.mjs';
 
-// Las líneas conservan exactamente el H1; solo se introducen saltos visuales.
+// Los saltos son visuales: las líneas reunidas deben coincidir con cada H1.
 export const pages = {
   inicio: {
     lines: [
       'Aprendemos, investigamos,',
-      'experimentamos y',
-      'construimos con IA.',
+      'experimentamos y construimos con IA.',
     ],
+    size: 48,
+    center: 234,
   },
   empresas: {
-    lines: ['Conecta tu organización', 'con nuevas oportunidades', 'en IA.'],
+    lines: ['Conecta tu organización con', 'nuevas oportunidades en IA.'],
+    size: 52,
+    center: 232,
   },
   formacion: {
     lines: ['Amplía lo que eres capaz', 'de construir con IA.'],
+    size: 53,
+    center: 230,
   },
   'ai-labs': {
     lines: ['Transformamos ideas', 'en soluciones con IA.'],
+    size: 54,
+    center: 233,
   },
   investigacion: {
-    lines: ['Exploramos nuevas', 'preguntas con inteligencia', 'artificial.'],
+    lines: ['Exploramos nuevas preguntas', 'con inteligencia artificial.'],
+    size: 51,
+    center: 229,
   },
   equipo: {
     lines: ['Las personas que impulsan', 'AI PlayGrounds.'],
+    size: 53,
+    center: 232,
   },
   comunidad: {
-    lines: ['Conecta con personas', 'que comparten tu interés', 'por la IA.'],
+    lines: ['Conecta con personas que', 'comparten tu interés por la IA.'],
+    size: 51,
+    center: 232,
   },
   privacidad: {
     lines: ['Política de privacidad'],
+    size: 58,
+    center: 238,
   },
 };
 
+const escapeMarkup = (text) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
 export async function generate(names = Object.keys(pages)) {
   const logo = await readFile('public/logo-ai-playgrounds.svg');
-  await mkdir('public/images/og', { recursive: true });
+  const outputDir = process.env.OG_OUTPUT_DIR || 'public/images/og';
+  await mkdir(outputDir, { recursive: true });
 
   for (const name of names) {
     const page = pages[name];
-    if (!page) throw new Error(`Página OG desconocida: ${name}`);
-    const text = page.lines
-      .map(
-        (line, index) => `<tspan x="80" dy="${index ? 67 : 0}">${line}</tspan>`,
-      )
-      .join('');
-    // Arte local para un lienzo fijo: paisaje geométrico inspirado en Comunidad.
+    const scene = artwork[name];
+    if (!page || !scene) throw new Error(`Página OG desconocida: ${name}`);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="#fbf6ec"/>
-    <image x="68" y="55" width="310" height="77" href="data:image/svg+xml;base64,${logo.toString('base64')}"/>
-    <text x="80" y="245" fill="#191a18" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">${text}</text>
-    <g transform="translate(750 135)">
-      <circle cx="197" cy="142" r="128" fill="#e5dcfa"/>
-      <circle cx="197" cy="142" r="61" fill="#f9e4bf"/>
-      <path d="M0 351 L139 181 L291 351Z" fill="#b7cbbb"/>
-      <path d="M115 351 L264 128 L410 351Z" fill="#c6c1e7"/>
-      <path d="M0 351 Q95 269 203 311 T410 285 V415 H0Z" fill="#ead2bc"/>
-      <path d="M0 374 Q119 327 225 366 T410 347 V415 H0Z" fill="#d6dfc6"/>
-      <circle cx="88" cy="286" r="15" fill="#8e8eff"/>
-      <circle cx="321" cy="262" r="11" fill="#8e8eff"/>
-    </g>
-  </svg>`;
+      <rect width="1200" height="630" fill="${scene.background}"/>
+      <image x="68" y="42" width="310" height="77" href="data:image/svg+xml;base64,${logo.toString('base64')}"/>
+      ${scene.art}
+    </svg>`;
+    const { data: text, info } = await sharp({
+      text: {
+        text: `<span foreground="#191a18" weight="600">${escapeMarkup(page.lines.join('\n'))}</span>`,
+        font: `Space Grotesk Light ${page.size}`,
+        fontfile: resolve('src/assets/fonts/space-grotesk-latin.woff2'),
+        width: 1060,
+        align: 'centre',
+        rgba: true,
+      },
+    })
+      .png()
+      .toBuffer({ resolveWithObject: true });
     await sharp(Buffer.from(svg))
+      .composite([
+        {
+          input: text,
+          left: Math.round((1200 - info.width) / 2),
+          top: Math.round(page.center - info.height / 2),
+        },
+      ])
       .png({ compressionLevel: 9 })
-      .toFile(`public/images/og/${name}.png`);
-    console.log(`Generada: public/images/og/${name}.png`);
+      .toFile(join(outputDir, `${name}.png`));
+    console.log(`Generada: ${join(outputDir, `${name}.png`)}`);
   }
 }
 

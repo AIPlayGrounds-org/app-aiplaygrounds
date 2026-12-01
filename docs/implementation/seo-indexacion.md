@@ -22,16 +22,20 @@ externa de Schema.org y la indexación real no quedan acreditadas por el build.
 Los PNG estáticos de 1200 × 630 están en `public/images/og/`: Inicio,
 Empresas, Formación, AI Labs, Investigación, Equipo, Comunidad y Privacidad
 tienen imagen dedicada con el H1 vigente. La plantilla vectorial y sus cortes
-de línea viven en `scripts/generate-og.mjs`, usan el logo oficial y un paisaje
-geométrico original. Para regenerar, con Node 24.22.2 y dependencias instaladas:
+de línea viven en `scripts/generate-og.mjs`; `scripts/og-art.mjs` compone las
+ilustraciones. Se usan el logo oficial y Space Grotesk. Inicio, Empresas,
+Formación y la base legal tienen arte propio; AI Labs, Investigación, Equipo y
+Comunidad adaptan las geometrías y paletas de sus heroes compactos. Para
+regenerar, con Node 24.22.2 y dependencias instaladas:
 
 ```sh
 npm run generate:og
 npm run generate:og -- inicio
 ```
 
-La rasterización usa Sharp solo en desarrollo y la fuente DejaVu Sans instalada
-en el sistema; comprueba visualmente las imágenes al regenerar en otro entorno.
+La rasterización usa Sharp y la fuente Space Grotesk versionada en el proyecto;
+comprueba visualmente las imágenes al regenerar en otro entorno, pues las
+bibliotecas de tipografía y rasterización pueden variar entre plataformas.
 Los PNG versionados se sirven sin generación en runtime. El control de salida
 compara los textos de la plantilla con los H1 compilados y verifica dimensiones,
 URLs y metadatos. Cuando se publiquen fichas individuales de AI Labs o
