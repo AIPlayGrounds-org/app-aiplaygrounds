@@ -15,7 +15,7 @@ jobs:
     if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test retention selection
         run: python3 tests/backup-repository.test.py
       - name: Verify and save bundle
