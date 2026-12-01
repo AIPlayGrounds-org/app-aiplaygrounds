@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#E7EEE8"/>
+<path d="M0 211 L55 196 L104 202 L149 226 L198 234 L248 222 L304 206 L354 210 L408 185 L458 168 L505 182 L555 160 L600 148 V315 H0Z" fill="#D3E1DE"/>
+<path d="M0 211 L55 196 L42 235 L104 202 L149 226 L117 257 L0 272Z" fill="#BED3D2"/>
+<path d="M354 210 L408 185 L394 235 L458 168 L505 182 L482 242 L555 160 L600 148 V230 L493 275 L354 258Z" fill="#B8CECF"/>
+<path d="M0 253 L57 224 L112 216 L159 238 L199 265 L0 290Z" fill="#9EBCC1"/>
+<path d="M57 224 L112 216 L92 253 L40 277 L0 281Z" fill="#85A8B1"/>
+<path d="M112 216 L159 238 L199 265 L135 254 L92 253Z" fill="#ADC7CB"/>
+<path d="M160 268 L208 239 L250 212 L296 201 L351 207 L390 239 L427 263 L382 291 L160 299Z" fill="#83A6B0"/>
+<path d="M208 239 L250 212 L296 201 L278 238 L232 258 L197 282Z" fill="#9BBBC1"/>
+<path d="M296 201 L351 207 L390 239 L338 228 L302 244 L278 238Z" fill="#8FB2BA"/>
+<path d="M278 238 L302 244 L338 228 L390 239 L427 263 L382 291 L310 281 L260 290Z" fill="#7399A5"/>
+<path d="M412 258 L448 233 L489 221 L537 234 L600 221 V315 H412Z" fill="#779CA7"/>
+<path d="M448 233 L489 221 L537 234 L493 248 L464 245Z" fill="#A3C0C5"/>
+<path d="M448 233 L464 245 L493 248 L481 278 L429 269Z" fill="#8CAEB7"/>
+<path d="M493 248 L537 234 L600 221 V280 L546 271 L481 278Z" fill="#6D929F"/>
+<path d="M0 286 L85 277 L153 281 L219 293 L310 281 L382 291 L447 280 L520 290 L600 280 V315 H0Z" fill="#A1BEC3"/>
+<path d="M0 305 L98 296 L184 302 L270 295 L368 304 L450 297 L600 302 V315 H0Z" fill="#8EADB5"/>
+<path d="M56 292 L78 278 L107 280 L123 293 L94 302Z" fill="#799EAA"/>
+<path d="M78 278 L107 280 L123 293 L87 290Z" fill="#B3CCCE"/>
+<path d="M431 303 L451 287 L478 289 L491 302 L461 310Z" fill="#799EAA"/>
+<path d="M451 287 L478 289 L491 302 L459 298Z" fill="#B3CCCE"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="28" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="125">Transformamos ideas</text><text x="300" y="159">en soluciones con IA.</text></g>
+</svg>

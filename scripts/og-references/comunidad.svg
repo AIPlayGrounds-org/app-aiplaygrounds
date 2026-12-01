@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#F5E8E1"/>
+<path d="M0 238 Q68 219 133 227 Q203 233 265 212 Q331 190 396 207 Q453 222 600 183 V315 H0Z" fill="#EEDADD"/>
+<path d="M0 259 Q80 241 152 249 Q238 267 310 239 Q391 211 463 229 Q530 241 600 210 V315 H0Z" fill="#DFC7D1"/>
+<path d="M0 281 Q70 254 143 267 Q223 282 301 261 Q383 240 459 258 Q530 273 600 239 V315 H0Z" fill="#D1B1C0"/>
+<path d="M48 260 L78 229 L115 218 L149 235 L172 273 L110 285 L51 279Z" fill="#D7ACB8"/>
+<path d="M78 229 L115 218 L149 235 L126 258 L101 265Z" fill="#C999A9"/>
+<path d="M126 258 L149 235 L172 273 L110 285Z" fill="#BB8499"/>
+<path d="M48 260 L78 229 L101 265 L126 258 L110 285 L51 279Z" fill="#E3BFC8"/>
+<path d="M307 245 L335 211 L371 219 L394 249 L361 262 L329 260Z" fill="#D4A5B3"/>
+<path d="M335 211 L371 219 L394 249 L361 262 L351 235Z" fill="#BC879A"/>
+<path d="M307 245 L335 211 L351 235 L361 262 L329 260Z" fill="#E0B9C3"/>
+<path d="M0 294 Q101 280 194 286 Q281 293 366 272 L418 315 H0Z" fill="#C8A2B3"/>
+<path d="M83 296 L136 290 L173 295 L135 299Z M235 267 L289 262 L323 267 L278 271Z" fill="#F0DDE0"/>
+<path d="M341 315 L407 280 L459 266 L499 236 L548 217 L600 181 V315Z" fill="#CB9BAD"/><path d="M341 315 L407 280 L459 266 L499 236 L548 217 L600 181" stroke="#EFDBDA" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="M420 315 L462 280 L510 258 L554 239 L600 212 V315Z" fill="#B77C93"/><path d="M407 280 L459 266 L443 291 L426 296Z M510 258 L554 239 L535 268 L491 289Z" fill="#A97089"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="27" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="125">Conecta con personas que</text><text x="300" y="159">comparten tu interés por la IA.</text></g>
+</svg>

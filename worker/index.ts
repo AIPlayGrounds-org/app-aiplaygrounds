@@ -68,7 +68,9 @@ export default {
       // Do not expose provider exception messages or request data in automatic logs.
       throw new Error('worker_unexpected_error');
     }
-    if (env.DEPLOYMENT_ENV !== 'preview') return response;
+    const { pathname } = new URL(request.url);
+    const isApi = pathname === '/api' || pathname.startsWith('/api/');
+    if (env.DEPLOYMENT_ENV !== 'preview' && !isApi) return response;
     const headers = new Headers(response.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(response.body, {

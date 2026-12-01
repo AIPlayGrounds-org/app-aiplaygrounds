@@ -145,6 +145,9 @@ export function inspect(root, kind = root === 'dist' ? 'site' : 'bundle') {
           approvedProductImages.has(name) ||
           approvedResearchImages.has(name) ||
           approvedTeamPortrait.test(name) ||
+          /^images\/og\/(?:inicio|empresas|formacion|ai-labs|investigacion|equipo|comunidad|privacidad)\.png$/.test(
+            name,
+          ) ||
           name === 'favicon.svg' ||
           name === 'logo-ai-playgrounds.svg' ||
           name === 'logo-ai-playgrounds-email.png' ||

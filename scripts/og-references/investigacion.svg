@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" font-family="Space Grotesk, Arial, sans-serif">
+<g id="ilustracion"><rect width="600" height="315" fill="#EEE9ED"/>
+<path d="M0 221 L61 187 L110 209 L160 198 L211 231 L258 208 L295 220 L332 195 L375 217 L419 201 L471 172 L526 194 L572 159 L600 182 V315 H0Z" fill="#DDD3E6"/>
+<path d="M0 218 L36 188 L91 141 L131 186 L171 221 L217 246 L0 270Z" fill="#BBAACF"/>
+<path d="M91 141 L131 186 L171 221 L217 246 L152 258 L108 212 L104 177Z" fill="#9481B4"/>
+<path d="M56 171 L91 141 L131 186 L112 179 L102 191 L88 172 L75 179Z" fill="#FAF7F5"/>
+<path d="M91 141 L131 186 L112 179 L102 191 L104 177Z" fill="#E5DCEB"/>
+<path d="M392 243 L439 193 L491 128 L546 180 L600 220 V270Z" fill="#C4B4D6"/>
+<path d="M491 128 L546 180 L600 220 V270 L532 237 L507 179Z" fill="#A493C0"/>
+<path d="M449 181 L491 128 L546 180 L518 169 L507 183 L489 158 L473 176Z" fill="#FAF7F5"/>
+<path d="M491 128 L546 180 L518 169 L507 183Z" fill="#E4DBEB"/>
+<path d="M117 252 L155 226 L193 193 L227 215 L266 249 L307 264 H100Z" fill="#B4A3CA"/>
+<path d="M193 193 L227 215 L266 249 L230 252 L198 230Z" fill="#A292BD"/>
+<path d="M241 260 L282 229 L318 219 L351 239 L391 266Z" fill="#C4B5D5"/>
+<path d="M318 219 L351 239 L391 266 L342 254Z" fill="#B4A3CA"/>
+<path d="M330 263 L369 230 L405 206 L445 236 L484 261Z" fill="#AE9BC6"/>
+<path d="M405 206 L445 236 L484 261 L433 251Z" fill="#9985B6"/>
+<path d="M472 252 L517 220 L557 193 L600 227 V281Z" fill="#A795C0"/>
+<path d="M557 193 L600 227 V270 L553 245Z" fill="#9280B0"/>
+<path d="M0 245 L51 225 L108 238 L157 263 L202 273 L0 283Z" fill="#A695C1"/>
+<path d="M0 261 Q84 245 169 264 Q251 277 325 264 Q411 248 496 260 Q553 267 600 254 V315 H0Z" fill="#C7B9D8"/>
+<path d="M0 275 Q105 261 202 275 Q299 283 401 270 Q502 260 600 272 V315 H0Z" fill="#D5CBE1"/>
+<path d="M0 287 L112 277 L211 281 L331 276 L464 280 L600 275 V315 H0Z" fill="#BEB0D1"/>
+<path d="M0 300 Q139 285 283 294 Q429 284 600 296 V315 H0Z" fill="#CBBFD9"/>
+<path d="M0 309 L135 302 L254 307 L385 299 L514 305 L600 301 V315 H0Z" fill="#AF9EC7"/>
+<path d="M73 280 L132 275 L176 279 L119 283Z M256 288 L337 281 L388 285 L313 291Z M434 302 L517 294 L559 298 L489 305Z" fill="#E0D7E8"/>
+<path d="M34 299 L51 289 L73 291 L85 300 L62 308Z" fill="#A18FB9"/>
+<path d="M51 289 L73 291 L85 300 L59 297Z" fill="#C8BAD7"/>
+<path d="M506 282 L521 272 L542 275 L552 285 L529 289Z" fill="#A18FB9"/>
+<path d="M521 272 L542 275 L552 285 L532 281Z" fill="#C8BAD7"/></g>
+<g id="marca-referencia" transform="translate(32 24)" fill="#151515"><path d="M0 0 H9 V5 H5 V21 H9 V26 H0Z M25 0 H16 V5 H20 V21 H16 V26 H25Z"/><rect x="10" y="10" width="5" height="5" fill="#9385FF"/><text x="35" y="18" font-size="15" font-weight="600">AI PlayGrounds</text></g>
+<g id="titulo-referencia" text-anchor="middle" font-size="27" font-weight="600" fill="#202020" letter-spacing="-.8"><text x="300" y="125">Exploramos nuevas preguntas</text><text x="300" y="159">con inteligencia artificial.</text></g>
+</svg>
