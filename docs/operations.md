@@ -24,12 +24,15 @@ del CRM, con `01. Repository`, `02. CRM` y `03. Infrastructure`. La carpeta raí
 se verificó con acceso general restringido y solo su propietario; mantener el
 acceso a CRM limitado por los datos personales.
 
-- Repositorio: se preparó `website-2026-12-01.bundle` manualmente y se
-  restauró en un repositorio aislado. Se prevé un Git Bundle mensual, manual y
-  por release, solo si cambiaron las referencias, conservando tres copias
-  efectivas. **Pendiente de
-  autenticación desatendida, implementación y prueba.** Git Bundle no incluye
-  issues, PR, logs, secretos ni objetos Git LFS.
+- Repositorio: el programa de backup y el workflow mensual, manual y por
+  release están propuestos en el PR, **aún no activos en main**. El programa
+  compara ramas y etiquetas, comprueba el bundle y su descarga, y conserva tres
+  archivos verificados de su propiedad. Se probó localmente una copia en
+  `01. Repository/Repository — automatización`, su descarga y restauración,
+  y una segunda ejecución sin cambios. La copia manual anterior se conserva
+  aparte y no entra en la retención automática. La prueba del workflow real y
+  de retención en GitHub sigue pendiente. Git Bundle no incluye issues, PR,
+  logs, secretos ni objetos Git LFS.
 - CRM: existe una copia nativa manual del 1 de diciembre en `02. CRM`, sin
   compartir con los destinatarios del original. Se prevé una copia semanal con
   cuatro copias efectivas.
@@ -51,6 +54,17 @@ de las automatizaciones y comprobar una ejecución completa. Solo después
 retirar los activadores y credenciales antiguos; conservar las copias anteriores
 hasta confirmar la política de retención. No cambiar el ID del CRM productivo
 ni sus integraciones como parte de esta migración sin un plan autorizado.
+
+### Autorización de Drive
+
+El cliente OAuth de escritorio utiliza `drive.file` y guarda en GitHub Actions
+Secrets las credenciales y la carpeta administrada por la aplicación. Si la
+autorización se revoca, el workflow fallará sin borrar copias: un administrador
+debe autorizar de nuevo el cliente con el mismo alcance, actualizar el secreto
+de GitHub, y comprobar ejecución y restauración. No guardar tokens en este
+documento. Una carpeta creada manualmente no es necesariamente visible para
+`drive.file`; la carpeta de automatización fue creada por el cliente y movida
+posteriormente al destino privado.
 
 ### Recuperación del repositorio
 
