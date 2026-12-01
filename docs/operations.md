@@ -1,0 +1,91 @@
+# Operaciones y recuperación
+
+Estado al 1 de diciembre de 2026: **los respaldos automáticos todavía no están
+configurados ni probados**. No asumir que existe una copia recuperable. El CRM
+es propiedad de una cuenta personal; acordar una cuenta institucional y su
+recuperación antes de depender de ella.
+
+## Servicios
+
+| Servicio | Función y recuperación |
+| --- | --- |
+| GitHub | Código, PR, CI y Dependabot; `main` alimenta Workers Builds. |
+| Cloudflare | DNS, Worker, Builds, Access y Turnstile; ver [deployment](deployment/README.md), [Access](deployment/access.md) y [variables](deployment/variables.md). |
+| Google Sheets | CRM y formularios; la cuenta de servicio del Worker accede al documento. Ver [formularios](implementation/website-forms.md). |
+| Resend | Sincronización de contactos y confirmaciones de formularios. |
+| UptimeRobot | Disponibilidad externa; ver [monitorización](deployment/monitoring.md). |
+| Google Analytics y Microsoft Clarity | Medición preparada, sujeta a consentimiento y activación autorizada; ver [analítica](implementation/website-analytics.md). |
+
+## Respaldos pendientes
+
+El destino previsto es una carpeta privada de Google Drive con `01. Repository`,
+`02. CRM` y `03. Infrastructure`, sin enlaces públicos; el acceso a CRM debe
+limitarse por los datos personales. No se ha verificado todavía la propiedad,
+los permisos ni la disponibilidad de dicho destino.
+
+- Repositorio: se prevé un Git Bundle mensual, manual y por release, solo si
+  cambiaron las referencias, conservando tres copias efectivas. **Pendiente de
+  autenticación desatendida, implementación y prueba.** Git Bundle no incluye
+  issues, PR, logs, secretos ni objetos Git LFS.
+- CRM: se prevé una copia nativa semanal con cuatro copias efectivas.
+  **Pendientes** revisión de Apps Script y activadores existentes, implementación,
+  prueba aislada y notificación de fallos. Una copia de Sheets no constituye
+  por sí sola una restauración de integraciones, permisos o activadores.
+- DNS: se prevé una exportación manual fechada tras cambios relevantes.
+  **Aún no hay exportación verificada en Drive.** El formato de zona DNS no
+  conserva necesariamente toda la configuración específica de Cloudflare.
+
+### Recuperación del repositorio
+
+Cuando exista un bundle comprobado, trabajar en un directorio aislado:
+
+```bash
+git clone --mirror /ruta/al/respaldo.bundle repositorio.git
+git -C repositorio.git bundle verify /ruta/al/respaldo.bundle
+git -C repositorio.git fsck --full
+git -C repositorio.git show-ref
+```
+
+Comparar ramas, etiquetas e historial con el inventario del respaldo; no
+sobrescribir el remoto existente. Recuperar recursos externos y secretos desde
+sus proveedores mediante los procedimientos autorizados.
+
+### Recuperación del CRM
+
+Cuando exista una copia comprobada, crear una copia adicional aislada y
+comparar pestañas, estructura, datos y fórmulas sin publicar información
+personal. Revisar Apps Script, activadores, permisos y conexiones externas antes
+de abrir o ejecutar procesos: una copia no debe enviar mensajes ni modificar
+producción. La sustitución del CRM o el cambio del ID del Worker requiere un
+plan y autorización explícita; no sobrescribir el original para probar.
+
+### Worker y DNS
+
+Para rollback durante un incidente, seguir [recuperación del deployment](deployment/README.md#recuperación);
+no realizar un rollback real como prueba. El rollback no restaura DNS ni datos
+de servicios externos.
+
+Para actualizar DNS, un administrador exporta la zona desde Cloudflare
+Dashboard → DNS → Records → Export, verifica el archivo y lo guarda fechado en
+`03. Infrastructure`, una vez exista y esté protegida. Revisar por separado
+proxy, reglas y ajustes específicos de Cloudflare. No incluir credenciales.
+
+## Mantenimiento
+
+Mensualmente:
+
+- Comprobar existencia, fecha y resultado de los respaldos y ensayar
+  periódicamente una restauración aislada; mientras estén pendientes, escalarlo.
+- Revisar fallos de Actions, Builds, Apps Script y alertas de disponibilidad.
+- Revisar los PR de Dependabot mediante revisión y CI, sin merge automático.
+- Revisar cuotas de Drive, Apps Script, Cloudflare, Sheets y Resend.
+- Revisar formularios con mocks y observabilidad; las pruebas reales requieren
+  autorización expresa, datos propios y el procedimiento seguro de
+  [formularios](implementation/website-forms.md), sin envíos sintéticos periódicos.
+- Registrar cambios relevantes de infraestructura y actualizar el backup DNS.
+
+Anualmente, comprobar la renovación del dominio y el medio de pago existente.
+Revisar responsables, segundo factor y recuperación de cuentas de GitHub,
+Cloudflare, Google, Resend, UptimeRobot y analítica; no guardar contraseñas,
+tokens ni códigos de recuperación en el repositorio. El estado de MFA y
+recuperación no se ha verificado para todos los servicios.
