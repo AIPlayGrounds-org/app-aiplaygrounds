@@ -36,8 +36,8 @@ acceso a CRM limitado por los datos personales.
   **Pendientes** revisión de Apps Script y activadores existentes, implementación,
   prueba aislada y notificación de fallos. Una copia de Sheets no constituye
   por sí sola una restauración de integraciones, permisos o activadores.
-- DNS: se prevé una exportación manual fechada tras cambios relevantes.
-  **Aún no hay exportación verificada en Drive.** El formato de zona DNS no
+- DNS: existe una exportación manual fechada el 1 de diciembre en
+  `03. Infrastructure`; actualizarla tras cambios relevantes. El formato de zona DNS no
   conserva necesariamente toda la configuración específica de Cloudflare ni
   los registros administrados por Workers.
 
