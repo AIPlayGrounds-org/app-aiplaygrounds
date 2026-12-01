@@ -28,6 +28,39 @@ const imageName = [
   ? section
   : 'inicio';
 const image = new URL(`/images/og/${imageName}.png`, Astro.site);
+const siteUrl = new URL('/', Astro.site).href;
+const organizationId = `${siteUrl}#organization`;
+const websiteId = `${siteUrl}#website`;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: 'AI PlayGrounds',
+      url: siteUrl,
+      logo: new URL('/logo-ai-playgrounds.svg', Astro.site).href,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: 'AI PlayGrounds',
+      url: siteUrl,
+      inLanguage: 'es',
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical.href}#webpage`,
+      url: canonical.href,
+      name: title,
+      description,
+      inLanguage: 'es',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': organizationId },
+    },
+  ],
+}).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -64,6 +97,7 @@ const image = new URL(`/images/og/${imageName}.png`, Astro.site);
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
+        <script type="application/ld+json" set:html={structuredData} />
       </>
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

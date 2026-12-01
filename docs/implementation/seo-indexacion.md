@@ -5,6 +5,18 @@ URL canónicas. `BaseLayout` publica title, description, canonical, Open Graph
 (`website`) y Twitter Card `summary_large_image` con URL absolutas. Los
 parámetros de consulta no forman parte de la canonical.
 
+## Datos estructurados
+
+Cada página pública incluye un grafo JSON-LD con `Organization`, `WebSite` y
+`WebPage`, enlazados mediante identificadores absolutos. Solo se usan nombre,
+URL, logo público, idioma y metadata ya presentes en el sitio. La serialización
+escapa `<`; el prototipo noindex no emite el grafo. No se inventan dirección,
+contactos ni perfiles sociales, ni se generan `Event`, `Course`, `Product` o
+`ScholarlyArticle` por el nombre de una sección. Los tipos específicos de futuras
+fichas se evaluarán cuando exista contenido público suficiente y verificable.
+La comprobación del build analiza el JSON-LD de las ocho páginas. Una prueba
+externa de Schema.org y la indexación real no quedan acreditadas por el build.
+
 ## Imágenes sociales
 
 Los PNG estáticos de 1200 × 630 están en `public/images/og/`: Inicio,

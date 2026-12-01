@@ -44,6 +44,25 @@ for (const [name, { lines }] of Object.entries(pages)) {
       new RegExp(`(?:name|property)="${tag}" content="[^"]+"`),
     );
   }
+  const jsonLd = html.match(
+    /<script type="application\/ld\+json">([^]*?)<\/script>/g,
+  );
+  assert.equal(jsonLd?.length, 1, `JSON-LD ausente o duplicado: ${path}`);
+  const graph = JSON.parse(
+    jsonLd[0].replace(/^<script[^>]*>|<\/script>$/g, ''),
+  );
+  assert.equal(graph['@context'], 'https://schema.org');
+  assert.deepEqual(
+    graph['@graph'].map((node) => node['@type']),
+    ['Organization', 'WebSite', 'WebPage'],
+  );
+  const [organization, website, webpage] = graph['@graph'];
+  assert.equal(organization['@id'], `${origin}/#organization`);
+  assert.equal(organization.logo, `${origin}/logo-ai-playgrounds.svg`);
+  assert.equal(website.publisher['@id'], organization['@id']);
+  assert.equal(webpage.url, url);
+  assert.equal(webpage['@id'], `${url}#webpage`);
+  assert.equal(webpage.isPartOf['@id'], website['@id']);
   const metadata = await sharp(`dist/images/og/${name}.png`).metadata();
   assert.equal(metadata.width, 1200);
   assert.equal(metadata.height, 630);
