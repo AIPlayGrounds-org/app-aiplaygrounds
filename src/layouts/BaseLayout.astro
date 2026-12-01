@@ -12,6 +12,22 @@ interface Props {
 }
 
 const { title, description, bodyClass, editorial, noindex } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const section = path.split('/').filter(Boolean)[0] ?? 'inicio';
+const imageName = [
+  'inicio',
+  'empresas',
+  'formacion',
+  'ai-labs',
+  'investigacion',
+  'equipo',
+  'comunidad',
+  'privacidad',
+].includes(section)
+  ? section
+  : 'inicio';
+const image = new URL(`/images/og/${imageName}.png`, Astro.site);
 ---
 
 <!doctype html>
@@ -36,6 +52,20 @@ const { title, description, bodyClass, editorial, noindex } = Astro.props;
     />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>

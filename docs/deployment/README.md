@@ -41,6 +41,8 @@ El sitemap se genera como `/sitemap-index.xml` y `/sitemap-0.xml` con la
 integración oficial de Astro; `robots.txt` anuncia el índice. El catálogo se
 compila por separado y se incorpora al mismo deployment bajo `/design-system/`,
 fuera del sitemap y de la navegación pública.
+El detalle de canonical, metadatos sociales, imágenes y exclusiones está en
+[SEO e indexación](../implementation/seo-indexacion.md).
 
 `npm run build` ejecuta primero `astro.config.mjs` y luego
 `astro.catalog.config.mjs`. El segundo genera los ejemplos y las plantillas de

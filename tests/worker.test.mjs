@@ -16,6 +16,7 @@ test('contacto deshabilitado, rutas y delegación', async () => {
     new Request(`https://example.test${path}`, { method });
   let res = await worker.fetch(request('/api/contact', 'POST'), env);
   assert.equal(res.status, 503);
+  assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   assert.deepEqual(await res.json(), { error: 'unavailable' });
   for (const path of [
     '/api/contact',
@@ -31,9 +32,13 @@ test('contacto deshabilitado, rutas y delegación', async () => {
   res = await worker.fetch(request('/api/contact'), env);
   assert.equal(res.status, 405);
   assert.equal(res.headers.get('allow'), 'POST');
-  assert.equal((await worker.fetch(request('/api/unknown'), env)).status, 404);
+  const unknown = await worker.fetch(request('/api/unknown'), env);
+  assert.equal(unknown.status, 404);
+  assert.equal(unknown.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   assert.equal(called, false);
-  assert.equal(await (await worker.fetch(request('/'), env)).text(), 'asset');
+  const page = await worker.fetch(request('/'), env);
+  assert.equal(page.headers.get('X-Robots-Tag'), null);
+  assert.equal(await page.text(), 'asset');
 });
 
 test('preview no indexa y los tres formularios permanecen deshabilitados', async () => {
