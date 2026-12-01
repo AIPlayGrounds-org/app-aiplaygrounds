@@ -1,10 +1,9 @@
 # Operaciones y recuperación
 
-Estado al 1 de diciembre de 2026: **los respaldos automáticos todavía no están
-configurados ni probados**. Hay una copia manual del CRM cuya restauración
-integral no se ha comprobado y un bundle manual verificado localmente. El CRM
-y la carpeta de respaldos pertenecen a una cuenta personal; documentar su
-recuperación fuera de este repositorio.
+Estado al 1 de diciembre de 2026: el respaldo del CRM está configurado y
+probado manualmente; el workflow del repositorio sigue pendiente de ejecución
+en GitHub. El CRM y los respaldos pertenecen a una cuenta personal; documentar
+su recuperación fuera de este repositorio.
 
 ## Servicios
 
@@ -17,7 +16,7 @@ recuperación fuera de este repositorio.
 | UptimeRobot | Disponibilidad externa; ver [monitorización](deployment/monitoring.md). |
 | Google Analytics y Microsoft Clarity | Medición preparada, sujeta a consentimiento y activación autorizada; ver [analítica](implementation/website-analytics.md). |
 
-## Respaldos pendientes
+## Respaldos
 
 El destino es `AI PlayGrounds — Backups`, en la unidad de la cuenta propietaria
 del CRM, con `01. Repository`, `02. CRM` y `03. Infrastructure`. La carpeta raíz
@@ -33,12 +32,13 @@ acceso a CRM limitado por los datos personales.
   aparte y no entra en la retención automática. La prueba del workflow real y
   de retención en GitHub sigue pendiente. Git Bundle no incluye issues, PR,
   logs, secretos ni objetos Git LFS.
-- CRM: existe una copia nativa manual del 1 de diciembre en `02. CRM`, sin
-  compartir con los destinatarios del original. Se prevé una copia semanal con
-  cuatro copias efectivas.
-  **Pendientes** revisión de Apps Script y activadores existentes, implementación,
-  prueba aislada y notificación de fallos. Una copia de Sheets no constituye
-  por sí sola una restauración de integraciones, permisos o activadores.
+- CRM: un Apps Script independiente crea una copia nativa semanal los lunes
+  entre medianoche y 1:00 en Lima y conserva las últimas cuatro copias marcadas
+  por esa automatización; las copias manuales y de restauración quedan aparte.
+  La cuenta propietaria ejecuta el activador y recibe el resumen diario nativo
+  de fallos. Se verificaron datos no calculados, fórmulas, pestañas y una
+  restauración aislada. La primera ejecución programada aún debe comprobarse.
+  Una copia de Sheets no restaura integraciones, permisos ni activadores.
 - DNS: existe una exportación manual fechada el 1 de diciembre en
   `03. Infrastructure`; actualizarla tras cambios relevantes. El formato de zona DNS no
   conserva necesariamente toda la configuración específica de Cloudflare ni
@@ -83,7 +83,9 @@ sus proveedores mediante los procedimientos autorizados.
 
 ### Recuperación del CRM
 
-Cuando exista una copia comprobada, crear una copia adicional aislada y
+Para un ensayo, ejecutar `testCrmRestore` en el proyecto independiente de
+Apps Script; crea una copia adicional aislada y compara datos y fórmulas.
+Para recuperación real, crear una copia adicional aislada y
 comparar pestañas, estructura, datos y fórmulas sin publicar información
 personal. Revisar Apps Script, activadores, permisos y conexiones externas antes
 de abrir o ejecutar procesos: una copia no debe enviar mensajes ni modificar
@@ -98,7 +100,7 @@ de servicios externos.
 
 Para actualizar DNS, un administrador exporta la zona desde Cloudflare
 Dashboard → DNS → Records → Export, verifica el archivo y lo guarda fechado en
-`03. Infrastructure`, una vez exista y esté protegida. Revisar por separado
+`03. Infrastructure`. Revisar por separado
 proxy, reglas y ajustes específicos de Cloudflare. No incluir credenciales.
 
 ## Mantenimiento
