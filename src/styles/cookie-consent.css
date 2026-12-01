@@ -74,3 +74,25 @@ html #cc-main .section__toggle:focus-visible + .toggle__icon {
     border-radius: var(--cc-modal-border-radius);
   }
 }
+
+html #cc-main .pm__table-td summary {
+  cursor: pointer;
+  color: var(--foreground);
+  font-weight: var(--weight-heading);
+}
+
+html #cc-main .pm__table-td details p {
+  display: block;
+  line-height: var(--leading-body);
+  margin-block-start: var(--space-related);
+}
+
+@media screen and (max-width: 640px) {
+  /* The single service column already has a native table header. */
+  html #cc-main .pm__table-td {
+    display: block;
+  }
+  html #cc-main .pm__table-td::before {
+    content: none;
+  }
+}

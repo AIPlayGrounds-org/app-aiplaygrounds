@@ -114,7 +114,7 @@ CookieConsent 3 guarda dos categorías: necesarias (fija) y analítica
 `consentRevision` en `src/scripts/cookie-consent.ts` ante un cambio
 sustancial de finalidades o proveedores. La biblioteca solicita una elección
 nueva si la revisión cambia o vence la cookie. Las preferencias se pueden
-reabrir desde el footer. El catálogo tiene una cookie propia limitada a
+reabrir desde el botón flotante o el footer. El catálogo tiene una cookie propia limitada a
 `/design-system/` y su demo no conecta los adaptadores.
 
 - GA4 Basic carga su etiqueta solo después del permiso. Los cuatro estados
@@ -144,6 +144,15 @@ aislados. Confirmar en producción la recepción y el conteo con DebugView de
 GA4 y la comprobación de metadatos de consentimiento de Clarity, además de
 revisar las solicitudes y redacciones de los SDK reales. Las pruebas
 interceptadas solo verifican el contrato del navegador con los adaptadores.
+
+El [inventario compartido](../../src/data/cookie-inventory.ts) alimenta el
+modal y la política. Distingue las tecnologías operativas, los SDK opcionales
+y el almacenamiento que cada uno puede usar. El plazo de GA4 publicado es
+el valor por defecto del proveedor, pendiente de verificar con el flujo real.
+Turnstile usa un token de un solo uso válido durante cinco minutos. Las
+cookies de desafío dependen de la configuración de seguridad y solo se
+incorporan al inventario si se confirma su uso en el sitio. La cookie de
+autenticación de Access pertenece al catálogo y a las previews privadas.
 
 ## Validación sin datos reales
 

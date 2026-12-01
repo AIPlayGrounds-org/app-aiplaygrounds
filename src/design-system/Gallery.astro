@@ -25,6 +25,7 @@ import {
 import tokens from '../styles/tokens.css?raw';
 import '../styles/global.css';
 import '../styles/cookie-consent.css';
+import CookiePreferencesButton from '../components/site/CookiePreferencesButton.astro';
 import '../styles/directory.css';
 import '../styles/labs-detail.css';
 import './catalog-ui.css';
@@ -615,6 +616,7 @@ const controlLabels: Record<string, string> = {
         </section>
       </main>
     </div>
+    <CookiePreferencesButton />
   </body>
 </html>
 

@@ -74,6 +74,7 @@ async function verifyAnalytics(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const banner = page.locator('#cc-main .cm');
   const modal = page.locator('#cc-main .pm');
+  const launcher = page.locator('[data-cookie-launcher] button');
   const footerControl = page.locator(
     'footer [data-cookie-action="preferences"]',
   );
@@ -102,6 +103,7 @@ async function verifyAnalytics(page) {
 
   await page.goto(origin);
   await banner.getByRole('button', { name: 'Aceptar todo' }).waitFor();
+  check(!(await launcher.isVisible()), 'Launcher hidden before a decision');
   await tap('[data-cta="home_community"]');
   check(
     !trackers.length && !(await ga()).length,
@@ -116,8 +118,26 @@ async function verifyAnalytics(page) {
     'No pre-consent storage',
   );
   await reject(banner).click();
+  await launcher.waitFor();
+  await launcher.focus();
+  await page.keyboard.press('Enter');
+  await modal.getByRole('button', { name: 'Guardar preferencias' }).waitFor();
+  check(!(await launcher.isVisible()), 'Launcher hidden during preferences');
+  await modal.getByRole('button', { name: 'Analítica', exact: true }).click();
+  await modal
+    .locator('summary')
+    .filter({ hasText: 'Microsoft Clarity' })
+    .click();
+  await modal.getByText('_cltk', { exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  await launcher.waitFor();
+  check(
+    await launcher.evaluate((control) => document.activeElement === control),
+    'Focus returns to floating launcher',
+  );
   await page.reload();
   await ready();
+  await launcher.waitFor();
   check(!trackers.length && !(await banner.isVisible()), 'Rejection persists');
   const preference = (await context.cookies(origin)).find(
     ({ name }) => name === '__Host-aipg_consent',
@@ -141,6 +161,7 @@ async function verifyAnalytics(page) {
   );
   await footerControl.click();
   await accept(modal).click();
+  await launcher.waitFor();
   await page.waitForFunction(() => window.initialClarity && window.mockBeacon);
   check(trackers.length === 3, 'All three providers start exactly once');
   check(
@@ -205,11 +226,18 @@ async function verifyAnalytics(page) {
 
   await page.goto(preview);
   await accept(banner).click();
+  await launcher.waitFor();
   check(trackers.length === 5 && !(await ga()).length, 'Preview excluded');
-  await page.goto(`${origin}/design-system/#cookie-consent`);
-  await page.getByRole('button', { name: 'Mostrar banner' }).click();
-  await accept(banner).click();
-  check(trackers.length === 5 && !(await ga()).length, 'Catalog isolated');
+  const catalog = await context.newPage();
+  await catalog.goto(`${origin}/design-system/#cookie-consent`);
+  await catalog.getByRole('button', { name: 'Mostrar banner' }).click();
+  await accept(catalog.locator('#cc-main .cm')).click();
+  await catalog.locator('[data-cookie-launcher] button').waitFor();
+  check(
+    trackers.length === 5 && !(await catalog.evaluate(() => window.dataLayer)),
+    'Catalog isolated',
+  );
+  await catalog.close();
   const publicChoice = (await context.cookies(origin)).find(
     ({ name }) => name === '__Host-aipg_consent',
   );

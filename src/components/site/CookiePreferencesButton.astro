@@ -1,0 +1,84 @@
+---
+import Button from '../ui/Button.astro';
+import Tooltip from '../ui/Tooltip.astro';
+
+const label = 'Preferencias de cookies';
+---
+
+<div class="cookie-launcher" data-cookie-launcher hidden>
+  <Tooltip
+    descriptionId="cookie-launcher-tooltip"
+    description={label}
+    placement="right"
+  >
+    <Button
+      class="cookie-button"
+      shape="circle"
+      size="lg"
+      iconOnly
+      aria-label={label}
+      aria-haspopup="dialog"
+      data-cookie-action="preferences"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path
+          d="M17 3.5A12.5 12.5 0 1 0 28.5 16c-5 1-7-2-7-5.5-3.5 0-5-3-4.5-7Z"
+          fill="currentColor"
+        />
+        <g fill="var(--brand-black)">
+          <circle cx="10" cy="10" r="1.9" />
+          <circle cx="9" cy="20" r="1.9" />
+          <circle cx="18" cy="23" r="1.9" />
+          <circle cx="16" cy="15" r="1.9" />
+        </g>
+      </svg>
+    </Button>
+  </Tooltip>
+</div>
+
+<style>
+  .cookie-launcher {
+    position: fixed;
+    inset-block-end: calc(var(--space-stack) + env(safe-area-inset-bottom));
+    inset-inline-start: calc(var(--space-stack) + env(safe-area-inset-left));
+    z-index: var(--layer-overlay);
+  }
+  .cookie-launcher[hidden],
+  :global(.show--consent) .cookie-launcher,
+  :global(.show--preferences) .cookie-launcher {
+    display: none;
+  }
+  .cookie-launcher :global(.cookie-button) {
+    width: var(--button-height-lg);
+    height: var(--button-height-lg);
+    border-radius: var(--radius-pill);
+    border-color: var(--brand-white);
+    background: var(--brand-black);
+    color: var(--brand-white);
+    box-shadow: var(--shadow-popover);
+  }
+  .cookie-launcher :global(.cookie-button:hover) {
+    border-color: var(--accent);
+    outline: var(--stroke-focus) solid var(--accent);
+  }
+  .cookie-launcher :global(.cookie-button svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .cookie-launcher :global(.cookie-button:focus-visible) {
+    outline: var(--stroke-focus) solid var(--brand-white);
+    box-shadow: 0 0 0 var(--focus-offset) var(--brand-black); /* design-exception: aro exterior oscuro para enfocar sobre paisajes claros y oscuros */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cookie-launcher {
+      animation: cookie-launcher-enter var(--duration-sheet)
+        var(--motion-ease-standard);
+    }
+    @keyframes cookie-launcher-enter {
+      from {
+        opacity: 0;
+        translate: 0 var(--space-control);
+      }
+    }
+  }
+</style>
