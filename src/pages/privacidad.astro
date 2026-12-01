@@ -15,11 +15,13 @@ import { privacySections } from '../data/privacy';
   <main id="contenido" tabindex="-1" class="site-container privacy">
     <header class="privacy-heading">
       <h1>Política de privacidad</h1>
-      <p class="version">Versión 1.0</p>
+      <p class="version">
+        Versión 1.1 · <time datetime="2026-12-01">1 de diciembre de 2026</time>
+      </p>
       <p>
-        En AI PlayGrounds respetamos tu privacidad y tratamos tus datos
-        personales para gestionar nuestras actividades, responder consultas y
-        compartir información sobre nuestras iniciativas.
+        AI PlayGrounds es responsable del tratamiento de los datos personales
+        recopilados por este sitio. Puedes contactarnos por el canal indicado al
+        final de esta política.
       </p>
     </header>
     <div class="privacy-layout">
@@ -57,29 +59,119 @@ import { privacySections } from '../data/privacy';
         <section id="almacenamiento" aria-labelledby="almacenamiento-title">
           <h2 id="almacenamiento-title">3. Almacenamiento y seguridad</h2>
           <p>
-            Utilizamos Google Sheets, Resend y Cloudflare para almacenar
-            información, gestionar comunicaciones y proteger nuestros servicios.
-            Estos proveedores pueden tratar datos fuera del Perú.
+            Usamos Google Sheets para registrar los datos enviados en los
+            formularios, Resend para gestionar correos y suscripciones, y
+            Cloudflare para alojar y proteger el sitio y verificar los
+            formularios. Si autorizas la analítica, también intervienen Google,
+            Microsoft y Cloudflare para las finalidades descritas abajo. Estos
+            proveedores pueden tratar datos fuera del Perú.
           </p>
           <p>
             Aplicamos medidas de seguridad para proteger la información y
             conservamos los datos durante el tiempo necesario para cumplir las
-            finalidades indicadas.
+            finalidades indicadas. En Google Analytics 4, la configuración de
+            conservación de datos de usuarios y eventos es de 14 meses.
+          </p>
+        </section>
+        <section id="cookies" aria-labelledby="cookies-title">
+          <h2 id="cookies-title">4. Cookies y tecnologías</h2>
+          <p>
+            Las tecnologías necesarias guardan tu decisión y apoyan la seguridad
+            del sitio. Si autorizas la analítica, medimos visitas, rutas
+            públicas e interacciones mediante eventos con campos predefinidos.
+            Clarity analiza la navegación con mapas de calor y grabaciones en
+            Inicio y AI Academy, con los formularios enmascarados. Cloudflare
+            Web Analytics mide visitas y rendimiento.
+          </p>
+          <table class="privacy-technologies">
+            <caption>Tecnologías y cookies del sitio</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tecnología y proveedor</th>
+                <th scope="col">Finalidad</th>
+                <th scope="col">Duración</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Preferencias de cookies · AI PlayGrounds</th>
+                <td>
+                  Recordar tu elección mediante la cookie{' '}
+                  <code>__Host-aipg_consent</code>.
+                </td>
+                <td>180 días</td>
+              </tr>
+              <tr>
+                <th scope="row">Turnstile · Cloudflare</th>
+                <td>Verificar formularios y prevenir envíos automatizados.</td>
+                <td>Durante la verificación</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>_ga</code> y <code>_ga_*</code> · Google Analytics 4
+                </th>
+                <td>Distinguir visitas y conservar el estado de sesión.</td>
+                <td>2 años por defecto, sujeto a límites del navegador</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>_clck</code> y <code>_clsk</code> · Microsoft Clarity
+                </th>
+                <td>
+                  Recordar un identificador seudónimo y vincular vistas en una
+                  sesión.
+                </td>
+                <td>
+                  Hasta 365 días (_clck) y 1 día (_clsk), según el navegador
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>_cltk</code> · Microsoft Clarity
+                </th>
+                <td>
+                  Vincular las vistas de una misma pestaña con almacenamiento de
+                  sesión.
+                </td>
+                <td>Sesión de la pestaña</td>
+              </tr>
+              <tr>
+                <th scope="row">Web Analytics · Cloudflare</th>
+                <td>Medir visitas y rendimiento con un script sin cookies.</td>
+                <td>Sin cookie</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            La analítica solo se activa si la autorizas. Puedes cambiar tu
+            decisión en «Preferencias de cookies», en el pie de cualquier
+            página. Al revocar se detiene la medición y se eliminan las cookies
+            de analítica de nuestro dominio que podemos gestionar. La retirada
+            se aplica a la medición futura. Volveremos a pedirte una elección
+            cuando caduque o cambie de forma sustancial el uso de estas
+            tecnologías.
           </p>
         </section>
         <section id="derechos" aria-labelledby="derechos-title">
-          <h2 id="derechos-title">4. Consentimiento y derechos</h2>
+          <h2 id="derechos-title">5. Consentimiento y derechos</h2>
           <p>
             Puedes solicitar el acceso, actualización, rectificación o
             eliminación de tus datos personales, oponerte a su tratamiento y
-            revocar tu consentimiento, conforme a la Ley N.º 29733.
+            revocar tu consentimiento, conforme a la Ley N.º 29733 y su
+            reglamento, aprobado por el Decreto Supremo N.º 016-2024-JUS.
+            También puedes acudir a la Autoridad Nacional de Protección de Datos
+            Personales.
           </p>
           <p>
-            También puedes cancelar tu suscripción a nuestras comunicaciones.
+            El permiso de analítica es independiente del tratamiento de los
+            datos que envías en formularios y de la autorización para recibir
+            comunicaciones comerciales. Puedes cancelar tu suscripción a esas
+            comunicaciones mediante el enlace de baja o escribirnos al correo de
+            contacto.
           </p>
         </section>
         <section id="contacto" aria-labelledby="contacto-title">
-          <h2 id="contacto-title">5. Contacto</h2>
+          <h2 id="contacto-title">6. Contacto</h2>
           <p>
             Para consultas relacionadas con privacidad y tratamiento de datos
             personales, escríbenos a{' '}
@@ -167,6 +259,20 @@ import { privacySections } from '../data/privacy';
     padding-left: var(--space-card);
     margin-top: var(--space-stack);
     color: var(--secondary-text);
+  }
+  .privacy-technologies {
+    width: 100%;
+    margin-block-start: var(--space-stack);
+    font-size: var(--type-caption);
+    overflow-wrap: anywhere;
+  }
+  .privacy-technologies caption,
+  .privacy-technologies th,
+  .privacy-technologies td {
+    text-align: start;
+    padding: var(--space-related);
+    border-block-end: var(--stroke-default) solid var(--line);
+    vertical-align: top;
   }
   .privacy-content a {
     text-decoration: underline;

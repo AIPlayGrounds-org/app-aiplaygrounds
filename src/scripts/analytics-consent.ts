@@ -1,5 +1,6 @@
 import { pageContext, trackLinks } from './analytics.ts';
 import {
+  clearAnalyticsStorage,
   referrerOrigin,
   startClarity,
   startCloudflare,
@@ -38,16 +39,12 @@ export function createAnalytics(config: AnalyticsConfig) {
 
   if (eligible) {
     trackLinks(document);
-    // Re-read the future consent manager's saved choice in a fresh document.
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted && active.size) location.reload();
-    });
   }
 
-  // Stage 10 must persist the choice before calling this method: revocation
+  // CookieConsent persists the choice before calling this method. Revocation
   // unloads vendor code whose automatic listeners cannot all be removed.
   return (consent: AnalyticsConsent) => {
-    if (!eligible || reloading) return;
+    if (!eligible || reloading) return reloading;
     const google =
       consent.analytics === true && /^G-[A-Z0-9]+$/.test(config.google ?? '')
         ? config.google
@@ -76,9 +73,10 @@ export function createAnalytics(config: AnalyticsConfig) {
         }
       }
     }
+    clearAnalyticsStorage(!consent.analytics, !consent.behavior);
     if (reloading) {
       location.reload();
-      return;
+      return true;
     }
     if (google && !active.has('google'))
       active.set('google', startGoogle(google, page));
@@ -86,5 +84,6 @@ export function createAnalytics(config: AnalyticsConfig) {
       active.set('clarity', startClarity(clarity));
     if (cloudflare && !active.has('cloudflare'))
       active.set('cloudflare', startCloudflare(cloudflare));
+    return false;
   };
 }

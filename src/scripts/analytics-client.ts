@@ -15,12 +15,3 @@ export const setAnalyticsConsent = createAnalytics({
       ? import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN
       : undefined,
 });
-
-// The preference manager is introduced in stage 10. A full snapshot is
-// required on each document; this module neither reads nor writes preferences.
-window.addEventListener('site:analytics-consent', (event) => {
-  if (!(event instanceof CustomEvent)) return;
-  const { analytics, behavior } = event.detail ?? {};
-  if (typeof analytics === 'boolean' && typeof behavior === 'boolean')
-    setAnalyticsConsent({ analytics, behavior });
-});
