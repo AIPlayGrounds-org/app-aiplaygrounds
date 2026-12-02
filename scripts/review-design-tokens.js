@@ -158,6 +158,50 @@ export default async function reviewDesignTokens(page, origin) {
       throw new Error(`${site}: los valores originales no se restauraron.`);
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const atomMotion = [
+    [
+      '#checkbox input[name="tracking-md"]',
+      null,
+      'transitionDuration',
+      '0.731s, 0.731s',
+    ],
+    [
+      '#switch input[name="reminders-md"]',
+      '::before',
+      'transitionDuration',
+      '0.1s, 0.731s, 0.731s',
+    ],
+    ['#radio input[value="virtual"]', null, 'animationDuration', '0.731s'],
+    ['#skeleton .skeleton-title', null, 'animationDuration', '2.13s'],
+    ['#accordion details', null, 'transitionDuration', '0.731s'],
+    [
+      '#example-dialog .ui-dialog-box',
+      null,
+      'transitionDuration',
+      '0.3s, 0.3s, 0.731s, 0.3s',
+    ],
+  ];
+  const motionOverride = await page.addStyleTag({
+    content: ':root { --duration-card: 731ms; --duration-skeleton: 2130ms; }',
+  });
+  try {
+    for (const [selector, pseudo, property, expected] of atomMotion) {
+      const actual = await page
+        .locator(selector)
+        .first()
+        .evaluate(
+          (element, { pseudo, property }) =>
+            getComputedStyle(element, pseudo)[property],
+          { pseudo, property },
+        );
+      if (actual !== expected)
+        throw new Error(
+          `${selector}: ${property} calculado ${actual}; se esperaba ${expected}.`,
+        );
+    }
+  } finally {
+    await motionOverride.evaluate((style) => style.remove());
+  }
   const stage = page.locator('#motion-entrance-exit [data-motion-stage]');
   await stage.evaluate((element) => {
     element.style.setProperty('--duration-entrance', '999ms');
@@ -329,6 +373,12 @@ export default async function reviewDesignTokens(page, origin) {
     ['icon', '--duration-icon-assembly', '[data-icon-part]'],
     ['convergence', '--duration-convergence', '[data-scene-row]'],
     ['signal', '--duration-signal-build', null],
+    ['cinematic', '--duration-cinematic', '[data-scene-art]'],
+    ['sweep', '--duration-horizontal-sweep', '[data-sweep-part]'],
+    ['editorial', '--duration-editorial-stagger', '[data-scene-divider]'],
+    ['portrait', '--duration-portrait', '[data-portrait-mask]'],
+    ['horizon', '--duration-rising-horizon', '[data-scene-art]'],
+    ['geo', '--duration-geo', '[data-geo-layer]'],
   ]) {
     await page.locator(`#motion-${name} [data-motion-stage]`).evaluate(
       async (stage, { name, token, track }) => {

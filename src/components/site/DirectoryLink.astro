@@ -33,7 +33,7 @@ const { href, title, back = false } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: var(--space-control);
-    min-block-size: 44px;
+    min-block-size: var(--control-target-height);
     font-weight: var(--weight-medium);
   }
   .directory-link :global(svg) {

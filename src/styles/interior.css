@@ -63,7 +63,7 @@
 .interior-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-target-height);
   font-weight: var(--weight-medium);
   margin-top: var(--space-stack);
 }

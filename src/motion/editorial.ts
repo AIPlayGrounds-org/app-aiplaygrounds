@@ -1,13 +1,18 @@
 import { nativeSequence } from './native-sequence';
-import {
-  sequenceDurations,
-  type SequenceName,
-  type SequenceOptions,
-} from './scene';
+import type { SequenceOptions } from './scene';
+
+// Phase markers are authored in milliseconds against these approved reference timelines.
+const referenceDuration = {
+  cinematic: 1500,
+  sweep: 1410,
+  editorial: 560,
+  portrait: 1170,
+  horizon: 1450,
+} as const;
 
 function editorialSequence(
   root: HTMLElement,
-  name: SequenceName,
+  name: keyof typeof referenceDuration,
   options: SequenceOptions,
   build: (
     run: Parameters<typeof nativeSequence>[3] extends (run: infer Run) => void
@@ -18,10 +23,9 @@ function editorialSequence(
   ) => void,
 ) {
   return nativeSequence(root, name, options, (run) => {
-    const base = run.tokens.ms(sequenceDurations[name]);
     build(
       run,
-      (ms) => ms / base,
+      (ms) => ms / referenceDuration[name],
       options.ease || run.tokens.value('--editorial-ease-out'),
     );
   });
@@ -79,6 +83,8 @@ export function horizontalSweep(
   options: SequenceOptions = {},
 ) {
   return editorialSequence(root, 'sweep', options, (run, phase, ease) => {
+    const stagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-sweep-part');
     const radius = run.tokens.length('--motion-radius-reveal');
     run.add(
       [root],
@@ -110,7 +116,7 @@ export function horizontalSweep(
           clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'],
           transform: ['translateX(12px)', 'translateX(0)'],
         },
-        phase(380 + Number(part.dataset.sweepPart) * (options.stagger ?? 85)),
+        phase(380 + Number(part.dataset.sweepPart) * stagger),
         phase(690),
         undefined,
         ease,
@@ -196,6 +202,10 @@ export function risingHorizon(
   options: SequenceOptions = {},
 ) {
   return editorialSequence(root, 'horizon', options, (run, phase, ease) => {
+    const identityStagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-editorial');
+    const navStagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-horizon-nav');
     run.add(
       run.all('[data-scene-art]'),
       {
@@ -213,7 +223,7 @@ export function risingHorizon(
       fadeTravel('Y', 16),
       phase(250),
       phase(650),
-      (index) => run.at(phase(index * (options.stagger ?? 110))),
+      (index) => run.at(phase(index * identityStagger)),
       ease,
     );
     run.add(
@@ -221,7 +231,7 @@ export function risingHorizon(
       fadeTravel('Y', 16),
       phase(450),
       phase(650),
-      (index) => run.at(phase(index * (options.stagger ?? 100))),
+      (index) => run.at(phase(index * navStagger)),
       ease,
     );
   });

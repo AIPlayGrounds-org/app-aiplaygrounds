@@ -40,16 +40,19 @@ main#contenido:has(> .labs-detail) {
   color: var(--secondary-text);
   font-size: var(--type-control);
 }
-.product-byline small {
+.product-byline .detail-demo {
   margin-inline-start: var(--space-control);
   padding: var(--space-micro) var(--space-related);
-  border: var(--stroke-default) solid var(--line);
+  --badge-line: var(--line);
+  --badge-ink: var(--secondary-text);
   border-radius: var(--editorial-radius);
-  color: var(--secondary-text);
+  font-size: var(--type-caption);
+  font-weight: inherit;
+  line-height: inherit;
 }
 .share-button {
   gap: var(--space-related);
-  min-block-size: var(--button-height-md);
+  min-block-size: var(--control-target-height);
   color: var(--foreground);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -62,7 +65,7 @@ main#contenido:has(> .labs-detail) {
 }
 .share-result input {
   max-inline-size: 100%;
-  min-block-size: var(--button-height-md);
+  min-block-size: var(--control-target-height);
   border: var(--stroke-default) solid var(--line);
   padding-inline: var(--space-related);
 }

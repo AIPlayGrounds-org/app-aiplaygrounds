@@ -28,7 +28,7 @@ export function staggeredLift(
           offset,
           transform: `translateY(${peak * intensity}px) scale(1)`,
           opacity: 1,
-          easing: 'ease-out',
+          easing: run.tokens.value('--motion-ease-standard'),
         },
         { offset: 1, transform: 'translateY(0) scale(1)', opacity: 1 },
       ],

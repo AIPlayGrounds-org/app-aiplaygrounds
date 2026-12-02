@@ -240,7 +240,7 @@ const cta = resolveHeaderCTA(pathname);
       display: flex;
       align-items: center;
       gap: var(--space-control);
-      min-height: 44px;
+      min-height: var(--control-target-height);
       font-weight: var(--weight-medium);
       list-style: none;
     }
@@ -273,7 +273,7 @@ const cta = resolveHeaderCTA(pathname);
     }
     .mobile-nav nav a:not([data-slot='button']) {
       display: block;
-      min-height: 44px;
+      min-height: var(--control-target-height);
       padding: var(--space-control) var(--space-inline);
       text-decoration: none;
       border-bottom: var(--stroke-default) solid var(--line);

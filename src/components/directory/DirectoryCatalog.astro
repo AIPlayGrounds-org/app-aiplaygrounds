@@ -257,6 +257,11 @@ const hasFilters = primary.length + secondary.length > 0;
         </div>
         <div class="active-filters" data-active-filters hidden>
           <ul aria-label="Filtros activos" role="list" data-tags></ul>
+          <template data-filter-tag>
+            <li>
+              <Button variant="plain" class="active-filter-trigger" />
+            </li>
+          </template>
           <Button
             variant="plain"
             type="button"

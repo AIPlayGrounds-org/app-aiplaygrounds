@@ -13,6 +13,8 @@ const namedColor =
   /^(?:black|white|red|green|blue|gray|grey|purple|yellow|orange|rebeccapurple)$/i;
 const arbitraryUtility =
   /(?:^|[\s:])(?:-?[mp][trblxyse]?|gap(?:-[xy])?|rounded(?:-[\w-]+)?|text|font|leading|tracking|shadow|bg|border(?:-[\w-]+)?|z|duration|delay|ease)-\[(?:[+-]?(?:\d|\.\d)|#|rgba?\()[^\]]*\]/;
+const stockMotion =
+  /(?:^|[\s:])(?:duration-\d+|delay-\d+|ease-(?:linear|in|out|in-out)|animate-(?:spin|ping|pulse|bounce)|(?:duration|delay|ease|animate)-\[[^\]]+\])(?=\s|$)/;
 const stockRadius =
   /(?:^|[\s:])rounded(?:-[trblse]{1,2})?-(?:xs|sm|md|lg|xl|[2-9]xl)(?=\s|$)/;
 
@@ -66,6 +68,8 @@ export function declarationRule(prop, value) {
     /^-?\d+(?:px|rem)\s+(?:solid|dotted|dashed)\b/.test(value)
   )
     return 'grosor de borde literal';
+  if (prop === 'outline-offset' && unit.test(topLevelValues(value)))
+    return 'usa un token para la separación del foco';
   if (
     /^border(?:-[\w-]+)?-width$/.test(prop) &&
     unit.test(topLevelValues(value))
@@ -111,6 +115,14 @@ const illustrationPaint = new Map([
   ],
 ]);
 
+const controls = {
+  button: ['Button'],
+  select: ['Select'],
+  textarea: ['Textarea'],
+  dialog: ['Dialog'],
+  input: ['Input', 'Checkbox', 'Radio', 'Switch'],
+};
+
 export function inspectAstro(path, content) {
   const { ast } = parseAstro(content);
   const imports =
@@ -143,12 +155,21 @@ export function inspectAstro(path, content) {
       target.push(node.children.map((child) => child.raw ?? '').join(''));
     }
     if (node.type !== 'JSXOpeningElement') return;
+    const tag = node.name.name;
+    const owners = controls[tag];
     if (
-      node.name.name === 'select' &&
-      /^src\/(?:components|layouts|pages)\//.test(path) &&
-      path !== 'src/components/ui/Select.astro'
-    )
-      report(node, 'usa el átomo Select para los selectores del sitio');
+      Object.hasOwn(controls, tag) &&
+      /^src\/(?:components|layouts|pages|design-system)\//.test(path) &&
+      !owners.some((owner) => path === `src/components/ui/${owner}.astro`)
+    ) {
+      const type = node.attributes.find(
+        (attr) => attr.name?.name === 'type',
+      )?.value;
+      const hidden =
+        tag === 'input' && type?.type === 'Literal' && type.value === 'hidden';
+      if (!hidden)
+        report(node, `usa el átomo ${owners.join(' / ')} para <${tag}>`);
+    }
     for (const attr of node.attributes) {
       const name = attr.name?.name;
       const value = attr.value?.expression ?? attr.value;
@@ -166,7 +187,9 @@ export function inspectAstro(path, content) {
           if (
             part.type === 'Literal' &&
             typeof part.value === 'string' &&
-            (arbitraryUtility.test(part.value) || stockRadius.test(part.value))
+            (arbitraryUtility.test(part.value) ||
+              stockRadius.test(part.value) ||
+              stockMotion.test(part.value))
           )
             report(attr, `utilidad visual arbitraria: ${part.value}`);
         });
@@ -228,6 +251,33 @@ export function inspectScript(path, code) {
       : ts.isExportDeclaration(node) && node.isTypeOnly;
     if (!typeOnly && specifier && ts.isStringLiteralLike(specifier))
       imports.add(specifier.text);
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      node.expression.name.text === 'createElement'
+    ) {
+      const [tag] = node.arguments;
+      if (
+        tag &&
+        ts.isStringLiteralLike(tag) &&
+        Object.hasOwn(controls, tag.text)
+      )
+        errors.push(
+          `${path}: renderiza <${tag.text}> con su átomo y clona la plantilla si hace falta`,
+        );
+    }
+    if (
+      path.startsWith('src/motion/') &&
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken &&
+      ts.isPropertyAccessExpression(node.left) &&
+      /^(?:duration|delay|stagger)$/.test(node.left.name.text) &&
+      ts.isNumericLiteral(node.right) &&
+      Number(node.right.text) !== 0
+    )
+      errors.push(
+        `${path}: ${node.left.name.text} debe usar un Motion Token como valor predeterminado`,
+      );
     if (ts.isPropertyAssignment(node)) {
       const property = node.name.getText(source).replace(/^['"]|['"]$/g, '');
       const literal =
@@ -236,7 +286,7 @@ export function inspectScript(path, code) {
       if (
         literal &&
         path.startsWith('src/motion/') &&
-        /^(?:duration|delay|ease|loopDelay)$/.test(property)
+        /^(?:duration|delay|ease|easing|stagger|loopDelay)$/.test(property)
       )
         errors.push(`${path}: ${property} debe leer un Motion Token`);
       if (

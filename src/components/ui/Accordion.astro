@@ -24,12 +24,49 @@ const { label, indicator = 'arrow', class: className, ...rest } = Astro.props;
 </details>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-accordion {
+      transition: grid-template-rows var(--duration-card)
+        var(--motion-ease-disclosure);
+      --accordion-content-motion:
+        content-visibility var(--duration-card) allow-discrete,
+        visibility var(--duration-card) allow-discrete,
+        min-height var(--duration-card) var(--motion-ease-standard)
+          allow-discrete,
+        padding var(--duration-control-quick) var(--motion-ease-standard)
+          var(--motion-delay-disclosure-padding),
+        background-color var(--duration-card) var(--motion-ease-standard);
+    }
+    .ui-accordion::details-content {
+      transition:
+        var(--accordion-content-motion),
+        overflow var(--duration-card) allow-discrete,
+        height var(--duration-card) var(--motion-ease-disclosure);
+    }
+    .ui-accordion > .ds-collapse-content {
+      --accordion-overflow-delay: var(--duration-instant);
+      transition:
+        var(--accordion-content-motion),
+        overflow var(--duration-card) allow-discrete
+          var(--accordion-overflow-delay);
+    }
+    .ui-accordion[open] > .ds-collapse-content {
+      --accordion-overflow-delay: var(--duration-card);
+    }
+    .ui-accordion > summary::after {
+      transition-duration: var(--duration-card);
+      transition-timing-function: var(--motion-ease-panel);
+    }
+    .ui-accordion.ds-collapse-plus > summary::after {
+      transition-duration: var(--duration-control-settle);
+    }
+  }
   .ui-accordion {
     border: var(--stroke-default) solid var(--line);
     border-radius: var(--radius-box);
     background: var(--surface-elevated);
   }
   summary:focus-visible {
-    outline-offset: -4px;
+    outline-offset: calc(-1 * var(--focus-offset));
   }
 </style>

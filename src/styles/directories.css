@@ -11,9 +11,10 @@
 .directory-demo {
   display: inline-block;
   padding: var(--space-micro) var(--space-related);
-  border: var(--stroke-default) solid var(--line);
+  --badge-line: var(--line);
+  --badge-ink: var(--secondary-text);
+  --badge-outline-surface: var(--home-card);
   border-radius: var(--radius-small);
-  background: var(--home-card);
-  color: var(--secondary-text);
+  font-weight: inherit;
   font-size: var(--type-label);
 }

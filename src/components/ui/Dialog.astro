@@ -24,6 +24,29 @@ const { layout = 'center', class: className, ...rest } = Astro.props;
 </dialog>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-dialog[data-dialog-layout='center'] {
+      transition:
+        overlay var(--duration-control-settle) allow-discrete,
+        visibility var(--duration-control-settle) allow-discrete,
+        background-color var(--duration-control-settle)
+          var(--motion-ease-standard),
+        opacity var(--duration-control-quick) var(--motion-ease-standard);
+    }
+    .ui-dialog[data-dialog-layout='center'][open] {
+      transition-duration:
+        var(--duration-instant), var(--duration-instant),
+        var(--duration-control-settle), var(--duration-control-quick);
+    }
+    .ui-dialog-box {
+      transition:
+        translate var(--duration-control-settle) var(--motion-ease-standard),
+        scale var(--duration-control-settle) var(--motion-ease-standard),
+        opacity var(--duration-card) var(--motion-ease-standard)
+          var(--motion-delay-dialog-opacity),
+        box-shadow var(--duration-control-settle) var(--motion-ease-standard);
+    }
+  }
   .ui-dialog:modal {
     visibility: visible;
     pointer-events: auto;

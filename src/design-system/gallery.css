@@ -53,7 +53,7 @@ html:has(.design-gallery) {
 
 .gallery-search input {
   width: 100%;
-  min-height: 2.25rem;
+  min-height: var(--button-height-sm);
   padding-inline-start: calc(var(--space-unit) * 8);
 }
 
@@ -132,7 +132,7 @@ html:has(.design-gallery) {
 .preview-toolbar select,
 .play-controls select {
   width: 100%;
-  min-height: 2.25rem;
+  min-height: var(--button-height-sm);
 }
 
 .preview-toolbar p {

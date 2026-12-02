@@ -30,6 +30,7 @@ function mount(catalog: HTMLElement) {
   const count = get<HTMLParagraphElement>('[data-count]');
   const active = get<HTMLElement>('[data-active-filters]');
   const tags = get<HTMLUListElement>('[data-tags]');
+  const tagTemplate = get<HTMLTemplateElement>('[data-filter-tag]');
   const pages = catalog.querySelector<HTMLElement>('[data-pages]');
   const viewButtons = [
     ...catalog.querySelectorAll<HTMLButtonElement>('[data-set-view]'),
@@ -152,13 +153,13 @@ function mount(catalog: HTMLElement) {
     }
     for (const input of selected) {
       if (document.getElementById(tagId(input))) continue;
-      const item = document.createElement('li');
-      const button = document.createElement('button');
+      const tag = document.importNode(tagTemplate.content, true);
+      const item = tag.querySelector('li')!;
+      const button = tag.querySelector('button')!;
       const label = input.parentElement!.querySelector(
         '[data-option-label]',
       )!.textContent!;
       item.id = tagId(input);
-      button.type = 'button';
       button.textContent = `${label} ×`;
       button.setAttribute('aria-label', `Quitar filtro: ${label}`);
       button.addEventListener('click', () => {
@@ -169,8 +170,7 @@ function mount(catalog: HTMLElement) {
         reportFilter('facet');
         (neighbor?.querySelector<HTMLButtonElement>('button') ?? query).focus();
       });
-      item.append(button);
-      tags.append(item);
+      tags.append(tag);
     }
     active.hidden = selected.length === 0;
     if (badge) {

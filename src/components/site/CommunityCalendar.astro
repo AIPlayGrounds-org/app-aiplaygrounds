@@ -248,7 +248,7 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-block-size: 2.75rem;
+    min-block-size: var(--control-target-height);
     min-inline-size: 7.5rem;
     padding-inline: var(--space-stack);
     border: var(--stroke-default) solid var(--community-control-edge);
@@ -268,7 +268,7 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     background: var(--home-surface);
     border: var(--stroke-default) solid var(--community-control-edge);
     border-radius: var(--editorial-radius);
-    min-height: 2.75rem;
+    min-height: var(--control-target-height);
     width: 100%;
     font: inherit;
     padding-inline-start: var(--space-control);
@@ -397,7 +397,7 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     column-gap: var(--space-stack);
   }
   .text-button {
-    min-height: 2.75rem;
+    min-height: var(--control-target-height);
     color: var(--community-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;

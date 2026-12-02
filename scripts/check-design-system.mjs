@@ -167,7 +167,8 @@ for (const path of files) {
   const imports = new Set();
   for (const script of scripts) {
     const analysis = inspectScript(path, script);
-    if (publicSource) errors.push(...analysis.errors);
+    if (publicSource || path.startsWith('src/design-system/'))
+      errors.push(...analysis.errors);
     for (const specifier of analysis.imports) imports.add(specifier);
   }
   for (const css of styles) {

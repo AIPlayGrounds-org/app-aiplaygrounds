@@ -31,6 +31,7 @@ test('bloquea valores fijos de interfaz y conserva composición fluida', () => {
     ['border-inline-start', '2px solid var(--line)'],
     ['box-shadow', '0 2px 3px var(--line)'],
     ['transition', 'border-color 150ms ease-out'],
+    ['outline-offset', '4px'],
   ])
     assert.ok(declarationRule(property, value), `${property}: ${value}`);
   for (const [property, value] of [
@@ -82,6 +83,62 @@ test('reserva el select nativo de producción al átomo compartido', () => {
   );
   assert.deepEqual(
     inspectAstro('src/pages/example.astro', '<Select />').errors,
+    [],
+  );
+});
+
+test('bloquea controles paralelos en Astro y en el navegador', () => {
+  const source =
+    '<button>Acción</button><input type="email" /><textarea /><dialog />';
+  assert.equal(
+    inspectAstro('src/design-system/Demo.astro', source).errors.length,
+    4,
+  );
+  assert.deepEqual(
+    inspectAstro(
+      'src/design-system/Demo.astro',
+      '<input type="hidden" /><Button /><Input /><Textarea /><Dialog />',
+    ).errors,
+    [],
+  );
+  const script = `const direct = document.createElement('button');`;
+  assert.match(
+    inspectScript('src/scripts/directory.ts', script).errors[0],
+    /clona la plantilla/,
+  );
+  assert.deepEqual(
+    inspectScript('src/scripts/directory.ts', 'document.createElement("li");')
+      .errors,
+    [],
+  );
+});
+
+test('detecta valores predeterminados de movimiento y curvas literales', () => {
+  assert.match(
+    inspectAstro(
+      'src/pages/demo.astro',
+      '<div class="motion-safe:duration-300 animate-pulse" />',
+    ).errors[0],
+    /utilidad visual arbitraria/,
+  );
+  assert.deepEqual(
+    inspectAstro(
+      'src/pages/demo.astro',
+      '<div class="duration-(--duration-control)" />',
+    ).errors,
+    [],
+  );
+  const script = `
+const step = options.stagger ?? 155;
+const timing = { easing: 'ease-out' };
+`;
+  assert.equal(inspectScript('src/motion/hero.ts', script).errors.length, 2);
+  assert.deepEqual(
+    inspectScript(
+      'src/motion/hero.ts',
+      `const step = options.stagger ?? tokens.ms('--motion-stagger-geo-layer');
+const delay = options.delay ?? 0;`,
+    ).errors,
     [],
   );
 });

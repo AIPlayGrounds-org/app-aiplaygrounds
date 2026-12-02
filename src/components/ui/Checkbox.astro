@@ -25,6 +25,24 @@ const { size = 'md', native, class: className, ...rest } = Astro.props;
 
 <style>
   @layer utilities {
+    @media (prefers-reduced-motion: no-preference) {
+      .ui-checkbox {
+        transition:
+          background-color var(--duration-card) var(--motion-ease-disclosure),
+          box-shadow var(--duration-card) var(--motion-ease-disclosure);
+      }
+      .ui-checkbox::before {
+        transition:
+          clip-path var(--duration-control-settle) var(--motion-ease-disclosure)
+            var(--duration-control-quick),
+          opacity var(--duration-control-quick) var(--motion-ease-disclosure)
+            var(--duration-control-quick),
+          rotate var(--duration-control-settle) var(--motion-ease-disclosure)
+            var(--duration-control-quick),
+          translate var(--duration-control-settle) var(--motion-ease-disclosure)
+            var(--duration-control-quick);
+      }
+    }
     .ui-checkbox:not(:checked, :indeterminate, :disabled) {
       border-color: var(--input);
     }
