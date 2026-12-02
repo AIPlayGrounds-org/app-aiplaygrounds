@@ -8,7 +8,7 @@ Fuente técnica: [technical-architecture.md](technical-architecture.md). Contrat
 
 La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones.
 
-Las etapas 11.1–11.5 se entregan juntas para revisión. El [informe técnico final](final-technical-quality.md) reúne el inventario, las mediciones comparables, las correcciones, la validación y los límites de cobertura. El cierre oficial requiere aprobación, integración en `main` y verificación del despliegue. Este trabajo no incluye la etapa 12 ni el release `v1.0.0`.
+Los resultados de las etapas 11.1–11.5 del [PR #25](https://github.com/AIPlayGrounds-org/website/pull/25) fueron aceptados para el alcance institucional el 2 de diciembre de 2026. El [informe técnico final](final-technical-quality.md) reúne las mediciones, las correcciones y los límites de cobertura: Safari real, anuncios del lector de pantalla y datos de campo representativos. El cierre oficial queda pendiente de la integración en `main` y la verificación del despliegue. Después del lanzamiento se revisarán los Core Web Vitals de campo con las herramientas existentes cuando haya una muestra suficiente.
 
 ## 1. Gobierno, alcance y secuencia
 
