@@ -28,7 +28,7 @@ Medianas del build local (antes → después); A/BP **100/100** en ambos perfile
 | AI Academy | 98 → 99 | 100 → 100 | 2,41 → 2,11 s | 0,63 → 0,53 s | 0 → 0 · 0 → 0 ms |
 | AI Labs | 100 → 100 | 100 → 100 | 1,05 → 1,20 s | 0,28 → 0,29 s | 0 → 0 · 0 → 0 ms |
 
-**Campo (p75):** PageSpeed Insights web y API devolvieron HTTP 429; el endpoint directo de CrUX respondió 403 sin credencial. No se pudo verificar LCP, CLS ni INP de usuarios por URL u origen, en móvil o escritorio. No se consultó el panel privado de Cloudflare Web Analytics. La ausencia de métricas verificadas no demuestra falta de tráfico ni un incumplimiento. TBT es un diagnóstico de laboratorio, no una medición de INP.
+**Campo (p75):** PageSpeed Insights web y API devolvieron HTTP 429; el endpoint directo de CrUX respondió 403 sin credencial. Cloudflare Web Analytics, filtrado al dominio `aiplaygrounds.org` y sin bots, indicó datos insuficientes para Web Vitals en los últimos 30 días. No hay p75 verificables de LCP, CLS ni INP por URL u origen o por tipo de dispositivo. Es una limitación de cobertura. TBT es un diagnóstico de laboratorio, no una medición de INP.
 
 **Cadena crítica y movimiento:** Chromium atribuyó el LCP a `img.hero-image` en los tres heroes inmersivos; ya era detectable desde HTML, eager y con prioridad alta. En AI Labs el candidato es el párrafo del hero compacto; la secuencia Geo anima el arte por separado. Se mantuvieron las fuentes WOFF2 aprobadas, incluidos los preloads existentes de título y cuerpo; el perfil no demostró solicitudes duplicadas. La respuesta pública inicial de HTML se sirvió comprimida y desde caché de Cloudflare; no se requirió ajustar infraestructura. No se precargaron imágenes diferidas ni se eliminó movimiento aprobado.
 
@@ -60,4 +60,6 @@ Chromium: 32 combinaciones ruta/viewport; **35 destinos internos** incluyendo fr
 
 ## Validación y entrega
 
-`npm run ci:check` con Node 24.22.2: lint, formato, Astro y tipos del Worker, contenido, Design System, 59 pruebas unitarias, builds estáticos, dry-run del Worker y auditoría de salida aprobados. No cambian dependencias, tokens, patrones de Anime.js, configuración de Access ni flags públicos de formularios. La única preview se genera por Workers Builds para el PR; sus checks y la revisión autenticada se registran en el PR. El cierre oficial depende de la revisión, integración y verificación de producción.
+`npm run ci:check` con Node 24.22.2: lint, formato, Astro y tipos del Worker, contenido, Design System, 59 pruebas unitarias, builds estáticos, dry-run del Worker y auditoría de salida aprobados. No cambian dependencias, tokens, patrones de Anime.js, configuración de Access ni flags públicos de formularios.
+
+La [preview privada del PR #25](https://feat-final-performance-accessibility-qual-aiplaygrounds-website.ai-playgrounds.workers.dev/) redirige a Access sin sesión (HTTP 302). Con sesión autorizada se comprobó su composición en móvil y escritorio, la carga AVIF, el foco en `#F7` al activar «Regístrate» y el cierre del menú móvil con foco en `#B3` al activar «Explora». Las muestras no cargaron analítica ni mostraron configuración de Turnstile. El cierre oficial depende de la revisión, integración y verificación de producción.
