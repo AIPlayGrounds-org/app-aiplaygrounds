@@ -70,7 +70,11 @@ document.addEventListener('visibilitychange', () => {
 });
 channel?.addEventListener('message', reconcilePreference);
 if ('cookieStore' in window)
-  window.cookieStore.addEventListener('change', reconcilePreference);
+  window.cookieStore.addEventListener('change', () => {
+    // CookieConsent writes first and invokes its callbacks in the next frame.
+    // Reconcile after those callbacks have recorded any local decision.
+    requestAnimationFrame(() => setTimeout(reconcilePreference));
+  });
 
 enableConsentControls();
 
