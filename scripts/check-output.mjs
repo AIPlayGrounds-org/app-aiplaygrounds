@@ -57,6 +57,8 @@ const approvedEventImages = new Set(
 // Retratos web autorizados; los originales del formulario quedan fuera del repositorio.
 const approvedTeamPortrait =
   /^_astro\/(?:appu|david-duran|edhu-nunez|edith-canelo|jheslyn-lagos|jhonatan-morgan|joseph-robles|julio-montreul|kevin-huaman|keyla-serna|max-veramendi|milagros-dimas|pedro-rojas|ricardo-quispe|rocio-laura|soledad-nahui)\.[a-zA-Z0-9_-]+_[a-zA-Z0-9_-]+\.webp$/;
+const approvedImmersiveHero =
+  /^_astro\/(?:inicio-hero-lago|empresa-hero-v5|academy-hero-v2)\.[a-zA-Z0-9_-]+_[a-zA-Z0-9_-]+\.avif$/;
 
 // Los slugs también detectan enlaces sin el título visible del registro.
 const demoMarkers = [
@@ -145,6 +147,7 @@ export function inspect(root, kind = root === 'dist' ? 'site' : 'bundle') {
           approvedProductImages.has(name) ||
           approvedResearchImages.has(name) ||
           approvedTeamPortrait.test(name) ||
+          approvedImmersiveHero.test(name) ||
           /^images\/og\/(?:inicio|empresas|formacion|ai-labs|investigacion|equipo|comunidad|privacidad)\.png$/.test(
             name,
           ) ||

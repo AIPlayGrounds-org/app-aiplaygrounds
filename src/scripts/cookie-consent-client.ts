@@ -1,4 +1,5 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
+import '../styles/cookie-consent.css';
 import { scheduleConsentBanner } from './cookie-banner';
 import { setAnalyticsConsent } from './analytics-client';
 import {

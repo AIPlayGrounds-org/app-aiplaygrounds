@@ -4,9 +4,11 @@
 
 Fuente técnica: [technical-architecture.md](technical-architecture.md). Contrato editorial: [Content Handoff](content-handoff.md) + E1/E2 allí enlazados. A1 autoriza desarrollo local; P02 no autoriza despliegues ni infraestructura remota.
 
-## Seguimiento posterior · Etapa 11.0
+## Seguimiento posterior · Etapa 11
 
-La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones. La etapa 11.1 permanece pendiente.
+La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones.
+
+Las etapas 11.1–11.5 se entregan juntas para revisión. El [informe técnico final](final-technical-quality.md) reúne el inventario, las mediciones comparables, las correcciones, la validación y los límites de cobertura. El cierre oficial requiere aprobación, integración en `main` y verificación del despliegue. Este trabajo no incluye la etapa 12 ni el release `v1.0.0`.
 
 ## 1. Gobierno, alcance y secuencia
 

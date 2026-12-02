@@ -30,6 +30,8 @@ const surfaceMotion = panoramic || Boolean(illustration);
 
 <section
   {id}
+  tabindex="-1"
+  aria-labelledby={`${id}-title`}
   class="site-container section-space closing-section"
   data-density={density}
 >
@@ -43,7 +45,9 @@ const surfaceMotion = panoramic || Boolean(illustration);
     data-card-outline
   >
     <div class="closing-copy">
-      <h2 data-scene-title>{title}</h2>
+      <h2 id={`${id}-title`} data-scene-title>
+        {title}
+      </h2>
       {paragraphs.map((paragraph) => (
         <p data-scene-copy>{paragraph}</p>
       ))}
