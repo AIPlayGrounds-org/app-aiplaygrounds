@@ -4,6 +4,23 @@
 
 Fuente técnica: [technical-architecture.md](technical-architecture.md). Contrato editorial: [Content Handoff](content-handoff.md) + E1/E2 allí enlazados. A1 autoriza desarrollo local; P02 no autoriza despliegues ni infraestructura remota.
 
+## Etapa 12 · Primera versión estable
+
+Preparación de `v1.0.0`: versionado del proyecto, changelog y comprobaciones de
+calidad sobre el estado aceptado de las etapas 1–11. La publicación oficial,
+su fecha y el commit estable se registran en el [GitHub Release v1.0.0](https://github.com/AIPlayGrounds-org/website/releases/tag/v1.0.0);
+la etapa 12 queda cerrada cuando ese release esté publicado tras verificar el
+despliegue y el respaldo asociado, o documentar una limitación de este último.
+
+Se mantienen los pendientes de Safari físico, lectores de pantalla y datos de
+campo de Core Web Vitals de la etapa 11. También quedan pendientes completar la
+identificación y domicilio del responsable en la política de privacidad y la
+validación real de extremo a extremo de los formularios en producción según la
+documentación operativa. La activación técnica autorizada no acredita por sí
+sola el cumplimiento legal. Los Core Web Vitals se revisarán cuando exista
+tráfico representativo. Las actualizaciones ordinarias de Dependabot continúan
+por el ciclo de mantenimiento.
+
 ## Seguimiento posterior · Etapa 11
 
 La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones.
