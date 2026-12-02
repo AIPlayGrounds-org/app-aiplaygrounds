@@ -1,5 +1,6 @@
 import { allowMotion, motionLifetime, motionQuery } from './preferences';
 import { bindSceneInterruption, bindTraceTriggers } from './interactions';
+import { openingSelector, openingSettledEvent } from './opening';
 import { patterns, type Pattern } from './patterns';
 import { groupDelay, motionTokens } from './tokens';
 import type { SequenceName, SequencePlayback } from './scene';
@@ -36,9 +37,7 @@ const load = (name: SequenceName) => {
 const historyTraversal = performance
   .getEntriesByType('navigation')
   .some((entry) => 'type' in entry && entry.type === 'back_forward');
-const opening = (root: HTMLElement) =>
-  root.dataset.scene === 'kinetic' ||
-  (root.dataset.scene === 'geo' && !root.hasAttribute('data-geo-scroll'));
+const opening = (root: HTMLElement) => root.matches(openingSelector);
 const legacy = (name?: string) =>
   name === 'metrics' ||
   name === 'narrative' ||
@@ -53,6 +52,10 @@ const finish = (root: HTMLElement) => {
   active.get(root)?.revert();
   active.delete(root);
   if (!traces.has(root)) observer?.unobserve(root);
+  if (opening(root) && !root.hasAttribute('data-opening-settled')) {
+    root.setAttribute('data-opening-settled', '');
+    root.dispatchEvent(new Event(openingSettledEvent));
+  }
 };
 const stopTrace = (root: HTMLElement) => {
   traces.get(root)?.revert();

@@ -155,10 +155,9 @@ las medidas efectivas de iconos, chips, controles y movimiento.
 - **Preferencias de cookies.** Vanilla CookieConsent genera los controles y
   diálogos para conservar su gestión de foco y accesibilidad. La integración
   traduce los tokens del sistema a las variables oficiales en
-  [cookie-consent.css](src/styles/cookie-consent.css). El banner es flotante y
-  sus acciones de aceptar y rechazar comparten el mismo peso visual. Las
-  transiciones nativas usan la duración de panel y se desactivan con movimiento
-  reducido. La [demo privada](/design-system/#cookie-consent) conserva una
+  [cookie-consent.css](src/styles/cookie-consent.css). El aviso inicial usa Cloud Inline. Aceptar
+  y rechazar comparten tamaño y contraste. En móvil, la biblioteca organiza los controles en columna. La entrada usa la duración de
+  panel y se desactiva con movimiento reducido. La [demo privada](/design-system/#cookie-consent) conserva una
   elección aislada del sitio público.
   El botón flotante aparece tras una elección válida. Reutiliza Button y Tooltip,
   con el ícono lineal Cookie de Lucide de 28 px dentro de un control de 48 px. Las fichas de servicios se expanden

@@ -1,4 +1,5 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
+import { scheduleConsentBanner } from './cookie-banner';
 import { setAnalyticsConsent } from './analytics-client';
 import {
   consentConfig,
@@ -40,10 +41,25 @@ function reconcilePreference() {
     location.reload();
 }
 
+const presentationDeadline = performance.now() + 3000;
+let preferencesOpen = false;
+let refreshBanner: (() => void) | undefined;
+
 await CookieConsent.run({
   ...consentConfig(),
-  onFirstConsent: applyConsent,
+  onFirstConsent: () => {
+    applyConsent();
+    refreshBanner?.();
+  },
   onChange: applyConsent,
+  onModalShow: ({ modalName }) => {
+    if (modalName === 'preferencesModal') preferencesOpen = true;
+  },
+  onModalHide: ({ modalName }) => {
+    if (modalName !== 'preferencesModal') return;
+    preferencesOpen = false;
+    refreshBanner?.();
+  },
 });
 
 applyConsent();
@@ -54,6 +70,17 @@ document.addEventListener('visibilitychange', () => {
 });
 channel?.addEventListener('message', reconcilePreference);
 if ('cookieStore' in window)
-  window.cookieStore.addEventListener('change', reconcilePreference);
+  window.cookieStore.addEventListener('change', () => {
+    // CookieConsent writes first and invokes its callbacks in the next frame.
+    // Reconcile after those callbacks have recorded any local decision.
+    requestAnimationFrame(() => setTimeout(reconcilePreference));
+  });
 
 enableConsentControls();
+
+if (!CookieConsent.validConsent()) {
+  refreshBanner = scheduleConsentBanner(
+    presentationDeadline,
+    () => preferencesOpen,
+  );
+}

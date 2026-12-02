@@ -128,3 +128,20 @@ Builds estáticos servidos localmente en Chromium, sin emulación de red. Median
 | Comunidad, 1440 px | 80 → 84 | 0 → 0,0011 | 14 → 12 | 223 → 262 | 10 → 17 | 0 → 0 | 2 → 1 |
 
 En `dist/_astro/`, el JS externo pasó de **15.247 a 37.868 B** (**6.604 → 17.053 B gzip**); CSS, de **127.330 a 127.603 B** (**26.635 → 26.801 B gzip**). Son sumas de archivos únicos y excluyen scripts inline. En las pasadas se solicitaron aproximadamente **21,5 KB** externos en Inicio y **20,2 KB** en Comunidad tras la migración, frente a 0 KB externos en esas páginas de la base (que usaban JS inline). El dibujo de tarjetas carga bajo demanda y el módulo de la galería solo existe en desarrollo. El coste de JS y de hilo principal subió; los valores de LCP y respuesta son mediciones de laboratorio y no establecen una mejora de campo.
+
+
+### Presentación del aviso de cookies
+
+El gestor carga y aplica una decisión guardada por su cuenta. Para una
+primera visita, el aviso escucha el evento `motion:opening-settled` de la
+apertura inicial de la página. El coordinador emite el evento al terminar o
+asentar esa escena, con independencia del resto del movimiento. El aviso
+tiene un respaldo de tres segundos desde el inicio del gestor. Si la
+apertura sigue activa, espera su señal o hasta un máximo de diez segundos. Con movimiento
+reducido, sin apertura visible o si la escena ya terminó, aparece al quedar
+listo el gestor. Si se abrieron las preferencias antes, espera a que el
+diálogo se cierre y vuelve a comprobar si ya hay una decisión.
+
+Solo el aviso inicial entra con opacidad y desplazamiento corto, usando
+`--duration-sheet` y `--motion-ease-standard`. El catálogo permite activar
+esa entrada con «Mostrar banner».

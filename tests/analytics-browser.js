@@ -1,4 +1,4 @@
-/* global window, document, Event, localStorage, sessionStorage */
+/* global window, document, Event, localStorage, sessionStorage, performance */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Evaluated by playwright-cli run-code.
 async function verifyAnalytics(page) {
   const origin = 'https://aiplaygrounds.org';
@@ -81,7 +81,7 @@ async function verifyAnalytics(page) {
   const accept = (surface) =>
     surface.getByRole('button', { name: 'Aceptar todo' });
   const reject = (surface) =>
-    surface.getByRole('button', { name: 'Rechazar opcionales' });
+    surface.getByRole('button', { name: 'Rechazar todo' });
   const ready = () => footerControl.waitFor();
   const ga = () =>
     page.evaluate(
@@ -101,7 +101,12 @@ async function verifyAnalytics(page) {
         element.click();
       });
 
+  let navigations = 0;
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) navigations++;
+  });
   await page.goto(origin);
+  const originalDocument = await page.evaluate(() => performance.timeOrigin);
   await banner.getByRole('button', { name: 'Aceptar todo' }).waitFor();
   check(!(await launcher.isVisible()), 'Launcher hidden before a decision');
   await tap('[data-cta="home_community"]');
@@ -117,8 +122,20 @@ async function verifyAnalytics(page) {
     before.every((count) => count === 0) && !(await context.cookies()).length,
     'No pre-consent storage',
   );
+  await page.evaluate(() => window.scrollTo(0, 300));
+  const initialScroll = await page.evaluate(() => window.scrollY);
   await reject(banner).click();
   await launcher.waitFor();
+  await page.waitForTimeout(350);
+  check(
+    navigations === 1 &&
+      (await page.evaluate(() => performance.timeOrigin)) === originalDocument,
+    'First rejection keeps the same document',
+  );
+  check(
+    (await page.evaluate(() => window.scrollY)) === initialScroll,
+    'First rejection preserves scroll',
+  );
   await launcher.focus();
   await page.keyboard.press('Enter');
   await modal.getByRole('button', { name: 'Guardar preferencias' }).waitFor();
@@ -134,6 +151,14 @@ async function verifyAnalytics(page) {
   check(
     await launcher.evaluate((control) => document.activeElement === control),
     'Focus returns to floating launcher',
+  );
+  await launcher.click();
+  await modal.getByRole('button', { name: 'Guardar preferencias' }).click();
+  await page.waitForTimeout(350);
+  check(
+    navigations === 1 &&
+      (await page.evaluate(() => performance.timeOrigin)) === originalDocument,
+    'Opening, closing and saving unchanged preferences keep the same document',
   );
   await page.reload();
   await ready();
@@ -160,8 +185,22 @@ async function verifyAnalytics(page) {
     'Focus returns to footer',
   );
   await footerControl.click();
+  const documentBeforeAccept = await page.evaluate(
+    () => performance.timeOrigin,
+  );
+  const scrollBeforeAccept = await page.evaluate(() => window.scrollY);
   await accept(modal).click();
   await launcher.waitFor();
+  await page.waitForTimeout(350);
+  check(
+    (await page.evaluate(() => performance.timeOrigin)) ===
+      documentBeforeAccept,
+    'Granting consent after rejection keeps the same document',
+  );
+  check(
+    (await page.evaluate(() => window.scrollY)) === scrollBeforeAccept,
+    'Granting consent preserves scroll',
+  );
   await page.waitForFunction(() => window.initialClarity && window.mockBeacon);
   check(trackers.length === 3, 'All three providers start exactly once');
   check(
@@ -335,5 +374,25 @@ async function verifyAnalytics(page) {
       'No visitor fields, tokens or destinations sent',
     );
   }
+  const firstAccept = await context.newPage();
+  await context.clearCookies();
+  let firstAcceptNavigations = 0;
+  firstAccept.on('framenavigated', (frame) => {
+    if (frame === firstAccept.mainFrame()) firstAcceptNavigations++;
+  });
+  await firstAccept.goto(origin);
+  const initialDocument = await firstAccept.evaluate(
+    () => performance.timeOrigin,
+  );
+  await accept(firstAccept.locator('#cc-main .cm')).click();
+  await firstAccept.waitForTimeout(350);
+  check(
+    firstAcceptNavigations === 1 &&
+      (await firstAccept.evaluate(() => performance.timeOrigin)) ===
+        initialDocument,
+    'First acceptance keeps the same document',
+  );
+  await firstAccept.close();
+  await context.clearCookies();
   return 'Mocked provider requests, consent, privacy, exclusions and forms passed';
 }
