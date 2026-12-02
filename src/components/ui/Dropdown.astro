@@ -28,6 +28,13 @@ const { label, align = 'start', class: className, ...rest } = Astro.props;
 </details>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-dropdown-panel {
+      transition-duration: var(--duration-card);
+      transition-timing-function: var(--motion-ease-panel);
+      animation-duration: var(--duration-card);
+    }
+  }
   .ui-dropdown-panel {
     z-index: var(--layer-overlay);
     min-inline-size: 10rem;

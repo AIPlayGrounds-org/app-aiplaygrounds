@@ -28,7 +28,7 @@ export function staggeredLift(
           offset,
           transform: `translateY(${peak * intensity}px) scale(1)`,
           opacity: 1,
-          easing: 'ease-out',
+          easing: run.tokens.value('--motion-ease-standard'),
         },
         { offset: 1, transform: 'translateY(0) scale(1)', opacity: 1 },
       ],
@@ -44,8 +44,9 @@ export function catalogLift(root: HTMLElement, options?: SequenceOptions) {
 
 export function iconAssembly(root: HTMLElement, options: SequenceOptions = {}) {
   return nativeSequence(root, 'icon', options, (run) => {
-    const phase = (ms: number) =>
-      ms / run.tokens.ms('--duration-icon-assembly');
+    const phase = (ms: number) => ms / 830;
+    const stagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-icon-part');
     const ease = options.ease || run.tokens.value('--editorial-ease-out');
     run.add(
       [root],
@@ -83,7 +84,7 @@ export function iconAssembly(root: HTMLElement, options: SequenceOptions = {}) {
           },
           { offset: 1, transform: 'translate(0,0) scale(1)', opacity: 1 },
         ],
-        phase(120 + index * (options.stagger ?? 65)),
+        phase(120 + index * stagger),
         phase(410),
       );
     });
@@ -92,6 +93,8 @@ export function iconAssembly(root: HTMLElement, options: SequenceOptions = {}) {
 
 export function iconHover(root: HTMLElement, options: SequenceOptions = {}) {
   return nativeSequence(root, 'icon-hover', options, (run) => {
+    const stagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-icon-hover-part');
     const ease = options.ease || run.tokens.value('--editorial-ease-out');
     run.all<SVGElement>('[data-icon-part]').forEach((part, index) => {
       const x = index % 2 === 0 ? -1.5 : 1.5;
@@ -105,7 +108,7 @@ export function iconHover(root: HTMLElement, options: SequenceOptions = {}) {
         ],
         0,
         1,
-        () => index * (options.stagger ?? 28),
+        () => index * stagger,
       );
     });
   });

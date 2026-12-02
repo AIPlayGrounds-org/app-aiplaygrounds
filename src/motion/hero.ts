@@ -6,7 +6,10 @@ export function landscapeAssembly(
   options: SequenceOptions = {},
 ) {
   return nativeSequence(root, 'geo', options, (run) => {
-    const total = run.tokens.ms('--duration-geo');
+    // Scene coordinates and phase markers are calibrated against the approved 1520 ms sequence.
+    const phase = (ms: number) => ms / 1520;
+    const stagger =
+      options.stagger ?? run.tokens.ms('--motion-stagger-geo-layer');
     const ease = options.ease || run.tokens.value('--motion-ease-geo');
     const travel = (
       target: SVGGElement,
@@ -20,22 +23,22 @@ export function landscapeAssembly(
           { transform: `translate(${x}px, ${y}px)`, easing: ease },
           { transform: 'translate(0px, 0px)' },
         ],
-        delay / total,
-        900 / total,
+        phase(delay),
+        phase(900),
       );
     };
     const fade = (target: SVGGElement, delay: number) =>
       run.keyframes(
         [target],
         [{ opacity: 0 }, { opacity: 1 }],
-        delay / total,
-        225 / total,
+        phase(delay),
+        phase(225),
       );
     run.all<SVGGElement>('[data-geo-layer]').forEach((layer) => {
       const index = Number(layer.dataset.geoLayer);
       const x = (index % 2 === 0 ? 54 : -36) * run.intensity;
       const y = (34 + index * 7) * run.intensity;
-      const delay = index * (options.stagger ?? 155);
+      const delay = index * stagger;
       // CSS transforms of an SVG group use the group's local user coordinates.
       // The Bézier's linear x axis makes its y exactly 1 - (1 - t)^3.
       travel(layer, x, y, delay);

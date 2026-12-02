@@ -4,6 +4,10 @@
 
 Fuente técnica: [technical-architecture.md](technical-architecture.md). Contrato editorial: [Content Handoff](content-handoff.md) + E1/E2 allí enlazados. A1 autoriza desarrollo local; P02 no autoriza despliegues ni infraestructura remota.
 
+## Seguimiento posterior · Etapa 11.0
+
+La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones. La etapa 11.1 permanece pendiente.
+
 ## 1. Gobierno, alcance y secuencia
 
 Se proponen **ocho etapas totales, incluida esta arquitectura, y catorce prompts principales P01–P14**. No existía un desglose técnico previo versionado: esta distribución es propuesta ejecutable, no un calendario aprobado o una estimación de días. Las iteraciones de corrección viven en el mismo prompt/etapa, no agregan prompts principales ni nuevas aprobaciones.

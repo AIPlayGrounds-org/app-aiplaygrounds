@@ -232,7 +232,7 @@ import { verticals } from '../data/verticals';
 <style>
   :global(body.home :is(a, summary):focus) {
     outline: var(--stroke-focus) solid var(--focus-ring);
-    outline-offset: 4px;
+    outline-offset: var(--focus-offset);
   }
   @media (forced-colors: active) {
     :global(body.home :is(a, summary):focus) {

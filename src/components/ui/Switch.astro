@@ -18,3 +18,20 @@ const { size = 'md', class: className, ...rest } = Astro.props;
   role="switch"
   class:list={['ds-toggle ds-toggle-primary', sizes[size], className]}
 />
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-toggle {
+      transition:
+        color var(--duration-control-settle) var(--motion-ease-disclosure),
+        grid-template-columns var(--duration-card) var(--motion-ease-disclosure);
+    }
+    .ds-toggle::before {
+      transition:
+        background-color var(--duration-control-quick)
+          var(--motion-ease-disclosure),
+        translate var(--duration-card) var(--motion-ease-disclosure),
+        inset-inline-start var(--duration-card) var(--motion-ease-disclosure);
+    }
+  }
+</style>

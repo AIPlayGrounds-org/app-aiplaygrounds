@@ -126,7 +126,8 @@ export function initiativeSignal(
         return;
       }
       const { all, at, reveal, prepare, timeline, tokens, disposal } = run;
-      const phase = (ms: number) => ms / tokens.ms('--duration-signal-build');
+      // Art cues are authored in milliseconds on a 1780 ms reference timeline.
+      const phase = (ms: number) => ms / 1780;
       const time = (ms: number) => at(phase(ms));
       const linear = tokens.value('--motion-ease-draw');
       const fillEase = run.ease('--motion-ease-construct-fill');

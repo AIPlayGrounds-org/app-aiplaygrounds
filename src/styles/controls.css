@@ -25,16 +25,12 @@
       border-color var(--duration-control) var(--motion-ease-standard),
       background-color var(--duration-control) var(--motion-ease-standard);
   }
-  select:is([data-field='editorial'], [data-field='inline'])::-picker(select) {
-    appearance: auto;
-  }
   select[data-field='editorial'] {
-    appearance: auto;
     display: block;
   }
   @media (max-width: 22rem) {
     select[data-field='editorial'] {
-      padding-inline: var(--space-related);
+      padding-inline-start: var(--space-related);
       font-size: var(--type-control);
     }
   }

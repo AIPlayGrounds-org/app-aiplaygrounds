@@ -28,7 +28,8 @@ export const approvedMotion = [
     title: 'Deep Staggered Lift',
     name: 'Entrada · verticales y alianzas',
     api: 'WAAPI · offsets 0 / .80 / 1, reloj lineal',
-    tokens: '--duration-deep-lift, --motion-stagger-deep, --editorial-ease-out',
+    tokens:
+      '--duration-deep-lift, --motion-stagger-deep, --editorial-ease-out, --motion-ease-standard',
     use: 'Inicio y Empresas. Cada tarjeta completa sube de 140 px a −4 px y se asienta en 0. 950 ms por elemento, con 120 ms entre entradas simultáneas.',
     note: 'Una entrada por viewport; las cuatro verticales y las dos colaboraciones usan SVG Geo Editorial estáticos con el zoom de hover del medio.',
     code: '<div data-scene-group>\n  {verticals.map((vertical) => <VerticalCard {...vertical} />)}\n</div>',
@@ -111,7 +112,7 @@ export const approvedMotion = [
     name: 'Formación · capacidades y formatos',
     api: 'WAAPI · partes SVG, centro local y fotogramas con offset',
     tokens:
-      '--duration-icon-assembly, --motion-stagger-deep, --editorial-ease-out',
+      '--duration-icon-assembly, --motion-stagger-deep, --motion-stagger-icon-part, --editorial-ease-out',
     use: 'La tarjeta entra en 520 ms. Las partes del icono comienzan a 120 ms, escalonadas 65 ms, y el texto entra a 330 ms. Stagger de tarjetas: 120 ms.',
     note: 'Una entrada por viewport. Las seis geometrías se conservan; el hover usa una microinteracción independiente.',
     code: '<InformationalCard {title} {description}><AcademyMotif slot="icon" name={icon} /></InformationalCard>',
@@ -122,7 +123,8 @@ export const approvedMotion = [
     title: 'Icon Assembly · hover',
     name: 'Formación · partes del icono',
     api: 'WAAPI · traslación local en tres fotogramas',
-    tokens: '--duration-icon-hover, --editorial-ease-out',
+    tokens:
+      '--duration-icon-hover, --motion-stagger-icon-hover-part, --editorial-ease-out',
     use: '530 ms por parte, stagger interno de 28 ms; pasa el puntero sobre cada card o usa los controles.',
     note: 'Sin repetir la entrada ni reconstruir el SVG.',
     code: 'const play = await patterns["icon-hover"]();\nplay(card);',
@@ -146,7 +148,7 @@ export const approvedMotion = [
     name: 'Comunidad · encuentro destacado',
     api: 'WAAPI · máscara horizontal, imagen y cinco partes editoriales',
     tokens:
-      '--duration-horizontal-sweep, --motion-ease-sweep, --motion-ease-media-hover',
+      '--duration-horizontal-sweep, --motion-ease-sweep, --motion-stagger-sweep-part, --motion-ease-media-hover',
     use: 'Recorte de 1150 ms, portada de 1250 ms y contenido desde 380 ms con 85 ms entre partes. Total de hasta 1410 ms.',
     note: 'El zoom hover trabaja en la imagen; la entrada mueve su marco. El foco asienta la escena.',
     code: '<CommunityEvent event={featured} featured />',
@@ -170,7 +172,7 @@ export const approvedMotion = [
     name: 'AI Labs e Investigación · cuadrícula y listado',
     api: 'WAAPI · variante de Deep Staggered Lift',
     tokens:
-      '--duration-catalog-lift, --motion-stagger-catalog, --editorial-ease-out',
+      '--duration-catalog-lift, --motion-stagger-catalog, --editorial-ease-out, --motion-ease-standard',
     use: '720 ms por tarjeta, 100 ms entre entradas simultáneas. Desplazamiento inicial de 60 px y asentamiento desde −2 px al 82%.',
     note: 'Una vez por navegación. Buscar, ordenar y alternar vistas no reinicia la entrada.',
     code: '<DirectoryResult {index}><ProductCard {product} /></DirectoryResult>',
@@ -193,7 +195,8 @@ export const approvedMotion = [
     title: 'Rising Horizon',
     name: 'Footer · paisaje, identidad y navegación',
     api: 'WAAPI · máscara ascendente de la imagen panorámica',
-    tokens: '--duration-rising-horizon, --editorial-ease-out',
+    tokens:
+      '--duration-rising-horizon, --motion-stagger-editorial, --motion-stagger-horizon-nav, --editorial-ease-out',
     use: 'Paisaje de 1450 ms. Identidad desde 250 ms con escalones de 110 ms; navegación desde 450 ms con escalones de 100 ms.',
     note: 'Conserva la imagen original en una sola superficie; la escena no tiene loops.',
     code: '<SiteFooter />',
@@ -204,7 +207,7 @@ export const approvedMotion = [
     title: 'Landscape Assembly',
     name: 'Geo Editorial · paisajes compactos y suscripción',
     api: 'WAAPI · grupos SVG, desplazamiento cúbico y opacidad lineal',
-    tokens: '--duration-geo, --motion-ease-geo',
+    tokens: '--duration-geo, --motion-stagger-geo-layer, --motion-ease-geo',
     use: 'Planos de 900 ms, stagger de 155 ms; la nieve inicia a 160 ms. Duración total de 1365 o 1520 ms según el paisaje.',
     note: 'La opacidad se completa en los primeros 225 ms de cada plano. En la suscripción, el valle usa las mismas pistas que el hero de Comunidad y entra al alcanzar la sección.',
     code: '<CompactHero {id} {title} {description} variant="exploration" />',

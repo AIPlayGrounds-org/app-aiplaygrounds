@@ -22,6 +22,7 @@ export default async function reviewDesignSystem(
         '/investigacion/',
         '/equipo/',
         '/comunidad/',
+        '/privacidad/',
         ...(gallery ? ['/design-system/'] : []),
       ]) {
         const response = await page.goto(`${origin}${path}`, {
@@ -33,12 +34,91 @@ export default async function reviewDesignSystem(
           () => document.documentElement.scrollWidth > window.innerWidth,
         );
         assert(!overflow, `${path}: overflow horizontal a ${width}px`);
+        if (path === '/privacidad/') {
+          const heading = await page.locator('main h1').boundingBox();
+          const header = await page.getByRole('banner').boundingBox();
+          assert(
+            heading.y >= header.y + header.height,
+            'El header no tapa el H1 de privacidad',
+          );
+        }
         assert(
           (await page.locator('[data-entering]').count()) === 0,
           'Movimiento reducido',
         );
       }
     }
+
+    const inspectSelect = (locator) =>
+      locator.evaluate((select) => {
+        const indicator = select.nextElementSibling;
+        const field = select.getBoundingClientRect();
+        const icon = indicator?.getBoundingClientRect();
+        const selectStyle = getComputedStyle(select);
+        if (
+          !indicator?.matches('svg[aria-hidden="true"].size-icon-chevron') ||
+          selectStyle.backgroundImage !== 'none' ||
+          selectStyle.appearance === 'auto' ||
+          !icon ||
+          icon.right > field.right ||
+          icon.left < field.left ||
+          getComputedStyle(indicator).pointerEvents !== 'none'
+        )
+          throw new Error(
+            `Indicador compartido incorrecto: ${select.id || select.name}`,
+          );
+        return [selectStyle.appearance, icon.width, icon.height];
+      });
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${origin}/empresas/`);
+      const contact = page.getByRole('combobox', { name: /Tipo de consulta/ });
+      const editorial = await inspectSelect(contact);
+      if (!contactEnabled) {
+        await contact.press('ArrowDown');
+        assert(
+          (await contact.inputValue()) === 'institutional',
+          'Seleccionar consulta con teclado',
+        );
+      }
+      for (const [path, selector] of [
+        ['/ai-labs/', '[data-sort]'],
+        ['/investigacion/', '[data-sort]'],
+        ['/comunidad/', 'select[name="year"]'],
+        ['/comunidad/', 'select[name="modality"]'],
+      ]) {
+        if (!page.url().endsWith(path)) await page.goto(origin + path);
+        const result = await inspectSelect(page.locator(selector));
+        assert(
+          result[1] === editorial[1] && result[2] === editorial[2],
+          `${path}: escala del indicador`,
+        );
+      }
+      if (gallery) {
+        await page.goto(`${origin}/design-system/`);
+        const update = page
+          .locator('#select form')
+          .getByRole('button', { name: 'Actualizar ejemplo' });
+        await page.selectOption('#select-appearance', 'editorial');
+        await update.click();
+        const example = page.locator('#select .preview-frame #example-Select');
+        assert(
+          JSON.stringify(await inspectSelect(example)) ===
+            JSON.stringify(editorial),
+          'Equivalencia de Select editorial en catálogo',
+        );
+        await page.selectOption('#select-state', 'disabled');
+        await update.click();
+        assert(await example.isDisabled(), 'Estado deshabilitado de Select');
+        await page.selectOption('#select-state', 'invalid');
+        await update.click();
+        assert(
+          (await example.getAttribute('aria-invalid')) === 'true',
+          'Estado inválido de Select',
+        );
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 950 });
 
     await page.goto(`${origin}/ai-labs/`);
     await page.locator('[data-directory][data-ready]').waitFor();

@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'div'> {
@@ -20,8 +21,8 @@ const current = items.some(({ key }) => key === active)
     aria-label={label}
   >
     {items.map((item) => (
-      <button
-        type="button"
+      <Button
+        variant="plain"
         id={`${id}-${item.key}-tab`}
         role="tab"
         class="ds-tab"
@@ -29,7 +30,7 @@ const current = items.some(({ key }) => key === active)
         tabindex={item.key === current ? 0 : -1}
       >
         {item.label}
-      </button>
+      </Button>
     ))}
   </div>
   {items.map((item) => (
@@ -94,9 +95,19 @@ const current = items.some(({ key }) => key === active)
     overflow-x: auto;
     padding: var(--space-inline);
   }
-  .ui-tablist button {
+  .ui-tablist :global(.ds-tab) {
+    min-block-size: calc(var(--space-unit) * 10);
+    padding-inline: var(--space-control);
+    border-radius: var(--radius-small);
+    font-size: var(--type-label);
     flex: none;
     border-block-end: var(--stroke-focus) solid transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-tablist :global(.ds-tab)::before {
+      transition-duration: var(--duration-card);
+      transition-timing-function: var(--motion-ease-disclosure);
+    }
   }
   .ui-tablist [aria-selected='true'] {
     color: var(--foreground);

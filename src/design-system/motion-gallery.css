@@ -77,16 +77,14 @@
 [data-svg-mode] > svg {
   max-height: 15rem;
 }
-.motion-controls input:not([type='checkbox']),
-.motion-controls select {
+/* Keep independent control widths on the experimental Motion panel. */
+.motion-controls :is(input:not([type='checkbox']), [data-select]) {
   display: block;
   width: 8rem;
   max-width: 100%;
-  min-height: 2.25rem;
-  border: var(--stroke-default) solid var(--input);
-  border-radius: var(--radius-small);
-  padding-inline: var(--space-related);
-  background: var(--background);
+}
+.motion-controls input:not([type='checkbox']) {
+  min-height: var(--button-height-sm);
 }
 .motion-actions {
   display: flex;

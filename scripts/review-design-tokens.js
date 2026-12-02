@@ -28,7 +28,7 @@ export default async function reviewDesignTokens(page, origin) {
     const change = await page.addStyleTag({
       content: `
       :root, [data-theme='light'] {
-        --primary: rgb(22 44 66);
+        --brand-black: rgb(22 44 66);
         --radius-small: 13px;
         --button-icon-gap: 21px;
         --duration-control: 333ms;
@@ -50,7 +50,7 @@ export default async function reviewDesignTokens(page, origin) {
     {
       site: '/',
       targets: [
-        ['#I3 [data-slot="card"]', 'backgroundColor', 'rgb(224, 222, 212)'],
+        ['#I3 [data-slot="card"]', 'borderRadius', '17px'],
         ['#I2 h2', 'fontSize', '31px'],
         ['#I2 .text-link svg', 'width', '23px'],
       ],
@@ -132,6 +132,7 @@ export default async function reviewDesignTokens(page, origin) {
         --icon-chevron: 23px;
         --radius-small: 13px;
         --radius-large: 19px;
+        --editorial-radius: 17px;
         --stroke-default: 3px;
         --shadow-overlay: 0 2px 5px rgb(20 30 40);
         --shadow-popover: 0 2px 5px rgb(20 30 40);
@@ -157,6 +158,50 @@ export default async function reviewDesignTokens(page, origin) {
       throw new Error(`${site}: los valores originales no se restauraron.`);
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const atomMotion = [
+    [
+      '#checkbox input[name="tracking-md"]',
+      null,
+      'transitionDuration',
+      '0.731s, 0.731s',
+    ],
+    [
+      '#switch input[name="reminders-md"]',
+      '::before',
+      'transitionDuration',
+      '0.1s, 0.731s, 0.731s',
+    ],
+    ['#radio input[value="virtual"]', null, 'animationDuration', '0.731s'],
+    ['#skeleton .skeleton-title', null, 'animationDuration', '2.13s'],
+    ['#accordion details', null, 'transitionDuration', '0.731s'],
+    [
+      '#example-dialog .ui-dialog-box',
+      null,
+      'transitionDuration',
+      '0.3s, 0.3s, 0.731s, 0.3s',
+    ],
+  ];
+  const motionOverride = await page.addStyleTag({
+    content: ':root { --duration-card: 731ms; --duration-skeleton: 2130ms; }',
+  });
+  try {
+    for (const [selector, pseudo, property, expected] of atomMotion) {
+      const actual = await page
+        .locator(selector)
+        .first()
+        .evaluate(
+          (element, { pseudo, property }) =>
+            getComputedStyle(element, pseudo)[property],
+          { pseudo, property },
+        );
+      if (actual !== expected)
+        throw new Error(
+          `${selector}: ${property} calculado ${actual}; se esperaba ${expected}.`,
+        );
+    }
+  } finally {
+    await motionOverride.evaluate((style) => style.remove());
+  }
   const stage = page.locator('#motion-entrance-exit [data-motion-stage]');
   await stage.evaluate((element) => {
     element.style.setProperty('--duration-entrance', '999ms');
@@ -323,5 +368,54 @@ export default async function reviewDesignTokens(page, origin) {
     },
     { tokens: '/src/motion/tokens.ts', patterns: '/src/motion/patterns.ts' },
   );
+  for (const [name, token, track] of [
+    ['kinetic', '--duration-hero', '[data-scene-copy]'],
+    ['icon', '--duration-icon-assembly', '[data-icon-part]'],
+    ['convergence', '--duration-convergence', '[data-scene-row]'],
+    ['signal', '--duration-signal-build', null],
+    ['cinematic', '--duration-cinematic', '[data-scene-art]'],
+    ['sweep', '--duration-horizontal-sweep', '[data-sweep-part]'],
+    ['editorial', '--duration-editorial-stagger', '[data-scene-divider]'],
+    ['portrait', '--duration-portrait', '[data-portrait-mask]'],
+    ['horizon', '--duration-rising-horizon', '[data-scene-art]'],
+    ['geo', '--duration-geo', '[data-geo-layer]'],
+  ]) {
+    await page.locator(`#motion-${name} [data-motion-stage]`).evaluate(
+      async (stage, { name, token, track }) => {
+        const modulePath = '/src/motion/patterns.ts';
+        const { patterns } = await import(modulePath);
+        const animate = await patterns[name]();
+        const target = stage.querySelector(`[data-scene="${name}"]`);
+        const timings = () => {
+          const playback = animate(target, { manual: true, stagger: 0 });
+          try {
+            playback.pause();
+            return track
+              ? Number(
+                  target
+                    .querySelector(track)
+                    .getAnimations()[0]
+                    .effect.getTiming().duration,
+                )
+              : playback.duration;
+          } finally {
+            playback.revert();
+          }
+        };
+        const baseline = timings();
+        const configured = parseFloat(
+          getComputedStyle(target).getPropertyValue(token),
+        );
+        try {
+          stage.style.setProperty(token, `${configured * 2}ms`);
+          if (Math.abs(timings() - baseline * 2) > 1)
+            throw new Error(`${name} no escaló con ${token}`);
+        } finally {
+          stage.style.removeProperty(token);
+        }
+      },
+      { name, token, track },
+    );
+  }
   return 'Conexión verificada: átomos, dominio y Motion System, incluidos duración y carretes de Rolling Digits.';
 }

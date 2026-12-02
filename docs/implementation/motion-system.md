@@ -42,9 +42,13 @@ No había bucles de `requestAnimationFrame` propios ni animación pública ligad
 
 `--motion-delay-entry-load-max` (90 ms), `--motion-delay-scene-preflight` (220 ms) y `--motion-delay-opening-max` (900 ms) son presupuestos de arranque, no duraciones de la animación. La apertura se prepara durante el análisis del documento, antes de que el navegador reciba el contenido del hero; si falla la carga, vence el plazo o llega el foco, se libera al estado final. Desde el mismo punto se preparan las escenas de segunda etapa que alcancen el primer viewport antes de que arranque el observador compartido.
 
+Las fases calibradas de Kinetic Typography, Rolling Digits, Icon Assembly, Compositional Convergence, Progressive Construction, Landscape Assembly y las secuencias editoriales usan una referencia fija para convertir sus pistas en fracciones. Cambiar el token de duración vigente escala las pistas. Los offsets de escalonado que se aplican en milisegundos conservan su propio token.
+
 Usa CSS para estados simples, WAAPI para pistas independientes de transformación/opacidad y máscaras geométricas verificadas, y el timeline de Anime.js para rutas SVG y fases acopladas al trazo. `scene.ts` comparte opciones, tokens, tiempos y limpieza. `native-sequence.ts` interpola los fotogramas con el reloj del navegador, conserva los controles de depuración y no sondea progreso en producción. Haz visible el contenido sin JS y mide trazas en móvil antes de promover una propiedad o precargar un módulo. Los tokens admiten números unitarios, longitudes CSS y duraciones explícitas en `ms`/`s`; una entrada inválida se diagnostica en desarrollo y hace revertir esa escena. El delay editorial opcional reutiliza `--duration-instant` en CSS.
 
 Consulta la [comparación de rendimiento y fidelidad visual](motion-performance-optimization.md) para reproducir las rondas y las trazas.
+
+Los átomos traducen las curvas y los tiempos interactivos de daisyUI desde los tokens. `--motion-ease-control` conserva la curva del botón, `--motion-ease-panel` la de paneles, y `--duration-control-quick` (100 ms) y `--duration-control-settle` (300 ms) son los extremos para controles binarios y diálogos. `--motion-delay-disclosure-padding` (20 ms) y `--motion-delay-dialog-opacity` (50 ms) conservan el desfase de las pistas. Skeleton usa `--duration-skeleton` (1800 ms) y `--motion-ease-skeleton`, y queda estático en movimiento reducido. Las formas y fotogramas propios de los átomos siguen viniendo de daisyUI.
 
 Los controles usan `--duration-feedback` para cambios discretos, `--duration-disclosure` para desplegar regiones, `--duration-sheet` para paneles y `--motion-ease-disclosure` para su interpolación. Las imágenes de tarjetas comparten `--duration-media`, `--duration-media-immersive`, `--motion-media-zoom` y `--motion-media-zoom-subtle`; las flechas leen `--motion-arrow-x` y `--motion-arrow-y`. Los respiros editoriales usan `--motion-stagger-editorial`, `--motion-delay-editorial-early` y `--motion-delay-editorial-sibling`. Los grupos usan `--motion-stagger-group` (55 ms) con un tope `--motion-delay-group-max` (140 ms); los modos de lectura usan `--duration-reading` (360 ms).
 
@@ -71,13 +75,13 @@ El H1 de los heroes inmersivos es visible en el HTML estático. Cuando la apertu
 | Catalog Lift | `--duration-catalog-lift` 720 ms | Directorios; `--motion-stagger-catalog` (100 ms), compartido con Editorial Stagger y retratos horizontales. |
 | Progressive Construction | `--duration-signal-build` hasta 1780 ms | `InitiativeGrid` en Inicio y Empresas. Trazo lineal y relleno con `--motion-ease-construct-fill`. |
 | Active Trace | `--duration-active-trace` 980 ms | Las mismas rutas, por puntero fino o `:focus-visible`. |
-| Icon Assembly | `--duration-icon-assembly` 830 ms, hasta 1050 ms según el número de piezas | `--duration-icon-hover` (530 ms por pieza). |
+| Icon Assembly | `--duration-icon-assembly` 830 ms, hasta 1050 ms según el número de piezas | `--motion-stagger-icon-part` (65 ms), `--duration-icon-hover` (530 ms por pieza) y `--motion-stagger-icon-hover-part` (28 ms). |
 | Cinematic Reveal | `--duration-cinematic` 1500 ms | `--motion-stagger-cinematic` (160 ms); `--motion-radius-reveal` (9 px), compartido con Horizontal Sweep. |
-| Horizontal Sweep | `--duration-horizontal-sweep` hasta 1410 ms | Evento destacado. `--motion-ease-sweep` para la máscara. |
+| Horizontal Sweep | `--duration-horizontal-sweep` hasta 1410 ms | Evento destacado. `--motion-ease-sweep` para la máscara y `--motion-stagger-sweep-part` (85 ms) para los metadatos. |
 | Editorial Stagger | `--duration-editorial-stagger` 560 ms | Filas de Comunidad. |
 | Portrait Reveal | `--duration-portrait` hasta 1170 ms | Dirección: `--motion-stagger-portrait` (130 ms). Horizontal: 870 ms por ficha. |
-| Rising Horizon | `--duration-rising-horizon` 1450 ms | Footer compartido: imagen, identidad y columnas. |
-| Landscape Assembly | `--duration-geo` hasta 1520 ms | Cuatro paisajes; `--motion-ease-geo` interpola el desplazamiento, la opacidad tiene su propio reloj. |
+| Rising Horizon | `--duration-rising-horizon` 1450 ms | Footer compartido: imagen, identidad y columnas. Lee `--motion-stagger-editorial` (110 ms) para identidad y `--motion-stagger-horizon-nav` (100 ms) para navegación. |
+| Landscape Assembly | `--duration-geo` hasta 1520 ms | Cuatro paisajes. `--motion-ease-geo` interpola el desplazamiento y `--motion-stagger-geo-layer` (155 ms) escala la separación entre planos. |
 
 Los dos casquetes de Investigación conservan el mismo reloj de nieve: inicio a 160 ms, 900 ms de desplazamiento y 225 ms de opacidad lineal. Cada recorte viaja con la ladera correspondiente; una transformación inversa en su interior mantiene la trayectoria independiente del casquete. El SVG usa las siluetas de ambas montañas para definir los recortes.
 

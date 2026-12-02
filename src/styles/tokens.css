@@ -115,6 +115,14 @@
   --duration-entrance: 540ms;
   --duration-reading: 360ms;
   --duration-instant: 0ms;
+  --duration-control-quick: 100ms;
+  --duration-control-settle: 300ms;
+  --duration-skeleton: 1800ms;
+  --motion-delay-disclosure-padding: 20ms;
+  --motion-delay-dialog-opacity: 50ms;
+  --motion-ease-control: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-panel: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-skeleton: ease-in-out;
   --editorial-delay: var(--duration-instant);
   --duration-hero: 1250ms;
   --duration-metrics: 1400ms;
@@ -133,6 +141,9 @@
   --duration-portrait: 1170ms;
   --duration-rising-horizon: 1450ms;
   --duration-geo: 1520ms;
+  --motion-stagger-geo-layer: 155ms;
+  --motion-stagger-sweep-part: 85ms;
+  --motion-stagger-horizon-nav: 100ms;
   --motion-stagger-deep: 120ms;
   --motion-stagger-catalog: 100ms;
   --motion-stagger-cinematic: 160ms;
@@ -404,6 +415,8 @@
   --motion-delay-opening-max: 900ms;
   --motion-delay-scene-preflight: 220ms;
   --motion-stagger-draw: 120ms;
+  --motion-stagger-icon-part: 65ms;
+  --motion-stagger-icon-hover-part: 28ms;
   --motion-distance-rise: 18px;
   --motion-distance-card: 20px;
   --motion-distance-ink: 8px;
@@ -419,9 +432,11 @@
   --motion-spring-damping: 15;
 
   /* Componentes. */
+  --button-chip-height: calc(var(--space-unit) * 8);
   --button-height-xs: 1.75rem;
   --button-height-sm: 2.25rem;
-  --button-height-md: 2.75rem;
+  --control-target-height: 2.75rem;
+  --button-height-md: var(--control-target-height);
   --button-height-lg: 3rem;
   --button-height-xl: 3.5rem;
   --button-padding-xs: 0.65rem;

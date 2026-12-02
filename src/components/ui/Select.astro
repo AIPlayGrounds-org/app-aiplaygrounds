@@ -1,4 +1,5 @@
 ---
+import { ChevronDown } from '@lucide/astro';
 import type { HTMLAttributes } from 'astro/types';
 import {
   fieldAppearances,
@@ -15,18 +16,92 @@ const {
   appearance = fieldAppearances[0],
   density = fieldDensities[0],
   class: className,
+  multiple,
+  size,
   ...rest
 } = Astro.props;
+const single = !multiple && !(Number(size) > 1);
 ---
 
-<select
-  {...rest}
-  data-field={appearance}
-  class:list={[
-    'ds-select',
-    density === 'compact' ? 'ds-select-sm' : 'ds-select-md',
-    className,
-  ]}
->
-  <slot />
-</select>
+<span class="select-field" data-select={appearance}>
+  <select
+    {...rest}
+    {multiple}
+    {size}
+    data-field={appearance}
+    class:list={[
+      'ds-select',
+      density === 'compact' ? 'ds-select-sm' : 'ds-select-md',
+      className,
+    ]}
+  >
+    <slot />
+  </select>
+  {single && (
+    <ChevronDown
+      class="select-indicator size-icon-chevron"
+      aria-hidden="true"
+    />
+  )}
+</span>
+
+<style>
+  @layer utilities {
+    .select-field {
+      position: relative;
+      display: block;
+      min-inline-size: 0;
+    }
+    .select-field[data-select='default'] {
+      /* Match the unmodified daisyUI select width for standalone fields. */
+      max-inline-size: var(--select-max-inline-size, 20rem);
+    }
+    .select-field:has(> select[hidden]:not([hidden='until-found'])) {
+      display: none;
+    }
+    .select-field > select {
+      inline-size: 100%;
+    }
+    .select-field > select:has(+ .select-indicator) {
+      background-image: none;
+      padding-inline-end: calc(
+        var(--space-control) + var(--icon-chevron) +
+          var(--select-indicator-gap, var(--space-inline))
+      );
+    }
+    .select-field > select::picker-icon {
+      display: none;
+    }
+    .select-field:not([data-select='default'])
+      > select:has(+ .select-indicator) {
+      /* Keep the platform picker for editorial forms and inline ordering. */
+      appearance: none;
+    }
+    .select-field:not([data-select='default']) > select::picker(select) {
+      appearance: auto;
+    }
+    .select-indicator {
+      position: absolute;
+      inset-inline-end: var(--space-control);
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      color: var(--select-indicator-color, var(--foreground));
+      pointer-events: none;
+    }
+    select:disabled + .select-indicator {
+      opacity: var(--disabled-opacity);
+    }
+    select :global(option) {
+      transition-duration: var(--duration-control);
+      transition-timing-function: var(--motion-ease-standard);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .select-field[data-select='default'] > select:open + .select-indicator {
+        rotate: 180deg;
+      }
+      .select-field[data-select='default'] .select-indicator {
+        transition: rotate var(--duration-control) var(--editorial-ease-out);
+      }
+    }
+  }
+</style>

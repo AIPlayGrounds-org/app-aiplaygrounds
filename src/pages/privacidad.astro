@@ -176,6 +176,10 @@ import { privacySections } from '../data/privacy';
 <style>
   .privacy {
     padding-block: var(--space-section);
+    padding-block-start: max(
+      var(--space-section),
+      var(--site-header-height) + var(--space-stack)
+    );
   }
   .privacy-heading {
     max-width: var(--measure-reading);

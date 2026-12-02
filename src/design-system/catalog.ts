@@ -143,11 +143,13 @@ export const components: Record<string, Entry> = {
     },
   },
   Select: {
-    description: 'Selección nativa de opciones.',
+    description:
+      'Selección nativa de opciones con indicador Lucide compartido.',
     props: 'appearance, density; slot option/optgroup y atributos nativos.',
     accessibility:
       'Pon el nombre en Label, no en la primera opción. Permite recorrer las opciones con el teclado.',
-    usage: 'Usa inline cuando el contenedor controle el borde y el indicador.',
+    usage:
+      'Usa editorial para formularios e inline cuando el contenedor aporte la superficie. Las dos variantes conservan el menú del sistema operativo.',
     example:
       '<Select id="tema" name="topic"><option>Formación</option></Select>',
     controls: {

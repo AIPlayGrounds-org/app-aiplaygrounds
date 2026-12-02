@@ -16,6 +16,7 @@ import {
   researchDate,
   researchSection,
 } from '../../data/research';
+import Badge from '../../components/ui/Badge.astro';
 import InteriorLayout from '../../layouts/InteriorLayout.astro';
 import '../../styles/labs-detail.css';
 import '../../styles/research-detail.css';
@@ -76,7 +77,16 @@ const dates = [
       <div class="product-byline">
         <p>
           Por {researchAuthors(entry)}{' '}
-          {entry.demo && <small>Demostración</small>}
+          {entry.demo && (
+            <Badge
+              variant="surface"
+              appearance="outline"
+              size="sm"
+              class="detail-demo"
+            >
+              Demostración
+            </Badge>
+          )}
         </p>
       </div>
     </header>

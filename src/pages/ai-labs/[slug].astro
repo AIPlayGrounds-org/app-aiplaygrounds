@@ -23,6 +23,7 @@ import MetadataPanel from '../../components/directory/MetadataPanel.astro';
 import ShareEntry from '../../components/directory/ShareEntry.astro';
 import EditorialMotion from '../../components/site/EditorialMotion.astro';
 import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
 import InteriorLayout from '../../layouts/InteriorLayout.astro';
 import '../../styles/labs-detail.css';
 
@@ -104,7 +105,16 @@ const accessText = {
           <div class="product-byline">
             <p>
               Por {productAuthors(product)}
-              {product.demo && <small>Demostración</small>}
+              {product.demo && (
+                <Badge
+                  variant="surface"
+                  appearance="outline"
+                  size="sm"
+                  class="detail-demo"
+                >
+                  Demostración
+                </Badge>
+              )}
             </p>
           </div>
         </header>

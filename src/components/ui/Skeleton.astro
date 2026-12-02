@@ -12,9 +12,16 @@ const { class: className, ...rest } = Astro.props;
 ></div>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-skeleton {
+      animation-duration: var(--duration-skeleton);
+      animation-timing-function: var(--motion-ease-skeleton);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .ds-skeleton {
       animation: none;
+      transition: none;
     }
   }
 </style>

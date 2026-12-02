@@ -50,6 +50,10 @@ const { product, eager } = Astro.props;
 
 <style>
   .labs-card {
+    --cover-inner-radius: max(
+      0px,
+      var(--editorial-radius) - var(--stroke-default)
+    );
     display: flex;
     flex-direction: column;
     block-size: 100%;
@@ -60,8 +64,7 @@ const { product, eager } = Astro.props;
   }
   .card-cover {
     overflow: clip;
-    border-radius: calc(var(--editorial-radius) - 1px)
-      calc(var(--editorial-radius) - 1px) 0 0;
+    border-radius: var(--cover-inner-radius) var(--cover-inner-radius) 0 0;
   }
   .card-body {
     display: flex;
@@ -116,7 +119,7 @@ const { product, eager } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: var(--space-inline);
-    min-block-size: 44px;
+    min-block-size: var(--control-target-height);
     font-weight: var(--weight-medium);
     color: var(--foreground);
     white-space: nowrap;
@@ -128,12 +131,12 @@ const { product, eager } = Astro.props;
     }
     :global([data-view='list']) .card-cover {
       align-self: start;
-      border-radius: calc(var(--editorial-radius) - 1px) 0 0 0;
+      border-radius: var(--cover-inner-radius) 0 0 0;
     }
     :global(.related-products) .card-cover {
       position: relative;
       align-self: stretch;
-      border-end-start-radius: calc(var(--editorial-radius) - 1px);
+      border-end-start-radius: var(--cover-inner-radius);
     }
     :global(.related-products) .card-cover > :global(.product-cover) {
       position: absolute;

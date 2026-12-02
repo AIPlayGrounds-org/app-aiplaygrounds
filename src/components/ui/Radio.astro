@@ -19,3 +19,12 @@ const { size = 'md', native, class: className, ...rest } = Astro.props;
     className,
   ]}
 />
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-radio:is(:checked, [aria-checked='true']) {
+      animation-duration: var(--duration-card);
+      animation-timing-function: var(--motion-ease-standard);
+    }
+  }
+</style>
