@@ -83,10 +83,15 @@ deployment de producción. Ver [Access](access.md) y [variables](variables.md).
 
 ## Versiones
 
-Mantén `CHANGELOG.md`; elige MAJOR para incompatibilidades, MINOR para funciones
-y PATCH para correcciones. Tras validar el commit y deployment, crea un tag
-anotado (`git tag -a vX.Y.Z -m "vX.Y.Z"`), súbelo (`git push origin vX.Y.Z`)
-y publica `gh release create vX.Y.Z --notes-file <notas>`. Registra commit y
-versión de Cloudflare en las notas. Si procede una candidata, usa
-`v1.0.0-rc.1` y `--prerelease`; no declares `v1.0.0` mientras falten los
-requisitos legales y validación real de formularios.
+El flujo es rama de desarrollo → PR → checks → merge en `main` → deployment
+automático → release cuando corresponda. No todos los despliegues requieren un
+GitHub Release. Mantén `CHANGELOG.md` y usa SemVer: MAJOR para incompatibilidades,
+MINOR para funciones y PATCH para correcciones.
+
+Publica una versión estable tras comprobar la estabilidad técnica, los checks
+requeridos y el deployment del commit integrado. Crea un tag anotado sobre ese
+commit, súbelo y publica el GitHub Release; registra el commit y la versión de
+Cloudflare en las notas. Los asuntos legales los gestiona independientemente el
+administrador y no condicionan el release técnico. El administrador confirma que
+los formularios ya fueron validados y no exige nuevas pruebas para el release.
+Esta decisión no acredita cumplimiento legal.

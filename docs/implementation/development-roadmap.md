@@ -12,14 +12,17 @@ su fecha y el commit estable se registran en el [GitHub Release v1.0.0](https://
 la etapa 12 queda cerrada cuando ese release esté publicado tras verificar el
 despliegue y el respaldo asociado, o documentar una limitación de este último.
 
-Se mantienen los pendientes de Safari físico, lectores de pantalla y datos de
-campo de Core Web Vitals de la etapa 11. También quedan pendientes completar la
-identificación y domicilio del responsable en la política de privacidad y la
-validación real de extremo a extremo de los formularios en producción según la
-documentación operativa. La activación técnica autorizada no acredita por sí
-sola el cumplimiento legal. Los Core Web Vitals se revisarán cuando exista
-tráfico representativo. Las actualizaciones ordinarias de Dependabot continúan
-por el ciclo de mantenimiento.
+Las limitaciones de Safari físico, lectores de pantalla y datos de campo de Core
+Web Vitals se gestionan en mantenimiento; los datos de campo se revisarán cuando
+exista tráfico representativo. El administrador confirma la validación previa de
+los formularios y gestiona los asuntos legales independientemente del roadmap
+técnico; no son condiciones para el release. Las actualizaciones ordinarias de
+Dependabot continúan por el ciclo de mantenimiento.
+
+El flujo vigente es rama de desarrollo → PR → checks → merge en `main` →
+deployment automático → release cuando corresponda. La publicación estable
+requiere estabilidad técnica, checks aprobados y verificación del deployment.
+No todos los despliegues generan un release.
 
 ## Seguimiento posterior · Etapa 11
 
@@ -30,6 +33,10 @@ La etapa 11.0 de conformidad del Design System y Motion System se cierra con el 
 El [informe técnico final](final-technical-quality.md) reúne las correcciones, la comprobación en producción y las limitaciones de cobertura: Safari real, anuncios del lector de pantalla y datos de campo representativos. Después del lanzamiento se revisarán los Core Web Vitals de campo con las herramientas existentes cuando haya una muestra suficiente.
 
 ## 1. Gobierno, alcance y secuencia
+
+La planificación original de las secciones siguientes se conserva como historia;
+el flujo vigente y las decisiones de la etapa 12 anteriores prevalecen sobre
+sus gates, candidatos y condiciones de publicación propuestas.
 
 Se proponen **ocho etapas totales, incluida esta arquitectura, y catorce prompts principales P01–P14**. No existía un desglose técnico previo versionado: esta distribución es propuesta ejecutable, no un calendario aprobado o una estimación de días. Las iteraciones de corrección viven en el mismo prompt/etapa, no agregan prompts principales ni nuevas aprobaciones.
 

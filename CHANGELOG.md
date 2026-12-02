@@ -30,7 +30,5 @@ y versiones [SemVer](https://semver.org/lang/es/).
   WCAG 2.2 AA completa.
 - Los Core Web Vitals de campo se revisarán con las herramientas existentes
   cuando haya tráfico representativo.
-- La identificación completa y domicilio del responsable deben incorporarse a
-  la política de privacidad; el administrador autorizó la activación técnica de
-  los formularios con ese pendiente. La validación real de extremo a extremo en
-  el dominio de producción sigue pendiente según la documentación operativa.
+- El administrador gestiona los asuntos legales independientemente y confirma
+  que los formularios ya fueron validados. No se acredita cumplimiento legal.
