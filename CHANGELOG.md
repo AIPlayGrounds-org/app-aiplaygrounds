@@ -5,15 +5,30 @@ y versiones [SemVer](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [1.0.0] - 2026-12-02
+
 ### Añadido
-- Website Astro, Design System, formularios con integraciones y política de privacidad 1.0.
-- Guías iniciales de contribución y operación de deployment.
-- Sitemap público generado por Astro y anunciado en robots.txt; el catálogo se
-  compila en un subárbol privado con controles en el navegador.
 
-### Seguridad
-- Formularios deshabilitados por defecto; producción los habilita explícitamente.
-- Access con One-Time PIN y política restringida para previews; configuración
-  separada sin credenciales productivas y con formularios deshabilitados.
+- Primera versión estable del website institucional con contenido versionado,
+  diseño responsive y secciones de AI Labs e Investigación, AI Academy,
+  comunidad y eventos.
+- Design System y Motion System reutilizables, con catálogo interno protegido.
+- Formularios institucionales con Turnstile y conexión a Google Sheets y Resend;
+  consentimiento y adaptadores de analítica sujetos a su configuración.
+- Sitemap, metadatos y controles de indexación para el contenido público.
+- Despliegue automatizado mediante GitHub Actions y Cloudflare Workers Builds,
+  previews aisladas y protegidas con Access, monitorización y procedimientos
+  de recuperación y respaldo del repositorio.
+- Validaciones automatizadas de contenido, accesibilidad técnica, sistemas de
+  diseño y movimiento, build y salida, además de las mejoras de calidad de la
+  etapa 11.
 
-La versión oficial `v1.0.0` todavía no ha sido publicada.
+### Limitaciones conocidas
+
+- Quedan pendientes la comprobación de Safari en dispositivo físico y una
+  cobertura completa con lectores de pantalla. No se acredita conformidad
+  WCAG 2.2 AA completa.
+- Los Core Web Vitals de campo se revisarán con las herramientas existentes
+  cuando haya tráfico representativo.
+- El administrador gestiona los asuntos legales independientemente y confirma
+  que los formularios ya fueron validados. No se acredita cumplimiento legal.

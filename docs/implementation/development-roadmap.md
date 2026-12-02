@@ -4,6 +4,26 @@
 
 Fuente técnica: [technical-architecture.md](technical-architecture.md). Contrato editorial: [Content Handoff](content-handoff.md) + E1/E2 allí enlazados. A1 autoriza desarrollo local; P02 no autoriza despliegues ni infraestructura remota.
 
+## Etapa 12 · Primera versión estable
+
+Preparación de `v1.0.0`: versionado del proyecto, changelog y comprobaciones de
+calidad sobre el estado aceptado de las etapas 1–11. La publicación oficial,
+su fecha y el commit estable se registran en el [GitHub Release v1.0.0](https://github.com/AIPlayGrounds-org/website/releases/tag/v1.0.0);
+la etapa 12 queda cerrada cuando ese release esté publicado tras verificar el
+despliegue y el respaldo asociado, o documentar una limitación de este último.
+
+Las limitaciones de Safari físico, lectores de pantalla y datos de campo de Core
+Web Vitals se gestionan en mantenimiento; los datos de campo se revisarán cuando
+exista tráfico representativo. El administrador confirma la validación previa de
+los formularios y gestiona los asuntos legales independientemente del roadmap
+técnico; no son condiciones para el release. Las actualizaciones ordinarias de
+Dependabot continúan por el ciclo de mantenimiento.
+
+El flujo vigente es rama de desarrollo → PR → checks → merge en `main` →
+deployment automático → release cuando corresponda. La publicación estable
+requiere estabilidad técnica, checks aprobados y verificación del deployment.
+No todos los despliegues generan un release.
+
 ## Seguimiento posterior · Etapa 11
 
 La etapa 11.0 de conformidad del Design System y Motion System se cierra con el [PR #24](https://github.com/AIPlayGrounds-org/website/pull/24). La revisión visual fue aprobada por el responsable el 2 de diciembre de 2026. La [matriz de conformidad](design-motion-conformance.md) registra componentes, tokens, patrones y excepciones.
@@ -13,6 +33,10 @@ La etapa 11.0 de conformidad del Design System y Motion System se cierra con el 
 El [informe técnico final](final-technical-quality.md) reúne las correcciones, la comprobación en producción y las limitaciones de cobertura: Safari real, anuncios del lector de pantalla y datos de campo representativos. Después del lanzamiento se revisarán los Core Web Vitals de campo con las herramientas existentes cuando haya una muestra suficiente.
 
 ## 1. Gobierno, alcance y secuencia
+
+La planificación original de las secciones siguientes se conserva como historia;
+el flujo vigente y las decisiones de la etapa 12 anteriores prevalecen sobre
+sus gates, candidatos y condiciones de publicación propuestas.
 
 Se proponen **ocho etapas totales, incluida esta arquitectura, y catorce prompts principales P01–P14**. No existía un desglose técnico previo versionado: esta distribución es propuesta ejecutable, no un calendario aprobado o una estimación de días. Las iteraciones de corrección viven en el mismo prompt/etapa, no agregan prompts principales ni nuevas aprobaciones.
 

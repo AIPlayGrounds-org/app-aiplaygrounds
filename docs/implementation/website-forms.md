@@ -48,9 +48,13 @@ segmento/Topic cuando corresponda.
   esa protección. Para servir la prueba local con Wrangler fue necesario
   `--host localhost:8787` para preservar el origen local en el Worker.
 
-### Pendiente de validación en producción
+### Validación confirmada por el administrador
 
-Tras una autorización explícita de activación pública, realizar un envío manual desde cada formulario en `aiplaygrounds.org` y verificar la fila y evidencia de consentimiento en Sheets, el correo recibido y, cuando corresponda, segmento, Topic y preferencias en Resend. Identificar inequívocamente los datos de prueba y no alterar contactos ni preferencias preexistentes. No activar los formularios hasta que se autorice esa etapa.
+El administrador confirma que los tres formularios ya fueron validados y que no
+se requieren nuevas pruebas como condición del release. Esta confirmación no
+aporta detalles adicionales sobre fechas o resultados de esas pruebas; los
+resultados históricos conocidos permanecen arriba. Los asuntos legales se
+gestionan independientemente por el administrador.
 
 | Formulario | Endpoint POST | Action Turnstile | Pestaña | Segmento y Topic |
 | --- | --- | --- | --- | --- |
@@ -218,6 +222,6 @@ El límite por equipo de Resend se comparte entre claves; verificar los límites
 
 - `npm run ci:check` con Node 24.22.2: mocks del Worker, JWT, Sheets y Resend, tipos, build estático, dry-run y comprobación de artefactos.
 - `scripts/review-website-forms.js`: fixture de navegador con widget, disponibilidad y envío interceptados. Verifica deshabilitado, foco, validación, envío, bloqueo, reintento, éxito parcial, layout responsive y Motion. No usa credenciales. Consulta sus instrucciones al inicio.
-- La validación real en el dominio de producción está pendiente y se realizará según el plan de cierre anterior; no se preparará infraestructura adicional para ella.
+- El administrador confirma la validación previa de los formularios; no se requieren nuevas pruebas para el release.
 
 Referencias: [OAuth para cuentas de servicio](https://developers.google.com/identity/protocols/oauth2/service-account), [Sheets append](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append), [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), documentación oficial de Resend sobre [contactos](https://resend.com/docs/api-reference/contacts/create-contact), [segmentos](https://resend.com/docs/api-reference/contacts/add-contact-to-segment), [Topics](https://resend.com/docs/api-reference/contacts/update-contact-topics), [supresiones](https://resend.com/docs/api-reference/suppressions/get-suppression), [correo](https://resend.com/docs/api-reference/emails/send-email), [idempotencia](https://resend.com/docs/dashboard/emails/idempotency-keys) y [límites](https://resend.com/docs/api-reference/rate-limit).

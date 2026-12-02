@@ -10,6 +10,9 @@ política. Esta decisión no acredita cumplimiento legal ni resuelve los demás
 pendientes enumerados abajo. El estado de despliegue se documenta en
 [deployment](../deployment/README.md).
 
+El administrador gestiona los asuntos legales independientemente del roadmap
+técnico; no condicionan el release. Esta decisión no acredita cumplimiento legal.
+
 ## Pendientes legales y operativos
 
 - Confirmar razón social, RUC y domicilio del responsable, y su relación con AI PlayGrounds.
@@ -26,7 +29,7 @@ pendientes enumerados abajo. El estado de despliegue se documenta en
 - `worker/forms.ts`: Workers, verificación de Turnstile, límites, evidencia de consentimiento y escritura en Sheets; `worker/resend.ts`: contactos, segmentos, temas, supresiones y correo. La evidencia por fila incluye fecha, finalidad, mecanismo, decisión, versión y ruta. No acredita por sí sola la aprobación ni el contenido de la versión.
 - `src/scripts/analytics.ts` emite eventos `site:analytics` en memoria; no se encontró un adaptador de analítica externo en el código revisado. Esto no certifica la configuración de infraestructura ni que no existan cookies de proveedores.
 - Fuentes alojadas localmente. Eventos enlazan a Luma; revisar cualquier recurso remoto y tratamiento al seguir enlaces. `scripts/sync-luma-events.mjs` es una sincronización de contenido de desarrollo, no un formulario de este sitio.
-- La configuración y los resultados de verificación de los tres formularios están documentados en `docs/implementation/website-forms.md`. La validación real de los formularios en producción sigue pendiente.
+- La configuración y los resultados de verificación de los tres formularios están documentados en `docs/implementation/website-forms.md`. El administrador confirma que los formularios ya fueron validados y que no se requieren nuevas pruebas para el release.
 
 ## Archivo de versiones
 
