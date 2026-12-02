@@ -54,6 +54,7 @@ export function consentConfig(): CookieConsentConfig {
         layout: 'cloud inline',
         position: 'bottom left',
         equalWeightButtons: true,
+        flipButtons: false,
       },
       preferencesModal: { layout: 'box', equalWeightButtons: true },
     },
@@ -68,16 +69,16 @@ export function consentConfig(): CookieConsentConfig {
           consentModal: {
             title: 'Cookies y privacidad',
             description:
-              'Utilizamos tecnologías necesarias para el funcionamiento del sitio. Con tu autorización, medimos visitas y grabamos sesiones de navegación para mejorar tu experiencia.',
+              'Usamos cookies necesarias y, con tu permiso, medimos visitas y grabamos sesiones de navegación.',
             acceptAllBtn: 'Aceptar todo',
-            acceptNecessaryBtn: 'Rechazar opcionales',
-            showPreferencesBtn: 'Configurar preferencias',
+            acceptNecessaryBtn: 'Rechazar todo',
+            showPreferencesBtn: 'Gestionar preferencias',
             footer: '<a href="/privacidad/">Política de privacidad</a>',
           },
           preferencesModal: {
             title: 'Preferencias de cookies',
             acceptAllBtn: 'Aceptar todo',
-            acceptNecessaryBtn: 'Rechazar opcionales',
+            acceptNecessaryBtn: 'Rechazar todo',
             savePreferencesBtn: 'Guardar preferencias',
             closeIconLabel: 'Cerrar preferencias',
             sections: [

@@ -156,8 +156,7 @@ las medidas efectivas de iconos, chips, controles y movimiento.
   diálogos para conservar su gestión de foco y accesibilidad. La integración
   traduce los tokens del sistema a las variables oficiales en
   [cookie-consent.css](src/styles/cookie-consent.css). El aviso inicial usa Cloud Inline. Aceptar
-  y rechazar comparten tamaño y contraste. En móvil, la copia ocupa una fila
-  y los dos controles comparten la siguiente. La entrada usa la duración de
+  y rechazar comparten tamaño y contraste. En móvil, la biblioteca organiza los controles en columna. La entrada usa la duración de
   panel y se desactiva con movimiento reducido. La [demo privada](/design-system/#cookie-consent) conserva una
   elección aislada del sitio público.
   El botón flotante aparece tras una elección válida. Reutiliza Button y Tooltip,

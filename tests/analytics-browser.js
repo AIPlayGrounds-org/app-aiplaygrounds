@@ -81,7 +81,7 @@ async function verifyAnalytics(page) {
   const accept = (surface) =>
     surface.getByRole('button', { name: 'Aceptar todo' });
   const reject = (surface) =>
-    surface.getByRole('button', { name: 'Rechazar opcionales' });
+    surface.getByRole('button', { name: 'Rechazar todo' });
   const ready = () => footerControl.waitFor();
   const ga = () =>
     page.evaluate(

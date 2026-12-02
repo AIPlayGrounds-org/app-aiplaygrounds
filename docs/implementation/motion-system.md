@@ -136,7 +136,8 @@ El gestor carga y aplica una decisión guardada por su cuenta. Para una
 primera visita, el aviso escucha el evento `motion:opening-settled` de la
 apertura inicial de la página. El coordinador emite el evento al terminar o
 asentar esa escena, con independencia del resto del movimiento. El aviso
-tiene un respaldo de tres segundos desde el inicio del gestor. Con movimiento
+tiene un respaldo de tres segundos desde el inicio del gestor. Si la
+apertura sigue activa, espera su señal o hasta un máximo de diez segundos. Con movimiento
 reducido, sin apertura visible o si la escena ya terminó, aparece al quedar
 listo el gestor. Si se abrieron las preferencias antes, espera a que el
 diálogo se cierre y vuelve a comprobar si ya hay una decisión.

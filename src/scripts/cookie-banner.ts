@@ -62,8 +62,22 @@ export function scheduleConsentBanner(
         },
         { signal },
       );
+      const limit = deadline + 7000;
+      const fallback = () => {
+        const playing = hero
+          .getAnimations({ subtree: true })
+          .some(
+            (animation) =>
+              animation.playState === 'running' || animation.pending,
+          );
+        if (playing && performance.now() < limit) {
+          timer = window.setTimeout(fallback, 100);
+        } else {
+          settle();
+        }
+      };
       timer = window.setTimeout(
-        settle,
+        fallback,
         Math.max(0, deadline - performance.now()),
       );
       return refresh;

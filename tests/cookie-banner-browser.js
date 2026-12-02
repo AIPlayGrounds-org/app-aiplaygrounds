@@ -36,6 +36,10 @@ async function verifyCookieBanner(page) {
     Element.prototype.animate = function (...args) {
       const animation = animate.apply(this, args);
       if (this.closest('[data-scene="kinetic"],[data-scene="geo"]')) {
+        if (window.location.search === '?slow-opening')
+          window.requestAnimationFrame(() => {
+            animation.playbackRate = 0.25;
+          });
         evidence.start ??= performance.now();
         evidence.duration = Math.max(
           evidence.duration,
@@ -64,7 +68,7 @@ async function verifyCookieBanner(page) {
 
   const region = page.getByRole('region', { name: 'Cookies y privacidad' });
   const accept = region.getByRole('button', { name: 'Aceptar todo' });
-  const reject = region.getByRole('button', { name: 'Rechazar opcionales' });
+  const reject = region.getByRole('button', { name: 'Rechazar todo' });
   const footer = page.locator('footer [data-cookie-action="preferences"]');
   const modal = page.getByRole('dialog', { name: 'Preferencias de cookies' });
   const getEvidence = () => page.evaluate(() => window.bannerEvidence);
@@ -101,7 +105,7 @@ async function verifyCookieBanner(page) {
       `Banner lagged or preceded opening on ${path}`,
     );
     assert(
-      box.width < width && box.height < height / 3,
+      box.width < width && box.height < height * 0.65,
       `Notice overflows on ${path}`,
     );
     const [a, r] = await Promise.all([
@@ -109,7 +113,7 @@ async function verifyCookieBanner(page) {
       reject.boundingBox(),
     ]);
     assert(
-      a.y === r.y &&
+      (width <= 640 || a.y === r.y) &&
         Math.abs(a.width - r.width) < 1 &&
         a.height >= 44 &&
         a.height === r.height,
@@ -118,6 +122,17 @@ async function verifyCookieBanner(page) {
     observations.push({ path, ...result, height: Math.round(box.height) });
   }
   assert(!requests.length, 'No optional requests before consent');
+
+  await firstVisit('/?slow-opening');
+  await page.waitForFunction(() => window.bannerEvidence.start !== null);
+  await page.waitForFunction(() => performance.now() >= 3200);
+  assert(!(await region.isVisible()), 'Fallback interrupted a running hero');
+  await region.waitFor();
+  const slow = await getEvidence();
+  assert(
+    slow.settled !== null && slow.banner >= slow.settled,
+    'Slow hero was interrupted',
+  );
 
   blockOpening = true;
   await firstVisit('/');
