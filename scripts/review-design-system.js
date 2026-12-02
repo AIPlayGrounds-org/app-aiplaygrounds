@@ -178,12 +178,26 @@ export default async function reviewDesignSystem(
     );
     await page.locator('[data-active-filters]').waitFor({ state: 'visible' });
     const mobile = page.locator('.mobile-nav summary');
+    const mobileNavigation = page.getByRole('navigation', {
+      name: 'Navegación móvil',
+    });
     await mobile.press('Enter');
-    await page.getByRole('navigation', { name: 'Navegación móvil' }).waitFor();
+    await mobileNavigation.waitFor();
     await page.keyboard.press('Escape');
-    await page
-      .getByRole('navigation', { name: 'Navegación móvil' })
-      .waitFor({ state: 'hidden' });
+    await mobileNavigation.waitFor({ state: 'hidden' });
+    await mobile.press('Enter');
+    const explore = mobileNavigation.getByRole('link', { name: 'Explora' });
+    await explore.press('Tab');
+    await mobileNavigation.waitFor({ state: 'hidden' });
+    await mobile.press('Enter');
+    await explore.press('Enter');
+    assert(
+      new URL(page.url()).hash === '#B3' &&
+        (await page
+          .locator('#B3')
+          .evaluate((el) => el === document.activeElement)),
+      'El CTA de cabecera lleva el foco al directorio',
+    );
 
     await page.goto(`${origin}/investigacion/`);
     await page.locator('[data-directory][data-ready]').waitFor();

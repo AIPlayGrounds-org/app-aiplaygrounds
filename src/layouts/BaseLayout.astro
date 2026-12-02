@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import '../styles/cookie-consent.css';
 import CookiePreferencesButton from '../components/site/CookiePreferencesButton.astro';
 import headingFont from '../assets/fonts/space-grotesk-latin.woff2?url';
 import bodyFont from '../assets/fonts/inter-tight-latin.woff2?url';
@@ -115,5 +114,6 @@ const structuredData = JSON.stringify({
 </html>
 
 <script>
-  import '../scripts/cookie-consent-client';
+  // Load the consent UI styles with their client, outside the first paint.
+  void import('../scripts/cookie-consent-client');
 </script>

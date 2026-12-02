@@ -136,7 +136,8 @@ En `dist/_astro/`, el JS externo pasó de **15.247 a 37.868 B** (**6.604 → 17.
 
 ### Presentación del aviso de cookies
 
-El gestor carga y aplica una decisión guardada por su cuenta. Para una
+El gestor carga su CSS con el módulo cliente, fuera del CSS que bloquea el
+primer pintado. Aplica una decisión guardada por su cuenta. Para una
 primera visita, el aviso escucha el evento `motion:opening-settled` de la
 apertura inicial de la página. El coordinador emite el evento al terminar o
 asentar esa escena, con independencia del resto del movimiento. El aviso
