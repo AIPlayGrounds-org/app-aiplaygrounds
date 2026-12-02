@@ -47,13 +47,10 @@ main#contenido:has(> .labs-detail) {
   border-radius: var(--editorial-radius);
   color: var(--secondary-text);
 }
-.share-button:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
+.share-button {
   gap: var(--space-related);
-  min-block-size: 44px;
+  min-block-size: var(--button-height-md);
   color: var(--foreground);
-  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -65,7 +62,7 @@ main#contenido:has(> .labs-detail) {
 }
 .share-result input {
   max-inline-size: 100%;
-  min-block-size: 44px;
+  min-block-size: var(--button-height-md);
   border: var(--stroke-default) solid var(--line);
   padding-inline: var(--space-related);
 }
@@ -85,7 +82,7 @@ main#contenido:has(> .labs-detail) {
   font-size: var(--type-body-small);
   color: var(--secondary-text);
 }
-.access-panel :is([data-slot='button'], .share-button) {
+.access-panel [data-slot='button'] {
   margin-block-start: var(--space-inline);
 }
 .product-layout {

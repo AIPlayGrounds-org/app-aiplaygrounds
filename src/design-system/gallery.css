@@ -124,6 +124,11 @@ html:has(.design-gallery) {
   font-size: var(--type-label);
 }
 
+.preview-toolbar,
+.play-controls {
+  --select-max-inline-size: 100%;
+}
+
 .preview-toolbar select,
 .play-controls select {
   width: 100%;

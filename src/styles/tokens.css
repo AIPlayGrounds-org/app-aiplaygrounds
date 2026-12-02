@@ -404,6 +404,8 @@
   --motion-delay-opening-max: 900ms;
   --motion-delay-scene-preflight: 220ms;
   --motion-stagger-draw: 120ms;
+  --motion-stagger-icon-part: 65ms;
+  --motion-stagger-icon-hover-part: 28ms;
   --motion-distance-rise: 18px;
   --motion-distance-card: 20px;
   --motion-distance-ink: 8px;

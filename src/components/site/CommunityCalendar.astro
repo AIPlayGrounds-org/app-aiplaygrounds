@@ -1,6 +1,5 @@
 ---
 import { getPastCommunityEvents } from '../../data/community-events';
-import { ChevronDown } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Select from '../ui/Select.astro';
 import SearchField from '../composed/SearchField.astro';
@@ -52,10 +51,6 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
                   <option value={year}>{year}</option>
                 ))}
               </Select>
-              <ChevronDown
-                class="filter-chevron size-icon-chevron"
-                aria-hidden="true"
-              />
             </label>
             {modalities.length > 0 && (
               <label class="filter-field filter-modality">
@@ -66,10 +61,6 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
                     <option value={mode}>{mode}</option>
                   ))}
                 </Select>
-                <ChevronDown
-                  class="filter-chevron size-icon-chevron"
-                  aria-hidden="true"
-                />
               </label>
             )}
           </form>
@@ -280,11 +271,13 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     min-height: 2.75rem;
     width: 100%;
     font: inherit;
-    padding-inline: var(--space-control);
+    padding-inline-start: var(--space-control);
     transition: border-color var(--duration-feedback) var(--editorial-ease-out);
   }
   .filter-field {
-    position: relative;
+    --select-max-inline-size: 100%;
+    --select-indicator-gap: var(--space-control);
+    --select-indicator-color: var(--secondary-text);
   }
   .filter-year {
     min-inline-size: 10rem;
@@ -293,37 +286,19 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     min-inline-size: 13rem;
   }
   .filter-field select {
-    appearance: none;
     height: auto;
-    background-image: none;
     cursor: pointer;
     white-space: normal;
     gap: 0.5em;
     padding-inline-start: var(--space-stack);
-    padding-inline-end: calc(var(--space-unit) * 10);
     transition:
       border-color var(--duration-control) var(--editorial-ease-out),
       background-color var(--duration-control) var(--editorial-ease-out);
-  }
-  .filter-chevron {
-    position: absolute;
-    inset-inline-end: 0.8rem;
-    inset-block-start: 50%;
-    translate: 0 -50%;
-    color: var(--secondary-text);
-    pointer-events: none;
   }
   .filter-field select:is(:hover, :active) {
     background-color: var(--community-filter-hover);
   }
   @supports (appearance: base-select) and selector(select::picker(select)) {
-    .filter-field select,
-    .filter-field select::picker(select) {
-      appearance: base-select;
-    }
-    .filter-field select::picker-icon {
-      display: none;
-    }
     .filter-field select {
       display: flex;
       align-items: center;
@@ -331,9 +306,6 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
     .filter-field select:open {
       border-color: var(--community-accent);
       background-color: var(--community-filter-hover);
-    }
-    .filter-field select:open + .filter-chevron {
-      rotate: 180deg;
     }
     .filter-field select::picker(select) {
       margin-block: var(--space-inline);
@@ -366,9 +338,6 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
       color: var(--community-accent);
     }
     @media (prefers-reduced-motion: no-preference) {
-      .filter-chevron {
-        transition: rotate var(--duration-control) var(--editorial-ease-out);
-      }
       .filter-field select::picker(select) {
         opacity: 0;
         transition:
@@ -390,6 +359,7 @@ const modalities = ['Presencial', 'Virtual', 'Híbrida'].filter((mode) =>
   form :global(.event-query) {
     height: auto;
     padding-inline-start: calc(var(--space-unit) * 10);
+    padding-inline-end: var(--space-control);
     min-width: 0;
   }
   form :global(.event-query)::placeholder {

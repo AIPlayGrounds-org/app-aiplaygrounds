@@ -70,6 +70,22 @@ import { ArrowRight as Icon } from '@lucide/astro';
   );
 });
 
+test('reserva el select nativo de producción al átomo compartido', () => {
+  const select = '<select multiple><option>Uno</option></select>';
+  assert.match(
+    inspectAstro('src/pages/example.astro', select).errors[0],
+    /usa el átomo Select/,
+  );
+  assert.deepEqual(
+    inspectAstro('src/components/ui/Select.astro', select).errors,
+    [],
+  );
+  assert.deepEqual(
+    inspectAstro('src/pages/example.astro', '<Select />').errors,
+    [],
+  );
+});
+
 test('admite geometría SVG y distingue arte registrado de pigmentos nuevos', () => {
   const svg =
     '<svg viewBox="0 0 24 24"><path stroke-width="2" fill="#19352d" /></svg>';

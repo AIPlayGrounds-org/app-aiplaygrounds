@@ -1,5 +1,5 @@
 ---
-import { ChevronDown, ChevronRight, SlidersHorizontal, X } from '@lucide/astro';
+import { ChevronRight, SlidersHorizontal, X } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import Dialog from '../ui/Dialog.astro';
 import Select from '../ui/Select.astro';
@@ -247,7 +247,6 @@ const hasFilters = primary.length + secondary.length > 0;
                   <option {value}>{label}</option>
                 ))}
               </Select>
-              <ChevronDown class="size-icon-chevron" aria-hidden="true" />
             </div>
             <ViewToggle
               class="view-toggle"

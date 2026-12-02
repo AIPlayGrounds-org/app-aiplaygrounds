@@ -111,7 +111,7 @@ export const approvedMotion = [
     name: 'Formación · capacidades y formatos',
     api: 'WAAPI · partes SVG, centro local y fotogramas con offset',
     tokens:
-      '--duration-icon-assembly, --motion-stagger-deep, --editorial-ease-out',
+      '--duration-icon-assembly, --motion-stagger-deep, --motion-stagger-icon-part, --editorial-ease-out',
     use: 'La tarjeta entra en 520 ms. Las partes del icono comienzan a 120 ms, escalonadas 65 ms, y el texto entra a 330 ms. Stagger de tarjetas: 120 ms.',
     note: 'Una entrada por viewport. Las seis geometrías se conservan; el hover usa una microinteracción independiente.',
     code: '<InformationalCard {title} {description}><AcademyMotif slot="icon" name={icon} /></InformationalCard>',
@@ -122,7 +122,8 @@ export const approvedMotion = [
     title: 'Icon Assembly · hover',
     name: 'Formación · partes del icono',
     api: 'WAAPI · traslación local en tres fotogramas',
-    tokens: '--duration-icon-hover, --editorial-ease-out',
+    tokens:
+      '--duration-icon-hover, --motion-stagger-icon-hover-part, --editorial-ease-out',
     use: '530 ms por parte, stagger interno de 28 ms; pasa el puntero sobre cada card o usa los controles.',
     note: 'Sin repetir la entrada ni reconstruir el SVG.',
     code: 'const play = await patterns["icon-hover"]();\nplay(card);',

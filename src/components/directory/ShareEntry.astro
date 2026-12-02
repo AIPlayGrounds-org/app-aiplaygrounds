@@ -1,14 +1,18 @@
 ---
 import { Share2 } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import Input from '../ui/Input.astro';
 ---
 
 <div data-directory-share>
-  <button type="button" class="share-button" data-share hidden>
-    <Share2 class="size-icon-md" aria-hidden="true" /> Compartir
-  </button>
+  <Button type="button" variant="plain" class="share-button" data-share hidden>
+    <Share2 slot="leading" class="size-icon-md" aria-hidden="true" />
+    Compartir
+  </Button>
   <div class="share-result">
     <p role="status" data-share-status></p>
-    <input
+    <Input
+      appearance="inline"
       aria-label="Enlace a la ficha"
       type="url"
       readonly
@@ -52,6 +56,9 @@ import { Share2 } from '@lucide/astro';
 </script>
 
 <style>
+  [data-directory-share] :global([hidden]) {
+    display: none;
+  }
   [data-directory-share] {
     display: contents;
   }

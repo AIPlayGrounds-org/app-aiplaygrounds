@@ -28,7 +28,7 @@ export default async function reviewDesignTokens(page, origin) {
     const change = await page.addStyleTag({
       content: `
       :root, [data-theme='light'] {
-        --primary: rgb(22 44 66);
+        --brand-black: rgb(22 44 66);
         --radius-small: 13px;
         --button-icon-gap: 21px;
         --duration-control: 333ms;
@@ -50,7 +50,7 @@ export default async function reviewDesignTokens(page, origin) {
     {
       site: '/',
       targets: [
-        ['#I3 [data-slot="card"]', 'backgroundColor', 'rgb(224, 222, 212)'],
+        ['#I3 [data-slot="card"]', 'borderRadius', '17px'],
         ['#I2 h2', 'fontSize', '31px'],
         ['#I2 .text-link svg', 'width', '23px'],
       ],
@@ -132,6 +132,7 @@ export default async function reviewDesignTokens(page, origin) {
         --icon-chevron: 23px;
         --radius-small: 13px;
         --radius-large: 19px;
+        --editorial-radius: 17px;
         --stroke-default: 3px;
         --shadow-overlay: 0 2px 5px rgb(20 30 40);
         --shadow-popover: 0 2px 5px rgb(20 30 40);
@@ -323,5 +324,48 @@ export default async function reviewDesignTokens(page, origin) {
     },
     { tokens: '/src/motion/tokens.ts', patterns: '/src/motion/patterns.ts' },
   );
+  for (const [name, token, track] of [
+    ['kinetic', '--duration-hero', '[data-scene-copy]'],
+    ['icon', '--duration-icon-assembly', '[data-icon-part]'],
+    ['convergence', '--duration-convergence', '[data-scene-row]'],
+    ['signal', '--duration-signal-build', null],
+  ]) {
+    await page.locator(`#motion-${name} [data-motion-stage]`).evaluate(
+      async (stage, { name, token, track }) => {
+        const modulePath = '/src/motion/patterns.ts';
+        const { patterns } = await import(modulePath);
+        const animate = await patterns[name]();
+        const target = stage.querySelector(`[data-scene="${name}"]`);
+        const timings = () => {
+          const playback = animate(target, { manual: true, stagger: 0 });
+          try {
+            playback.pause();
+            return track
+              ? Number(
+                  target
+                    .querySelector(track)
+                    .getAnimations()[0]
+                    .effect.getTiming().duration,
+                )
+              : playback.duration;
+          } finally {
+            playback.revert();
+          }
+        };
+        const baseline = timings();
+        const configured = parseFloat(
+          getComputedStyle(target).getPropertyValue(token),
+        );
+        try {
+          stage.style.setProperty(token, `${configured * 2}ms`);
+          if (Math.abs(timings() - baseline * 2) > 1)
+            throw new Error(`${name} no escaló con ${token}`);
+        } finally {
+          stage.style.removeProperty(token);
+        }
+      },
+      { name, token, track },
+    );
+  }
   return 'Conexión verificada: átomos, dominio y Motion System, incluidos duración y carretes de Rolling Digits.';
 }

@@ -52,9 +52,7 @@ export function compositionalConvergence(
       const rows = all('[data-scene-row]');
       const rowInterval =
         options.stagger ?? tokens.ms('--motion-stagger-convergence-row');
-      const rowDuration =
-        tokens.ms('--motion-duration-convergence-row') /
-        tokens.ms('--duration-convergence');
+      const rowDuration = tokens.ms('--motion-duration-convergence-row') / 1380;
       add(
         forms,
         {

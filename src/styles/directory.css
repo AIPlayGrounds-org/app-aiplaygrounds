@@ -76,7 +76,8 @@
   gap: var(--space-related);
   min-block-size: 44px;
   max-inline-size: 100%;
-  padding: var(--space-related) var(--space-control);
+  padding-block: var(--space-related);
+  padding-inline-start: var(--space-control);
   border: var(--stroke-default) solid var(--line);
   border-radius: var(--editorial-radius);
   background: var(--home-card);
@@ -84,6 +85,9 @@
   font-size: var(--type-label);
   font-weight: var(--weight-medium);
   cursor: pointer;
+}
+.catalog .control:not([data-sort]) {
+  padding-inline-end: var(--space-control);
 }
 .catalog .control:hover {
   border-color: var(--interaction-accent);
@@ -129,21 +133,7 @@
   font-weight: var(--weight-medium);
 }
 .sort-field {
-  position: relative;
   max-inline-size: 100%;
-  color: var(--foreground);
-}
-.catalog .sort-field select {
-  appearance: none;
-  inline-size: 100%;
-  padding-inline-end: calc(0.7rem + 16px + 0.4rem);
-}
-.sort-field > svg {
-  position: absolute;
-  inset-inline-end: 0.7rem;
-  inset-block-start: 50%;
-  translate: 0 -50%;
-  pointer-events: none;
 }
 .catalog summary::-webkit-details-marker {
   display: none;

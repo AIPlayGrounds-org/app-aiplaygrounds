@@ -143,6 +143,12 @@ export function inspectAstro(path, content) {
       target.push(node.children.map((child) => child.raw ?? '').join(''));
     }
     if (node.type !== 'JSXOpeningElement') return;
+    if (
+      node.name.name === 'select' &&
+      /^src\/(?:components|layouts|pages)\//.test(path) &&
+      path !== 'src/components/ui/Select.astro'
+    )
+      report(node, 'usa el átomo Select para los selectores del sitio');
     for (const attr of node.attributes) {
       const name = attr.name?.name;
       const value = attr.value?.expression ?? attr.value;

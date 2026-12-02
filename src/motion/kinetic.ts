@@ -10,8 +10,8 @@ export function immersiveEntrance(
     const { all, keyframes, scale, distance, reveal, tokens } = run;
     const ease = options.ease || tokens.value('--motion-ease-kinetic-entry');
     const settle = tokens.value('--motion-ease-kinetic-settle');
-    const base = tokens.ms('--duration-hero');
-    const phase = (token: `--motion-${string}`) => tokens.ms(token) / base;
+    // Convert the authored track timings into fractions of the reference hero.
+    const phase = (token: `--motion-${string}`) => tokens.ms(token) / 1250;
     const [heading] = all('h1');
     if (heading) {
       const words = splitHeading(run, heading, 'words');
