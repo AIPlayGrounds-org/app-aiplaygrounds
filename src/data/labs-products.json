@@ -1,1 +1,117 @@
-[]
+[
+  {
+    "slug": "nerv",
+    "name": "Nerv",
+    "cover": {
+      "src": "/images/labs/nerv.webp",
+      "alt": "Panel de código con una lista de controles de revisión humana.",
+      "width": 960,
+      "height": 320
+    },
+    "summary": "Nerv es un Agent Work Harness local-first que permite a los desarrolladores gestionar, gobernar y validar el trabajo realizado con agentes de programación, manteniendo la continuidad del contexto, la trazabilidad y el control humano durante el desarrollo de software.",
+    "category": "Desarrollo de software",
+    "type": "Agent Work Harness",
+    "maturity": "Alpha",
+    "development": "Activo",
+    "scopes": ["Individual"],
+    "authors": [{ "name": "Edhú Nuñez Alvarado" }],
+    "origin": "Proyecto personal",
+    "problem": "Los agentes de programación pueden perder el contexto, la intención original del desarrollador y las evidencias de validación entre sesiones de trabajo. Esto dificulta la continuidad del desarrollo, el cumplimiento de los requisitos y la revisión de los cambios realizados.\n\nNerv proporciona una capa de gobernanza que mantiene el contexto operativo relevante de forma persistente y estructurada, sin introducir procesos innecesarios ni generar dependencia de un agente, modelo o proveedor de inteligencia artificial.",
+    "capabilities": [
+      {
+        "title": "Gestión del trabajo",
+        "description": "Planificación y ejecución estructurada mediante Work Items y tareas delimitadas.",
+        "icon": "workflow"
+      },
+      {
+        "title": "Gestión del contexto",
+        "description": "Selección y persistencia del contexto relevante para garantizar la continuidad entre sesiones.",
+        "icon": "layers"
+      },
+      {
+        "title": "Gobernanza del trabajo",
+        "description": "Aprobación humana, validación y revisión de los resultados generados por los agentes.",
+        "icon": "message"
+      },
+      {
+        "title": "Integración segura con Git",
+        "description": "Cierre del trabajo como un cambio atómico, validado y trazable.",
+        "icon": "code"
+      }
+    ],
+    "audience": "Desarrolladores de software que utilizan agentes de programación con inteligencia artificial y buscan mejorar la continuidad, el control y la calidad de su flujo de desarrollo.",
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "Commander.js",
+      "Git",
+      "pnpm",
+      "npm",
+      "GitHub Actions"
+    ],
+    "technicalDetails": "TypeScript, Node.js (22 y 24 en los rangos compatibles), Commander.js (CLI), Git, pnpm, npm y GitHub Actions. Arquitectura local-first, independiente de agentes, modelos y proveedores. Compatible con OpenCode, Codex, Cursor y Claude Code. No requiere un modelo de IA propio ni servicios externos de inferencia.",
+    "aiRelationship": "Gestión del trabajo con agentes de IA",
+    "access": "Open Source",
+    "url": "https://github.com/edhutech/nerv",
+    "license": "Apache 2.0",
+    "evidence": "Nerv se encuentra en fase Alpha pública (versión 0.3.1 en el repositorio). Su desarrollo se rige por el principio Less context, better chosen, priorizando la simplicidad del flujo de trabajo, la independencia tecnológica y la selección de contexto relevante.",
+    "publishedAt": "2026-12-03",
+    "publication": "published"
+  },
+  {
+    "slug": "eira",
+    "name": "Eira",
+    "cover": {
+      "src": "/images/labs/eira.webp",
+      "alt": "Registros de participación por sesión con una señal para revisión humana.",
+      "width": 960,
+      "height": 320
+    },
+    "summary": "Eira es un sistema de señales tempranas que analiza evidencias de participación y asistencia en programas educativos para identificar situaciones que requieren atención humana, mediante un procesamiento determinista, explicable y auditable.",
+    "category": "Programas educativos",
+    "type": "Sistema de señales tempranas",
+    "maturity": "Prototype",
+    "development": "Activo",
+    "scopes": ["Individual", "Team", "Organization"],
+    "authors": [{ "name": "Edhú Nuñez Alvarado" }],
+    "origin": "Proyecto personal",
+    "problem": "El seguimiento de participantes en programas educativos suele depender de procesos manuales y fuentes de información dispersas, dificultando la identificación oportuna de cambios en la participación.\n\nEira centraliza y analiza estas evidencias para facilitar el seguimiento longitudinal y la detección temprana de situaciones que requieren revisión humana, sin realizar predicciones de deserción ni interpretar la ausencia de datos como un indicador de riesgo.",
+    "capabilities": [
+      {
+        "title": "Procesamiento de evidencias",
+        "description": "Extracción y estructuración de registros de participación y asistencia.",
+        "icon": "layers"
+      },
+      {
+        "title": "Seguimiento longitudinal",
+        "description": "Análisis de la evolución de la participación a lo largo de las sesiones.",
+        "icon": "workflow"
+      },
+      {
+        "title": "Señales y alertas tempranas",
+        "description": "Identificación de situaciones que requieren atención mediante reglas deterministas y verificables.",
+        "icon": "search"
+      },
+      {
+        "title": "Integración con Google Workspace",
+        "description": "Centralización de información y generación de vistas de seguimiento individual y grupal.",
+        "icon": "layers"
+      }
+    ],
+    "audience": "Instituciones educativas, organizaciones de formación, coordinadores académicos y equipos responsables del seguimiento de participantes en programas educativos.",
+    "technologies": [
+      "Python",
+      "Google Drive API",
+      "Google Sheets API",
+      "Google Docs API"
+    ],
+    "technicalDetails": "Python, Google Drive API, Google Sheets API, Google Docs API, arquitectura cloud-first y motores deterministas de procesamiento de señales y alertas.\n\nEira puede ser operado mediante agentes de inteligencia artificial, pero su procesamiento no requiere modelos de lenguaje (LLM), por lo que sus reglas y resultados son verificables y reproducibles a partir de las mismas entradas.",
+    "aiRelationship": "Operable mediante agentes de IA",
+    "access": "Privado",
+    "license": "Apache 2.0",
+    "evidence": "Eira se encuentra en fase piloto. Su diseño prioriza la trazabilidad, la privacidad, la explicabilidad y la supervisión humana.",
+    "limitations": "No realiza diagnósticos, predicciones de deserción ni asigna puntuaciones de riesgo a los estudiantes.",
+    "publishedAt": "2026-12-03",
+    "publication": "published"
+  }
+]

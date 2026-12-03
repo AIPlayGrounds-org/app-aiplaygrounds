@@ -13,6 +13,7 @@ interface Props {
 }
 const { id, variant } = Astro.props;
 const valley = variant === 'subscription-valley';
+const privacy = variant === 'privacy';
 const layers = valley ? subscriptionValley : compactHeroArt[variant];
 const fade = valley
   ? undefined
@@ -23,7 +24,7 @@ const snowClip = (index: number) => `${id}-geo-snow-clip-${index}`;
 
 <GeoEditorialFrame
   data-compact-motion
-  viewBox={valley ? '0 0 800 160' : '0 0 640 340'}
+  viewBox={valley ? '0 0 800 160' : privacy ? '0 0 300 150' : '0 0 640 340'}
   preserveAspectRatio={valley ? 'xMinYMax meet' : 'xMaxYMax meet'}
   {fade}
   class="compact-terrain"
@@ -58,7 +59,11 @@ const snowClip = (index: number) => `${id}-geo-snow-clip-${index}`;
             </g>
           </>
         ) : (
-          layer.map((surface) => <path {...surface} />)
+          <g transform={privacy ? 'translate(-300 -165)' : undefined}>
+            {layer.map((surface) => (
+              <path {...surface} />
+            ))}
+          </g>
         )}
       </g>
     );

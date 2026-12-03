@@ -47,6 +47,13 @@ test('una ficha real publicada necesita descripción, autoría y una fuente prim
     !researchSchema.safeParse({ ...publicEntry, source: undefined }).success,
   );
   assert.ok(
+    researchSchema.safeParse({
+      ...publicEntry,
+      source: undefined,
+      directSubmission: true,
+    }).success,
+  );
+  assert.ok(
     !researchSchema.safeParse({ ...publicEntry, verifiedAt: undefined })
       .success,
   );

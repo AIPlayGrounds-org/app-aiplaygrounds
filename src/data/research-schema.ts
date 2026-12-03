@@ -93,6 +93,7 @@ const base = z.object({
     .optional(),
   access: text.optional(),
   source: webUrl.optional(),
+  directSubmission: z.boolean().optional(),
   publicationUrl: webUrl.optional(),
   doi: z
     .string()
@@ -121,7 +122,7 @@ export const researchSchema = base
   .refine(hasDescription, descriptionIssue)
   .superRefine((entry, context) => {
     if (entry.publication !== 'published') return;
-    if (!entry.source) {
+    if (!entry.source && !entry.directSubmission) {
       context.addIssue({
         code: 'custom',
         path: ['source'],

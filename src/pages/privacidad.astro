@@ -4,6 +4,8 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { cookieCategories } from '../data/cookie-inventory';
 import { privacySections } from '../data/privacy';
+import CompactHero from '../components/site/CompactHero.astro';
+import '../styles/labs-detail.css';
 ---
 
 <BaseLayout
@@ -13,19 +15,18 @@ import { privacySections } from '../data/privacy';
   editorial
 >
   <SiteHeader />
-  <main id="contenido" tabindex="-1" class="site-container privacy">
-    <header class="privacy-heading">
-      <h1>Política de privacidad</h1>
-      <p class="version">
+  <main id="contenido" tabindex="-1" class="privacy">
+    <CompactHero
+      id="privacidad-portada"
+      variant="privacy"
+      title="Política de privacidad"
+      description="AI PlayGrounds es responsable del tratamiento de los datos personales recopilados en este sitio. Aquí explicamos qué datos recopilamos, cómo los usamos y cómo puedes ejercer tus derechos."
+    >
+      <Fragment slot="metadata">
         Versión 1.1 · <time datetime="2026-12-01">1 de diciembre de 2026</time>
-      </p>
-      <p>
-        AI PlayGrounds es responsable del tratamiento de los datos personales
-        recopilados por este sitio. Puedes contactarnos por el canal indicado al
-        final de esta política.
-      </p>
-    </header>
-    <div class="privacy-layout">
+      </Fragment>
+    </CompactHero>
+    <div class="site-container product-layout product-layout--index">
       <nav aria-label="Índice de la política" class="privacy-index">
         <h2>En esta página</h2>
         <ol>
@@ -144,7 +145,9 @@ import { privacySections } from '../data/privacy';
             revocar tu consentimiento, conforme a la Ley N.º 29733 y su
             reglamento, aprobado por el Decreto Supremo N.º 016-2024-JUS.
             También puedes acudir a la Autoridad Nacional de Protección de Datos
-            Personales.
+            Personales. Para ejercer tus derechos, escribe a
+            <a href="mailto:legal@aiplaygrounds.org">legal@aiplaygrounds.org</a>
+            .
           </p>
           <p>
             El permiso de analítica es independiente del tratamiento de los
@@ -181,28 +184,6 @@ import { privacySections } from '../data/privacy';
       var(--site-header-height) + var(--space-stack)
     );
   }
-  .privacy-heading {
-    max-width: var(--measure-reading);
-    margin-bottom: var(--layout-interior-section);
-  }
-  h1 {
-    font-family: var(--font-heading);
-    font-size: var(--type-headline);
-    line-height: var(--leading-heading);
-    letter-spacing: var(--tracking-heading);
-  }
-  .version {
-    font-weight: var(--weight-heading);
-  }
-  .privacy-heading p {
-    margin-top: var(--space-stack);
-    color: var(--secondary-text);
-  }
-  .privacy-layout {
-    display: grid;
-    gap: var(--layout-interior-section);
-    align-items: start;
-  }
   .privacy-index {
     border-block: var(--stroke-default) solid var(--line);
     padding-block: var(--space-card);
@@ -222,9 +203,6 @@ import { privacySections } from '../data/privacy';
   .privacy-index a {
     text-decoration: underline;
     text-underline-offset: 0.15em;
-  }
-  .privacy-content {
-    max-width: var(--measure-reading);
   }
   .privacy-content section {
     scroll-margin-top: var(--space-stack);
@@ -264,18 +242,5 @@ import { privacySections } from '../data/privacy';
   }
   .privacy-content a {
     text-decoration: underline;
-  }
-  @media (min-width: 64rem) {
-    .privacy-layout {
-      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-    }
-    .privacy-index {
-      position: sticky;
-      top: calc(var(--site-header-height) + var(--space-stack));
-      max-height: calc(
-        100vh - var(--site-header-height) - var(--space-stack) * 2
-      );
-      overflow-y: auto;
-    }
   }
 </style>

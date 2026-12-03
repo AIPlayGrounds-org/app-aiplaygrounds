@@ -19,16 +19,6 @@ export async function getProducts(): Promise<Product[]> {
     throw new Error(
       'Los productos publicados de AI Labs deben tener slugs distintos.',
     );
-  if (import.meta.env.DEV) {
-    const ids = new Set(records.map(({ id }) => id));
-    const demos = await getCollection('labsDemo', published);
-    for (const { data } of demos) {
-      if (slugs.has(data.slug) || ids.has(data.id)) continue;
-      records.push({ ...data, demo: true });
-      slugs.add(data.slug);
-      ids.add(data.id);
-    }
-  }
   const labels = {
     category: new Map<string, string>(),
     application: new Map<string, string>(),
