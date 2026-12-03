@@ -113,5 +113,61 @@
     "limitations": "No realiza diagnósticos, predicciones de deserción ni asigna puntuaciones de riesgo a los estudiantes.",
     "publishedAt": "2026-12-03",
     "publication": "published"
+  },
+  {
+    "slug": "harness-de-video",
+    "name": "Harness de video de AI PlayGrounds",
+    "cover": {
+      "src": "/images/labs/harness-de-video.webp",
+      "alt": "Storyboard, pista de audio y previsualización de un video vertical con subtítulos.",
+      "width": 960,
+      "height": 320
+    },
+    "summary": "Harness para la creación de videos verticales mediante agentes de inteligencia artificial. Integra la planificación del storyboard, generación de locución, edición visual y exportación de videos con subtítulos en un flujo de trabajo supervisado por el usuario.",
+    "description": "El producto permite exportar videos verticales con una resolución de 720 × 1280 píxeles a 30 FPS, acompañados de subtítulos en formato SRT. Su flujo de trabajo permite experimentar con diferentes variantes de un video sin modificar el proyecto original.",
+    "category": "Producción audiovisual",
+    "type": "Harness para creación de video",
+    "verticals": ["AI for Software"],
+    "origin": "Vertical",
+    "maturity": "Alpha",
+    "development": "In Development",
+    "scopes": ["Individual"],
+    "authors": [
+      { "name": "Joseph Robles" },
+      { "name": "Jheslyn Lagos" },
+      { "name": "Máximo Veramendi" },
+      { "name": "Julio Montreuil" }
+    ],
+    "problem": "La producción de videos explicativos requiere coordinar guiones, escenas, locución, subtítulos y edición, utilizando frecuentemente herramientas independientes.\n\nEl harness integra estas actividades en un único flujo de trabajo asistido por agentes de IA, facilitando la producción de videos y manteniendo el control humano sobre las decisiones creativas y la edición del resultado final.",
+    "capabilities": [
+      {
+        "title": "Storyboard y aprobación",
+        "description": "Generación de una planificación visual con escenas, guion, identidad de marca y tiempos, sujeta a aprobación humana.",
+        "icon": "workflow"
+      },
+      {
+        "title": "Generación de locución",
+        "description": "Síntesis de voz en español, importación de archivos de audio e integración opcional con VoiceStudio.",
+        "icon": "message"
+      },
+      {
+        "title": "Edición visual",
+        "description": "Personalización de textos, colores, recursos multimedia, composición y creación de variantes del video.",
+        "icon": "layers"
+      },
+      {
+        "title": "Validación y exportación",
+        "description": "Verificación de la composición y exportación de videos verticales en formato MP4 con subtítulos SRT.",
+        "icon": "search"
+      }
+    ],
+    "audience": "Profesionales y creadores de contenido que buscan producir videos explicativos o editar sus propias grabaciones mediante herramientas asistidas por inteligencia artificial.",
+    "technologies": ["Node.js", "Python", "HyperFrames", "Canvas", "FFmpeg"],
+    "aiRelationship": "IA integrada",
+    "technicalDetails": "Claude Code o Codex para la generación de guiones y storyboards, Kokoro ONNX para la síntesis de voz en español y VoiceStudio como integración opcional para la clonación de voz.\n\nEl flujo de trabajo incorpora la aprobación humana antes de iniciar la producción del video.",
+    "access": "Público",
+    "url": "https://github.com/AIPlayGrounds-org/harness-create-video-afs",
+    "publishedAt": "2026-12-03",
+    "publication": "published"
   }
 ]
