@@ -16,6 +16,7 @@ const context = {
   exploration: ['research', 'lilac'],
   convergence: ['team', 'grove'],
   connection: ['community', 'rose'],
+  privacy: ['privacy', 'lilac'],
 }[variant];
 ---
 
@@ -33,6 +34,11 @@ const context = {
   <div class="hero-copy">
     {label && <span class="hero-label">{label}</span>}
     <h1>{title}</h1>
+    {Astro.slots.has('metadata') && (
+      <p class="hero-metadata">
+        <slot name="metadata" />
+      </p>
+    )}
     <p>{description}</p>
   </div>
   <div class="hero-art">
@@ -97,6 +103,10 @@ const context = {
     min-inline-size: 0;
     overflow: clip;
     pointer-events: none;
+  }
+  .hero-metadata {
+    font-size: var(--type-body-small);
+    font-weight: var(--weight-heading);
   }
   @media (prefers-reduced-motion: no-preference) {
     .compact-hero[data-opening-pending] .hero-art {

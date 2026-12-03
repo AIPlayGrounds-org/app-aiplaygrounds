@@ -1,1 +1,103 @@
-[]
+[
+  {
+    "id": "paper2repro-ai",
+    "slug": "paper2repro-ai",
+    "title": "Paper2Repro AI",
+    "cover": {
+      "src": "/images/research/paper2repro-ai.webp",
+      "alt": "Documento científico conectado con un registro de verificación.",
+      "width": 960,
+      "height": 400
+    },
+    "summary": "Paper2Repro AI propone un marco metodológico para reproducir, verificar y evaluar críticamente investigaciones científicas mediante inteligencia artificial y supervisión humana. Integra doce fases de investigación, puntos obligatorios de validación científica, trazabilidad de evidencias, gestión de incertidumbre y verificación independiente.",
+    "overview": "Su propósito es prevenir alucinaciones, supuestos metodológicos injustificados y conclusiones sin respaldo científico. Está diseñado para investigaciones teóricas, computacionales, observacionales y experimentales (basados en datos públicos), en disciplinas de física, matemáticas, astronomía, astrofísica y ciencias de la computación.",
+    "type": "Marco metodológico",
+    "area": "Reproducción científica",
+    "verticals": ["AI for Science"],
+    "authors": [
+      {
+        "name": "Ricardo Quispe",
+        "affiliations": [
+          "Department of AI for Science, AI Playgrounds",
+          "Grupo de Tecnologías Cuánticas, QuantumQuipu, Facultad de Ciencias Físicas, Universidad Nacional Mayor de San Marcos, Avenida Venezuela s/n, Lima 15081, Peru"
+        ]
+      },
+      {
+        "name": "Pedro Rojas",
+        "affiliations": [
+          "Department of AI for Science, AI Playgrounds",
+          "Grupo de Tecnologías Cuánticas, QuantumQuipu, Facultad de Ciencias Físicas, Universidad Nacional Mayor de San Marcos, Avenida Venezuela s/n, Lima 15081, Peru"
+        ]
+      },
+      {
+        "name": "David Durán",
+        "affiliations": ["Department of AI for Science, AI Playgrounds"]
+      },
+      {
+        "name": "Soledad Ñahui",
+        "affiliations": ["Department of AI for Science, AI Playgrounds"]
+      },
+      {
+        "name": "Jhonatan Morgan",
+        "affiliations": ["Department of AI for Science, AI Playgrounds"]
+      }
+    ],
+    "origin": "Proyecto de una vertical de AI PlayGrounds",
+    "problem": "La reproducción de publicaciones científicas se ve dificultada por metodologías incompletas, falta de trazabilidad, información insuficiente y decisiones experimentales no documentadas. La incorporación de inteligencia artificial generativa puede facilitar este proceso, pero también introducir información inventada, sesgos de automatización y errores metodológicos.",
+    "objectives": [
+      "Desarrollar y evaluar un marco metodológico que permita utilizar inteligencia artificial para reproducir investigaciones científicas de manera rigurosa, auditable y verificable, preservando la autoridad científica de los investigadores humanos.",
+      "Estructurar el proceso de reproducción científica mediante fases y controles de validación humana.",
+      "Garantizar la trazabilidad entre fuentes, afirmaciones, metodologías, resultados y conclusiones.",
+      "Identificar y gestionar explícitamente incertidumbres, información faltante y supuestos.",
+      "Prevenir errores y alucinaciones introducidos por la inteligencia artificial.",
+      "Evaluar la fidelidad metodológica, la calidad de las evidencias y la validez de las interpretaciones.",
+      "Determinar experimentalmente su eficacia, aplicabilidad interdisciplinaria y costo operativo frente a metodologías convencionales."
+    ],
+    "methodology": "La investigación adopta un enfoque de Design Science Research (DSR), orientado al diseño, desarrollo y posterior validación de un artefacto metodológico.\n\nPaper2Repro AI establece cinco etapas (Fundamentación científica, Diseño de reproducción, Construcción y experimentación, Evaluación científica, Comunicación y preservación) que comprenden doce fases de investigación, cada una con un punto obligatorio de validación científica humana. Cada fase genera evidencias y documentación verificable que deben ser evaluadas por investigadores humanos antes de autorizar el avance.",
+    "researchStatus": "En desarrollo",
+    "editorialStatus": "No publicada",
+    "directSubmission": true,
+    "verifiedAt": "2026-12-03",
+    "publication": "published"
+  },
+  {
+    "id": "work-item",
+    "slug": "work-item",
+    "title": "Work Item: unidades de trabajo de software optimizadas para coding agents",
+    "cover": {
+      "src": "/images/research/work-item.webp",
+      "alt": "Unidad de trabajo estructurada junto a un panel de código.",
+      "width": 960,
+      "height": 400
+    },
+    "summary": "Investigación orientada a definir y validar las características que debe poseer una unidad de trabajo de software para ser ejecutada eficazmente por agentes de programación con inteligencia artificial.",
+    "overview": "El estudio busca determinar qué información, nivel de detalle y estructura favorecen la calidad de los resultados, la eficiencia y la autonomía de los agentes, así como identificar los límites y las condiciones de aplicación de estas unidades de trabajo.",
+    "type": "Investigación de métodos mixtos",
+    "area": "Ingeniería de software",
+    "authors": [
+      {
+        "name": "Edhú Nuñez Alvarado",
+        "affiliations": ["Investigador independiente"]
+      }
+    ],
+    "origin": "Proyecto personal",
+    "problem": "Las unidades de trabajo tradicionales de ingeniería de software han sido diseñadas principalmente para desarrolladores humanos. Sin embargo, su aplicación en entornos de desarrollo con agentes de programación plantea interrogantes sobre la suficiencia de la información, la ambigüedad, la gestión del contexto y el nivel de especificación necesario.",
+    "objectives": [
+      "Determinar qué características debe tener una unidad de trabajo de software para estar optimizada para coding agents.",
+      "Identificar las características que favorecen la ejecución efectiva del trabajo por agentes de programación.",
+      "Analizar la relación entre el nivel de especificación, la calidad de los resultados y la eficiencia.",
+      "Determinar los límites y condiciones de aplicación de las unidades de trabajo.",
+      "Construir y validar empíricamente un modelo teórico de Work Item."
+    ],
+    "methodology": "La investigación contempla un enfoque de métodos mixtos, estructurado en cuatro componentes principales:\n\n• Revisión sistemática de literatura y estándares: fundamentación en ingeniería de requisitos, ingeniería de software, gestión del contexto e interacción humano-IA.\n• Análisis comparativo y evidencia de profesionales: estudio de modelos existentes de unidades de trabajo y experiencias de desarrolladores.\n• Construcción del modelo teórico: síntesis de evidencias, operacionalización de variables y formulación de hipótesis falsables.\n• Validación empírica: evaluación cuantitativa y cualitativa de las características identificadas, seguida de una triangulación de resultados.",
+    "aiRole": "La investigación se desarrolla en el ámbito de los agentes de programación basados en modelos de lenguaje de gran escala (LLM), considerando dimensiones como la planificación, gestión del contexto, autonomía, descomposición de tareas y verificación de resultados.\n\nSe plantea un enfoque independiente de modelos y proveedores de inteligencia artificial.",
+    "results": "Investigación en curso. Actualmente no se presentan resultados definitivos ni hipótesis empíricamente validadas.",
+    "conclusions": "Pendientes de la finalización de la investigación.",
+    "limitations": "El estudio no busca demostrar la superioridad de los Work Items frente a otros modelos existentes, sino identificar las características, condiciones y limitaciones que determinan su efectividad.",
+    "researchStatus": "En desarrollo",
+    "editorialStatus": "No publicada",
+    "directSubmission": true,
+    "verifiedAt": "2026-12-03",
+    "publication": "published"
+  }
+]

@@ -12,6 +12,7 @@ export const developmentStates = [
   'Maintained',
   'On Hold',
   'Discontinued',
+  'Activo',
 ] as const;
 export const verticals = [
   'AI Foundations',
@@ -23,12 +24,15 @@ export const aiRelationships = [
   'IA integrada',
   'IA utilizada en el desarrollo',
   'Ambas',
+  'Operable mediante agentes de IA',
+  'Gestión del trabajo con agentes de IA',
 ] as const;
 export const accessModes = [
   'Público',
   'Por invitación',
   'Privado',
   'No disponible',
+  'Open Source',
 ] as const;
 export const origins = [
   'Institucional',

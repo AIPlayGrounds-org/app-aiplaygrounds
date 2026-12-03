@@ -1,9 +1,13 @@
+import { privacyTerrain } from '../../assets/privacy-terrain';
 import { geoFill } from './geo-editorial-landscapes';
 
 interface GeoSurface {
   d: string;
   fill: string;
-  opacity: number;
+  opacity?: number;
+  stroke?: string;
+  'stroke-width'?: number;
+  'stroke-linecap'?: 'round';
 }
 
 const surface = (d: string, tone: string, opacity = 1): GeoSurface => ({
@@ -39,6 +43,7 @@ export const researchSnow = [
 ] as const;
 
 export const compactHeroArt = {
+  privacy: privacyTerrain,
   construction: [
     [
       surface(
